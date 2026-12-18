@@ -4,7 +4,7 @@
  * Nguyên tắc:
  * - Chỉ dùng với Sheet sao. Không trỏ vào Sheet gốc trong giai đoạn thử.
  * - Sheet ID, PIN hash và khóa phiên nằm trong Script Properties, không nằm trong code.
- * - Mọi lệnh đọc/ghi dữ liệu đều cần phiên đăng nhập bằng PIN.
+ * - Giai đoạn thử bản sao chưa đặt PIN thì link tự mở để Tuấn kiểm tra; đặt PIN xong hệ tự bắt đăng nhập.
  * - Ghi dữ liệu có khóa chống ghi đồng thời, kiểm tra dữ liệu và nhật ký.
  * - Xóa là xóa mềm (tt = cancel), không xóa dòng vật lý.
  *
@@ -318,15 +318,23 @@ function route_(action, data) {
   }
 }
 function doGet() {
-  return out_({ status: 'ok', msg: 'CRM bản sao: chỉ nhận lệnh qua POST có đăng nhập PIN.' });
+  try {
+    return HtmlService.createHtmlOutputFromFile('Index')
+      .setTitle('CRM Thành Đạt LED — Bản sao')
+      .addMetaTag('viewport', 'width=device-width, initial-scale=1')
+      .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+  } catch (err) {
+    return out_({ status: 'ok', msg: 'CRM bản sao sẵn sàng. Thiếu file Index trong Apps Script sao.' });
+  }
 }
-function doPost(e) {
+/** Giao diện bản sao gọi qua google.script.run; API ngoài gọi qua doPost. */
+function api(action, data) {
   var lock = null;
   try {
-    var body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
-    var action = body.action, data = body.data || {};
+    data = data || {};
     if (!action) throw new Error('Thiếu action.');
-    if (action !== 'ping' && action !== 'login' && !kiemTraPhien_(data.session)) {
+    var pinDaDat = !!props_().getProperty('PIN_HASH');
+    if (pinDaDat && action !== 'ping' && action !== 'login' && !kiemTraPhien_(data.session)) {
       throw new Error('Phiên đăng nhập đã hết hạn. Đăng nhập lại bằng PIN.');
     }
     var writeActions = ['setup','add','update','delete','thuTien','traNCC','markDone','saveBaoGia','saveXuatXuong','deleteXuatXuong'];
@@ -334,12 +342,17 @@ function doPost(e) {
       lock = LockService.getScriptLock();
       if (!lock.tryLock(30000)) throw new Error('Hệ đang ghi dữ liệu khác. Thử lại sau ít giây.');
     }
-    return out_(route_(action, data));
+    return route_(action, data);
   } catch (err) {
-    return out_({ status: 'error', success: false, msg: String(err && err.message || err) });
+    return { status: 'error', success: false, msg: String(err && err.message || err) };
   } finally {
     if (lock) lock.releaseLock();
   }
+}
+function doPost(e) {
+  var body = {};
+  try { body = JSON.parse((e && e.postData && e.postData.contents) || '{}'); } catch (err) {}
+  return out_(api(body.action, body.data || {}));
 }
 
 /** Chạy tay trong Apps Script sao để kiểm thử ghi/xoá mềm. Không chạy ở hệ gốc. */

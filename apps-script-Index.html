@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thành Đạt LED — CRM chuẩn hoá (bản sao)</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--text:#172033;--muted:#667085;--line:#e2e8f0;--blue:#2563eb;--green:#059669;--red:#dc2626;--amber:#d97706;--violet:#7c3aed;--soft:#eff6ff;--radius:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+body.large{font-size:17px}body.dark{--bg:#0b1220;--card:#131c2e;--text:#eef2ff;--muted:#a5b4c9;--line:#26334d;--soft:#16243f}
+a{color:inherit}button,input,select{font:inherit}button{cursor:pointer}
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topin{max-width:1220px;margin:auto;padding:11px 18px;display:flex;align-items:center;gap:14px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#f97316,#2563eb);display:grid;place-items:center;color:#fff;font-weight:850;flex:0 0 auto}
+.brand b{font-size:17px;white-space:nowrap}.brand small{display:block;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:11px;padding:9px 13px;font-weight:700}.btn:hover{border-color:#93c5fd}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn.ghost{border-color:transparent;background:transparent}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 10px;font-size:12.5px;font-weight:750;background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;white-space:nowrap}
+body.dark .pill{background:#2a1c0d;color:#fdba74;border-color:#7c4a12}
+.wrap{max-width:1220px;margin:auto;padding:20px 18px 96px}
+.tabs{display:flex;gap:7px;overflow:auto;padding:3px 1px 12px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:9px 14px;border-radius:999px;font-weight:750;white-space:nowrap}.tab.active{background:var(--text);color:var(--card);border-color:var(--text)}
+.view{display:none}.view.active{display:block}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin:8px 0 16px}h1{font-size:28px;line-height:1.15;margin:0 0 5px;letter-spacing:-.025em}h2{font-size:18px;margin:0 0 4px}h3{font-size:15.5px;margin:0 0 8px}
+.sub,.muted{color:var(--muted)}.small{font-size:13px}
+.filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.chip{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:8px 13px;font-weight:700}.chip.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+input[type=date],input[type=search],input[type=password],input[type=text],select{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:11px;padding:9px 11px;min-height:41px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.grid2{display:grid;grid-template-columns:1.55fr 1fr;gap:13px}.grid2e{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:17px;box-shadow:0 2px 10px rgba(15,23,42,.035)}
+.kpi{border-top:4px solid var(--c)}.kpi .label{color:var(--muted);font-weight:700;display:flex;justify-content:space-between;gap:8px}.kpi .value{font-size:29px;font-weight:850;letter-spacing:-.03em;color:var(--c);margin:7px 0 3px}.kpi .exact{font-weight:700}.kpi .hint{color:var(--muted);font-size:13px;margin-top:4px}
+.helpbtn{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--blue);font-weight:850;line-height:1;padding:0;flex:0 0 auto}
+section{margin-top:22px}.secsub{color:var(--muted);margin-bottom:12px}
+.alert{display:flex;gap:12px;align-items:flex-start}.alert .ic{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex:0 0 auto}.alert p{margin:2px 0 0;color:var(--muted)}.alert a{margin-left:auto;color:var(--blue);font-weight:800;text-decoration:none;white-space:nowrap}
+.rows .row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}.rows .row:last-child{border:0}.row span{color:var(--muted)}.row b{text-align:right}
+.bars{display:flex;align-items:end;gap:14px;height:195px;padding-top:16px;border-bottom:1px solid var(--line)}.bar{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:8px;min-width:0}.pair{display:flex;align-items:end;gap:4px;height:148px}.pair i{display:block;width:18px;border-radius:6px 6px 0 0;background:var(--blue)}.pair i:last-child{background:#34d399}.bar small{color:var(--muted)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-top:10px}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.toolbar input[type=search]{flex:1;min-width:210px}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}table{border-collapse:collapse;width:100%;min-width:820px}th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;background:var(--soft)}tr:last-child td{border-bottom:0}.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}th.num{text-align:right}
+.badge{display:inline-block;border-radius:999px;padding:3px 8px;font-size:12px;font-weight:750;white-space:nowrap}.b-green{background:#dcfce7;color:#166534}.b-red{background:#fee2e2;color:#991b1b}.b-amber{background:#fef3c7;color:#92400e}.b-blue{background:#dbeafe;color:#1d4ed8}.b-gray{background:#e5e7eb;color:#475569}
+body.dark .b-green{background:#123524;color:#86efac}body.dark .b-red{background:#3b1518;color:#fca5a5}body.dark .b-amber{background:#38270c;color:#fcd34d}body.dark .b-blue{background:#172f5c;color:#93c5fd}body.dark .b-gray{background:#26334d;color:#cbd5e1}
+.note{background:var(--soft);border:1px solid color-mix(in srgb,var(--blue) 28%,var(--line));border-radius:13px;padding:12px 14px}.note.warn{background:#fffbeb;border-color:#fde68a;color:#78350f}body.dark .note.warn{background:#2a210c;color:#fde68a;border-color:#785c12}
+details{border:1px solid var(--line);background:var(--card);border-radius:13px;padding:13px 15px}details+details{margin-top:9px}summary{cursor:pointer;font-weight:800}details p,details li{color:var(--muted)}details ul{margin:8px 0;padding-left:20px}
+.check{display:grid;gap:10px}.checkitem{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px}.checkitem .n{font-size:22px;font-weight:850;min-width:58px}.checkitem p{margin:2px 0 0;color:var(--muted)}
+.tools{display:grid;grid-template-columns:repeat(5,1fr);gap:11px}.tool{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:17px 12px;text-align:center;text-decoration:none;font-weight:780}.tool span{display:block;font-size:26px;margin-bottom:8px}.tool small{display:block;color:var(--muted);font-weight:500;margin-top:4px}.tool:hover{border-color:#93c5fd;transform:translateY(-1px)}
+.modal{position:fixed;inset:0;background:rgba(2,6,23,.58);display:none;place-items:center;z-index:60;padding:16px}.modal.open{display:grid}.dialog{background:var(--card);color:var(--text);border-radius:18px;max-width:620px;width:100%;max-height:90vh;overflow:auto;padding:22px}.dialog .close{float:right}
+.field{margin:14px 0}.field label{display:block;font-weight:750;margin-bottom:6px}.field input{width:100%}.field .hint{color:var(--muted);font-size:13px;margin-top:5px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#172033;color:#fff;border-radius:12px;padding:11px 15px;opacity:0;pointer-events:none;transition:.2s;z-index:80;max-width:92vw;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formgrid .full{grid-column:1/-1}.typebar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}.typebtn{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:12px;padding:11px 8px;font-weight:800}.typebtn.active{background:var(--blue);border-color:var(--blue);color:#fff}.guide{background:var(--soft);border:1px solid var(--line);border-radius:13px;padding:12px 14px;color:var(--muted)}.guide b{color:var(--text)}.guide ol{margin:7px 0 0;padding-left:20px}.preview{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:12px;padding:11px 13px;font-weight:750}body.dark .preview{background:#0c2b21;color:#a7f3d0;border-color:#14532d}.err{color:var(--red);font-weight:700;min-height:22px}@media(max-width:580px){.formgrid{grid-template-columns:1fr}.typebar{grid-template-columns:repeat(2,1fr)}}
+.empty{padding:34px 18px;text-align:center;color:var(--muted)}.empty b{color:var(--text);display:block;font-size:17px;margin-bottom:5px}
+.std td:first-child{font-weight:750;white-space:nowrap}.kbd{font-family:ui-monospace,monospace;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+@media(max-width:940px){.grid4{grid-template-columns:repeat(2,1fr)}.grid3,.grid2,.grid2e{grid-template-columns:1fr}.tools{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:580px){.wrap{padding:15px 12px 70px}.topin{padding:10px 12px}.brand small,.pill{display:none}.actions .btn{padding:8px 10px}.grid4{grid-template-columns:1fr 1fr;gap:9px}.card{padding:14px}.kpi .value{font-size:23px}h1{font-size:24px}.tools{grid-template-columns:repeat(2,1fr)}.pair i{width:12px}.bars{gap:7px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <div class="brand"><div class="logo">TĐ</div><div><b>Thành Đạt LED · CRM</b><small id="sourceLabel">Bản sao chuẩn hoá · dữ liệu mẫu</small></div></div>
+  <div class="actions">
+    <span class="pill" id="modePill">BẢN SAO · lưu thử trên máy này</span>
+    <button class="btn ghost" id="fontBtn" title="Chữ to/nhỏ">A+</button>
+    <button class="btn ghost" id="themeBtn" title="Sáng/tối">◐</button>
+    <button class="btn" data-open-help>Hướng dẫn</button>
+    <button class="btn" id="settingsBtn">Nối dữ liệu</button>
+    <button class="btn primary" id="addOrderBtn">+ Thêm đơn</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <nav class="tabs" aria-label="Mục chính">
+    <button class="tab active" data-view="overview">Tổng quan</button>
+    <button class="tab" data-view="sales">Đơn bán</button>
+    <button class="tab" data-view="imports">Nhập hàng</button>
+    <button class="tab" data-view="debt">Công nợ</button>
+    <button class="tab" data-view="quality">Dữ liệu cần bổ sung</button>
+    <button class="tab" data-view="standard">Chuẩn CRM</button>
+    <button class="tab" data-view="tools">Công cụ</button>
+  </nav>
+
+  <!-- TỔNG QUAN -->
+  <div class="view active" id="view-overview">
+    <div class="head">
+      <div><h1 id="periodTitle">Tổng quan</h1><div class="sub">Bốn số chính trước. Bấm dấu <b>?</b> khi cần xem công thức.</div></div>
+      <div class="filters" id="periodFilters">
+        <button class="chip" data-period="today">Hôm nay</button>
+        <button class="chip active" data-period="month">Tháng này</button>
+        <button class="chip" data-period="lastmonth">Tháng trước</button>
+        <button class="chip" data-period="year">Năm nay</button>
+        <button class="chip" data-period="all">Tất cả</button>
+      </div>
+    </div>
+    <div class="filters" style="margin:-6px 0 16px">
+      <label class="small muted">Từ <input type="date" id="fromDate"></label>
+      <label class="small muted">Đến <input type="date" id="toDate"></label>
+      <button class="btn" id="applyRange">Xem khoảng này</button>
+      <button class="btn" id="exportBtn">Xuất báo cáo CSV</button>
+      <span class="small muted" id="rangeLabel"></span>
+    </div>
+
+    <div class="grid4" id="kpis"></div>
+
+    <section>
+      <h2>Cần xử lý trước</h2><div class="secsub">Chỉ hiện việc ảnh hưởng tiền hoặc dữ liệu. Bấm “Xem” để mở đúng danh sách.</div>
+      <div class="grid3" id="alerts"></div>
+    </section>
+
+    <section class="grid2">
+      <article class="card">
+        <h2>Doanh thu &amp; lợi nhuận theo tháng</h2><div class="secsub">So sánh bán được bao nhiêu và lãi bao nhiêu. Giá vốn không trộn vào chi phí vận hành.</div>
+        <div class="bars" id="monthlyBars"></div>
+        <div class="legend"><span><i class="dot" style="background:var(--blue)"></i>Doanh thu</span><span><i class="dot" style="background:#34d399"></i>Lợi nhuận</span></div>
+      </article>
+      <article class="card">
+        <h2>Tiền &amp; công nợ</h2><div class="secsub">Tách lãi trên đơn với tiền thật đã thu/đã trả.</div>
+        <div class="rows" id="cashRows"></div>
+      </article>
+    </section>
+
+    <section>
+      <article class="card">
+        <h2>Kiểm tra dữ liệu theo tháng</h2><div class="secsub">Mỗi dòng là một tháng có dữ liệu. Lợi nhuận tách khỏi dòng tiền: lãi cao nhưng chưa thu tiền thì dòng tiền vẫn có thể âm. Dòng thiếu ngày đơn được đếm ở cột cuối.</div>
+        <div class="tablewrap"><table><thead><tr><th>Tháng</th><th class="num">Đơn bán</th><th class="num">Doanh thu</th><th class="num">Lợi nhuận</th><th class="num">Biên</th><th class="num">Đã thu</th><th class="num">Đã trả NCC</th><th class="num">Dòng tiền</th><th class="num">Thiếu ngày</th></tr></thead><tbody id="monthlyAuditBody"></tbody></table></div>
+        <p class="small muted">Ghi chú: tháng nào thiếu ngày nhiều thì số tháng đó chỉ là tạm tính theo ngày tạo đơn. Bổ sung ngày thật trong Sheet sao rồi tải lại trang.</p>
+      </article>
+    </section>
+
+    <section class="grid2e">
+      <article class="card"><h2>Chi phí vận hành</h2><div class="secsub">Chỉ gồm dòng chi phí, không gồm giá vốn hàng bán.</div><div class="rows" id="expenseRows"></div></article>
+      <article class="card"><h2>Sản phẩm bán chạy trong kỳ</h2><div class="secsub">Xếp theo số lượng bán, cùng kỳ với bộ lọc phía trên.</div><div class="rows" id="topRows"></div></article>
+    </section>
+  </div>
+
+  <!-- ĐƠN BÁN -->
+  <div class="view" id="view-sales">
+    <div class="head"><div><h1>Đơn bán</h1><div class="sub">Chuẩn: “Hoàn thành” là xong việc giao hàng, không tự hiểu là khách đã trả đủ.</div></div></div>
+    <div class="toolbar"><input type="search" id="salesSearch" placeholder="Tìm mã đơn, khách, sản phẩm, trạng thái…"><span class="muted small" id="salesCount"></span></div>
+    <div class="tablewrap"><table><thead><tr><th>Ngày</th><th>Mã / Sản phẩm</th><th>Khách</th><th class="num">Doanh thu</th><th class="num">Đã thu</th><th class="num">Còn nợ</th><th>Thanh toán</th></tr></thead><tbody id="salesBody"></tbody></table></div>
+    <p class="small muted">Ghi chú: cột “Đã thu” lấy từ trường đã thu thực tế; nếu chưa ghi, hệ tạm lấy tiền cọc và đánh dấu cần bổ sung.</p>
+  </div>
+
+  <!-- NHẬP HÀNG -->
+  <div class="view" id="view-imports">
+    <div class="head"><div><h1>Nhập hàng</h1><div class="sub">Chuẩn: phải ghi rõ đã trả hay chưa trả NCC; ô trống được coi là “chưa rõ”, không tự tính thành nợ.</div></div></div>
+    <div class="toolbar"><input type="search" id="importsSearch" placeholder="Tìm mã đơn, hàng hoá, nhà cung cấp, trạng thái…"><span class="muted small" id="importsCount"></span></div>
+    <div class="tablewrap"><table><thead><tr><th>Ngày nhập</th><th>Mã / Hàng hoá</th><th>Nhà cung cấp</th><th class="num">Tổng tiền</th><th>Đã bán?</th><th>Trả NCC</th><th>Ngày trả</th></tr></thead><tbody id="importsBody"></tbody></table></div>
+    <p class="small muted">Ghi chú: dòng tiền tính tiền trả NCC theo “Ngày trả”, kể cả khi đơn nhập thuộc tháng trước.</p>
+  </div>
+
+  <!-- CÔNG NỢ -->
+  <div class="view" id="view-debt">
+    <div class="head"><div><h1>Công nợ</h1><div class="sub">Ba nhóm tách riêng: khách nợ mình, mình nợ NCC, và khoản chưa rõ trạng thái.</div></div></div>
+    <div class="grid3" id="debtCards"></div>
+    <section class="grid2e">
+      <article class="card"><h2>Khách còn nợ nhiều nhất</h2><div class="secsub">Tính trên toàn bộ dữ liệu đã tải, không theo bộ lọc tháng.</div><div class="rows" id="customerDebtRows"></div></article>
+      <article class="card"><h2>Nợ nhà cung cấp theo NCC</h2><div class="secsub">Chỉ cộng đơn ghi rõ “chưa thanh toán”.</div><div class="rows" id="supplierDebtRows"></div></article>
+    </section>
+  </div>
+
+  <!-- CHẤT LƯỢNG DỮ LIỆU -->
+  <div class="view" id="view-quality">
+    <div class="head"><div><h1>Dữ liệu cần bổ sung</h1><div class="sub">Bản sao chỉ chỉ ra chỗ thiếu. Không tự sửa Sheet gốc.</div></div></div>
+    <div class="note warn" style="margin-bottom:14px"><b>Cách xử lý:</b> xem số dòng thiếu ở dưới, bổ sung trong hệ gốc khi Tuấn duyệt, rồi bấm “Nối dữ liệu” để tải lại. Ưu tiên ngày đơn, đã thu và trạng thái trả NCC vì ba trường này quyết định dòng tiền.</div>
+    <div class="check" id="qualityList"></div>
+  </div>
+
+  <!-- CHUẨN CRM -->
+  <div class="view" id="view-standard">
+    <div class="head"><div><h1>Chuẩn CRM Thành Đạt LED</h1><div class="sub">Một tên gọi, một ý nghĩa, một công thức cho toàn hệ.</div></div></div>
+    <div class="grid2e">
+      <article class="card"><h2>Chuẩn trạng thái</h2><div class="secsub">Không để trống trạng thái tiền.</div>
+        <div class="tablewrap"><table class="std" style="min-width:0"><tbody>
+          <tr><td>Đơn bán</td><td><span class="badge b-amber">Chờ xử lý</span> <span class="badge b-green">Hoàn thành</span> <span class="badge b-gray">Đã huỷ</span></td></tr>
+          <tr><td>Khách thanh toán</td><td><span class="badge b-red">Chưa thu</span> <span class="badge b-amber">Thu một phần</span> <span class="badge b-green">Đã thu đủ</span></td></tr>
+          <tr><td>Trả NCC</td><td><span class="badge b-red">Chưa trả</span> <span class="badge b-green">Đã trả</span> <span class="badge b-gray">Chưa rõ</span></td></tr>
+          <tr><td>Hàng nhập</td><td><span class="badge b-blue">Đã gắn đơn bán</span> <span class="badge b-amber">Chưa bán</span></td></tr>
+        </tbody></table></div>
+      </article>
+      <article class="card"><h2>Chuẩn công thức</h2><div class="secsub">Mọi màn hình dùng chung các công thức này.</div>
+        <div class="rows">
+          <div class="row"><span>Lợi nhuận</span><b>Doanh thu − giá vốn − chi phí − trả khách</b></div>
+          <div class="row"><span>Khách còn nợ</span><b>Doanh thu đơn − đã thu thực tế</b></div>
+          <div class="row"><span>Dòng tiền kỳ</span><b>Đã thu − đã trả NCC − chi phí − trả khách</b></div>
+          <div class="row"><span>Nợ NCC</span><b>Đơn nhập ghi rõ chưa trả</b></div>
+          <div class="row"><span>Hàng tồn</span><b>Đơn nhập chưa gắn đơn bán</b></div>
+        </div>
+      </article>
+    </div>
+    <section>
+      <details open><summary>Trường bắt buộc khi tạo đơn</summary><ul>
+        <li><b>Đơn bán:</b> ngày bán, khách, sản phẩm, số lượng, giá bán, giá vốn, tiền cọc/đã thu, trạng thái thanh toán.</li>
+        <li><b>Đơn nhập:</b> ngày nhập, nhà cung cấp, hàng hoá, số lượng, đơn giá, trạng thái trả NCC; nếu đã trả phải có ngày trả.</li>
+        <li><b>Chi phí:</b> ngày chi, hạng mục, số tiền, trạng thái đã chi/chưa chi.</li>
+        <li>Ngày hiển thị <span class="kbd">dd/mm/yyyy</span>; tiền hiển thị đủ đồng và số rút gọn “tr” ở thẻ tổng quan.</li>
+      </ul></details>
+      <details><summary>Quy tắc không gây hiểu nhầm</summary><ul>
+        <li>Đơn bán hoàn thành không đồng nghĩa đã thu đủ.</li>
+        <li>Ô trạng thái trống là “chưa rõ”, không tự cộng vào nợ.</li>
+        <li>Tổng nhập trong kỳ khác giá vốn hàng đã bán; hai số chỉ bằng nhau khi hàng nhập được bán hết trong kỳ.</li>
+        <li>Biểu đồ chi phí vận hành không trộn giá vốn.</li>
+        <li>Dòng thiếu ngày vẫn được cảnh báo riêng; khi tính theo kỳ, hệ tạm dùng ngày tạo và ghi rõ.</li>
+      </ul></details>
+      <details><summary>Nhịp kiểm tra gợi ý</summary><ul>
+        <li><b>Hằng ngày:</b> đơn chờ, khách chưa thu, khoản NCC đến hạn.</li>
+        <li><b>Hằng tuần:</b> đối chiếu đã thu/đã trả với ngân hàng, bổ sung dòng thiếu ngày/trạng thái.</li>
+        <li><b>Cuối tháng:</b> chốt doanh thu, lợi nhuận, dòng tiền, công nợ và hàng tồn trước khi xem báo cáo tháng.</li>
+      </ul></details>
+    </section>
+  </div>
+
+  <!-- CÔNG CỤ -->
+  <div class="view" id="view-tools">
+    <div class="head"><div><h1>Công cụ</h1><div class="sub">Các nút dưới mở hệ gốc trong tab mới. Bản sao này không thay đổi các công cụ đó.</div></div></div>
+    <div class="tools" id="toolGrid"></div>
+    <p class="small muted">Ghi chú bảo mật: không đưa số tài khoản thanh toán lên trang chủ bản nâng cấp. Khi đưa vào sử dụng thật cần đăng nhập/PIN phía máy chủ, không chỉ ẩn giao diện.</p>
+  </div>
+</main>
+
+<!-- HƯỚNG DẪN -->
+<div class="modal" id="helpModal" role="dialog" aria-modal="true" aria-label="Hướng dẫn sử dụng">
+  <div class="dialog">
+    <button class="btn ghost close" data-close>✕</button>
+    <h2>Hướng dẫn nhanh</h2><p class="muted">Đọc 1 phút là dùng được. Ghi chú chi tiết nằm trong mục “Chuẩn CRM”.</p>
+    <details open><summary>1. Xem tình hình kinh doanh</summary><p>Ở “Tổng quan”, chọn Hôm nay / Tháng này / Tháng trước. Nhìn 4 thẻ đầu: doanh thu, lợi nhuận, biên lợi nhuận, đã thu thực tế. Sau đó xem “Cần xử lý trước”.</p></details>
+    <details><summary>2. Kiểm tra tiền và công nợ</summary><p>“Tiền &amp; công nợ” cho biết tiền đã thu, đã trả NCC và dòng tiền. Mục “Công nợ” liệt kê khách còn nợ và NCC mình còn nợ.</p></details>
+    <details><summary>3. Tìm một đơn</summary><p>Vào “Đơn bán” hoặc “Nhập hàng”, gõ mã đơn, tên khách/NCC hoặc sản phẩm vào ô tìm kiếm.</p></details>
+    <details><summary>4. Thêm đơn hàng</summary><p>Bấm “+ Thêm đơn”, chọn Nhập hàng / Bán hàng / Trả hàng / Chi phí và điền các ô có dấu *. Mở bằng link bản sao thì đơn ghi thẳng vào Sheet sao. Mở file rời trên máy thì đơn chỉ lưu thử trên máy đó.</p></details>
+    <details><summary>5. Link bản sao và PIN</summary><p>Mở link bản sao là hệ tự tải dữ liệu Sheet sao, không cần dán địa chỉ. Giai đoạn thử chưa bật PIN nên chỉ giữ link cho người được giao việc; khi dùng thật sẽ bật PIN phía máy chủ.</p></details>
+    <details><summary>6. Kiểm tra dữ liệu các tháng</summary><p>Ở Tổng quan, kéo xuống “Kiểm tra dữ liệu theo tháng” để xem doanh thu, lợi nhuận, đã thu, đã trả NCC và dòng tiền từng tháng. Cột “Thiếu ngày” cho biết tháng nào số còn tạm tính.</p></details>
+    <details><summary>7. Khi số liệu có cảnh báo</summary><p>Vào “Dữ liệu cần bổ sung”. Bổ sung ngày, đã thu, trạng thái trả NCC trong hệ gốc khi đã duyệt, rồi tải lại để kiểm tra.</p></details>
+  </div>
+</div>
+
+<!-- CÀI ĐẶT DỮ LIỆU -->
+<div class="modal" id="settingsModal" role="dialog" aria-modal="true" aria-label="Nối dữ liệu">
+  <div class="dialog">
+    <button class="btn ghost close" data-close>✕</button>
+    <h2>Nối dữ liệu chỉ đọc</h2>
+    <p class="muted">Mặc định đơn mới chỉ lưu thử trên trình duyệt này. Chỉ ghi khi Tuấn bật chế độ ghi vào Apps Script bản sao ở dưới.</p>
+    <div class="field"><label for="apiUrl">Địa chỉ Apps Script hiện tại</label>
+      <input type="password" id="apiUrl" autocomplete="off" placeholder="Dán địa chỉ kết nối tại đây">
+      <div class="hint">Địa chỉ chỉ lưu trên trình duyệt này. Không gửi địa chỉ này qua chat.</div></div>
+    <div style="display:flex;gap:9px;flex-wrap:wrap">
+      <button class="btn primary" id="loadApiBtn">Tải dữ liệu chỉ đọc</button>
+      <button class="btn" id="demoBtn">Dùng dữ liệu mẫu</button>
+      <label class="btn" for="jsonFile">Nhập file JSON</label>
+      <input type="file" id="jsonFile" accept=".json,application/json" hidden>
+    </div>
+    <p class="small muted" id="loadStatus">Đang dùng dữ liệu mẫu để Tuấn xem giao diện và công thức.</p>
+    <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+    <h3>Ghi đơn vào bản sao Apps Script</h3>
+    <p class="muted small">Chỉ bật khi địa chỉ dưới đây là Apps Script của Sheet sao. Không dùng địa chỉ hệ gốc trong giai đoạn thử.</p>
+    <div class="field"><label for="writeUrl">Địa chỉ Apps Script bản sao</label><input type="password" id="writeUrl" autocomplete="off" placeholder="Dán địa chỉ bản sao tại đây"></div>
+    <div class="field"><label for="writePin">PIN đăng nhập bản sao</label><input type="password" id="writePin" autocomplete="off" placeholder="PIN do Tuấn đặt trong Apps Script bản sao"><div class="hint">PIN chỉ gửi tới địa chỉ bản sao để lấy phiên đăng nhập, không lưu vào file giao diện.</div></div>
+    <label class="small" style="display:flex;gap:9px;align-items:flex-start"><input type="checkbox" id="confirmCopy" style="margin-top:3px"> Tôi xác nhận đây là địa chỉ bản sao, không phải hệ gốc.</label>
+    <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:13px"><button class="btn" id="enableWriteBtn">Bật ghi vào bản sao</button><button class="btn" id="clearLocalBtn">Xoá đơn lưu thử</button></div>
+    <p class="small muted" id="writeStatus">Chưa bật ghi. Đơn mới sẽ lưu thử trên máy này.</p>
+    <div class="note"><b>Ghi chú:</b> khi đưa bản nâng cấp vào sử dụng thật, cần tạo bản sao Sheet/Apps Script riêng, đặt PIN phía máy chủ và kiểm thử trên dữ liệu sao trước khi thay hệ gốc.</div>
+  </div>
+</div>
+
+
+<!-- NHẬP ĐƠN -->
+<div class="modal" id="orderModal" role="dialog" aria-modal="true" aria-label="Thêm đơn hàng">
+  <div class="dialog" style="max-width:760px">
+    <button class="btn ghost close" data-close>✕</button>
+    <h2>Thêm đơn hàng</h2>
+    <p class="muted" id="orderModeNote">Đơn mới đang lưu thử trên máy này, chưa ghi vào hệ gốc.</p>
+    <div class="typebar" id="orderTypeBar">
+      <button class="typebtn active" data-otype="nhap">📦 Nhập hàng</button>
+      <button class="typebtn" data-otype="ban">🧾 Bán hàng</button>
+      <button class="typebtn" data-otype="tra">↩️ Trả hàng</button>
+      <button class="typebtn" data-otype="chiphi">💸 Chi phí</button>
+    </div>
+    <div class="guide" id="orderGuide"></div>
+    <form id="orderForm" novalidate>
+      <div id="orderFields" style="margin-top:14px"></div>
+      <div class="preview" id="orderPreview" style="margin-top:13px"></div>
+      <p class="err" id="orderError"></p>
+      <div style="display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap">
+        <button type="button" class="btn" data-close>Huỷ</button>
+        <button type="submit" class="btn primary" id="saveOrderBtn">Lưu đơn thử</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ===== Chuẩn dữ liệu & công thức dùng chung ===== */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function num(v){if(typeof v==="number")return isFinite(v)?v:0;if(v==null)return 0;let s=String(v).trim().replace(/\s/g,"");if(!s)return 0;if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,"").replace(",",".");else s=s.replace(/,/g,"");const n=Number(s);return isFinite(n)?n:0}
+function parseDate(v){if(!v)return null;if(v instanceof Date)return isNaN(v)?null:v;const s=String(v).trim();let m=s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})/);if(m)return new Date(+m[3],+m[2]-1,+m[1]);const d=new Date(s);return isNaN(d)?null:d}
+const fmtVND=n=>Math.round(n).toLocaleString("vi-VN")+" đ";
+const fmtTr=n=>{const a=Math.abs(n);if(a>=1e9)return (n/1e9).toLocaleString("vi-VN",{maximumFractionDigits:2})+" tỷ";if(a>=1e6)return (n/1e6).toLocaleString("vi-VN",{maximumFractionDigits:1})+" tr";if(a>=1e3)return (n/1e3).toLocaleString("vi-VN",{maximumFractionDigits:0})+" nghìn";return fmtVND(n)};
+const fmtDate=d=>d?`${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}/${d.getFullYear()}`:"—";
+const truthy=v=>v===true||v===1||["1","true","✔","✓","yes","da_ban","used"].includes(String(v??"").trim().toLowerCase());
+const falsyUsed=v=>v===false||v===0||["0","false","✗","x","no","chua_ban"].includes(String(v??"").trim().toLowerCase());
+function productsOf(o){if(Array.isArray(o.products))return o.products;if(o.products_json){try{const p=JSON.parse(o.products_json);if(Array.isArray(p))return p}catch(e){}}return null}
+function cogsOf(o){const p=productsOf(o);if(p&&p.length)return p.reduce((s,x)=>s+num(x.sl)*num(x.von),0);const direct=num(o.sl)*num(o.von);if(direct)return direct;if(num(o.dt)&&num(o.ln))return num(o.dt)-num(o.ln);return 0}
+function collectedOf(o){const dt=num(o.dt);const has=o.daThu!==undefined&&o.daThu!==null&&String(o.daThu).trim()!=="";const amt=has?Math.min(num(o.daThu),dt||num(o.daThu)):Math.min(num(o.coc),dt||num(o.coc));return{amt,estimated:!has}}
+function effectiveDate(o){return parseDate(o.ngay)||parseDate(o.created_at)}
+function inRange(d,r){return d&&d>=r.start&&d<=r.end}
+function normalize(o){return{...o,_date:effectiveDate(o),_missingDate:!parseDate(o.ngay),_payDate:parseDate(o.ngay_tt_ncc),_collectDate:parseDate(o.ngayThuCuoi)||effectiveDate(o)}}
+function calcStats(orders,range){
+  const all=orders.map(normalize),act=all.filter(o=>o.tt!=="cancel");
+  const inP=act.filter(o=>inRange(o._date,range));
+  const sales=inP.filter(o=>o.type==="ban"),imports=inP.filter(o=>o.type==="nhap"),expenses=inP.filter(o=>o.type==="chiphi"),returns=inP.filter(o=>o.type==="tra"&&o.loai_tra!=="ncc_tra");
+  const revenue=sales.reduce((s,o)=>s+num(o.dt),0),cogs=sales.reduce((s,o)=>s+cogsOf(o),0);
+  const importTotal=imports.reduce((s,o)=>s+num(o.total),0),expenseTotal=expenses.reduce((s,o)=>s+num(o.tien),0),returnTotal=returns.reduce((s,o)=>s+num(o.tien),0);
+  const profit=revenue-cogs-expenseTotal-returnTotal;
+  const collectedOrders=sales.reduce((s,o)=>s+collectedOf(o).amt,0),customerDebtPeriod=Math.max(0,revenue-collectedOrders);
+  const collectedInRange=act.filter(o=>o.type==="ban"&&inRange(o._collectDate,range)).reduce((s,o)=>s+collectedOf(o).amt,0);
+  const supplierPaid=act.filter(o=>o.type==="nhap"&&o.tt_ncc==="daThanh"||o.type==="nhap"&&o.tt_ncc==="daT").filter(o=>inRange(o._payDate||o._date,range)).reduce((s,o)=>s+num(o.total),0);
+  const cashflow=collectedInRange-supplierPaid-expenseTotal-returnTotal;
+  const allSales=act.filter(o=>o.type==="ban"),allImports=act.filter(o=>o.type==="nhap");
+  const customerDebtAll=allSales.reduce((s,o)=>s+Math.max(0,num(o.dt)-collectedOf(o).amt),0);
+  const supplierDebt=allImports.filter(o=>o.tt_ncc==="chuathanh").reduce((s,o)=>s+num(o.total),0);
+  const supplierUnknown=allImports.filter(o=>!String(o.tt_ncc||"").trim()).reduce((s,o)=>s+num(o.total),0);
+  const soldUnpaid=allImports.filter(o=>o.tt_ncc==="chuathanh"&&truthy(o.used)).reduce((s,o)=>s+num(o.total),0);
+  const inventory=allImports.filter(o=>falsyUsed(o.used)||String(o.used??"").trim()==="").reduce((s,o)=>s+num(o.total),0);
+  return{all,act,inP,sales,imports,expenses,returns,revenue,cogs,importTotal,expenseTotal,returnTotal,profit,margin:revenue?profit/revenue*100:0,collectedOrders,customerDebtPeriod,collectedInRange,supplierPaid,cashflow,customerDebtAll,supplierDebt,supplierUnknown,soldUnpaid,inventory};
+}
+function qualityOf(orders){
+  const all=orders.map(normalize);
+  return[
+    {key:"missingDate",n:all.filter(o=>o._missingDate).length,title:"Dòng thiếu ngày đơn",desc:"Không có ngày thì báo cáo theo tháng phải tạm dùng ngày tạo. Bổ sung ngày bán/nhập/chi thật.",fix:"Ưu tiên bổ sung trước khi chốt tháng."},
+    {key:"blankSupplierStatus",n:all.filter(o=>o.type==="nhap"&&!String(o.tt_ncc||"").trim()).length,title:"Đơn nhập chưa rõ đã trả NCC hay chưa",desc:"Hệ không tự cộng các dòng này vào nợ NCC để tránh báo nợ sai.",fix:"Chọn rõ Chưa trả hoặc Đã trả; nếu đã trả, ghi ngày trả."},
+    {key:"paidNoDate",n:all.filter(o=>o.type==="nhap"&&(o.tt_ncc==="daThanh"||o.tt_ncc==="daT")&&!o._payDate).length,title:"Đã trả NCC nhưng thiếu ngày trả",desc:"Dòng tiền theo tháng sẽ phải tạm dùng ngày nhập.",fix:"Bổ sung ngày chuyển tiền thực tế."},
+    {key:"blankCollectStatus",n:all.filter(o=>o.type==="ban"&&!String(o.ttThanhToan||"").trim()).length,title:"Đơn bán chưa rõ trạng thái thu tiền",desc:"Cần phân biệt chưa thu, thu một phần, đã thu đủ.",fix:"Cập nhật trạng thái và số đã thu thực tế."},
+    {key:"missingCollected",n:all.filter(o=>o.type==="ban"&&(o.daThu===undefined||o.daThu===null||String(o.daThu).trim()==="")).length,title:"Đơn bán chưa ghi số đã thu",desc:"Hệ tạm lấy tiền cọc, có thể thấp hơn tiền khách đã trả.",fix:"Ghi tổng đã thu và ngày thu gần nhất."},
+    {key:"missingAmount",n:all.filter(o=>(o.type==="ban"&&!num(o.dt))||(o.type==="nhap"&&!num(o.total))||(o.type==="chiphi"&&!num(o.tien))).length,title:"Dòng thiếu số tiền chính",desc:"Doanh thu, tổng nhập hoặc chi phí bằng 0/trống.",fix:"Kiểm tra lại chứng từ và bổ sung số tiền."}
+  ];
+}
+
+/* ===== Dữ liệu mẫu (không phải khách thật) ===== */
+function demoOrders(){
+  const now=new Date(),y=now.getFullYear(),m=now.getMonth();
+  const d=(day,off=0)=>new Date(y,m+off,Math.min(day,28)).toISOString();
+  return[
+    {id:"BAN-M01",type:"ban",ten:"Đèn pha LED module 200W",kh:"Khách mẫu A",sl:10,gia:1800000,von:1050000,dt:18000000,coc:5000000,daThu:5000000,ttThanhToan:"mot_phan",ngay:d(3),tt:"complete"},
+    {id:"BAN-M02",type:"ban",ten:"Đèn nhà xưởng UFO 150W",kh:"Khách mẫu B",sl:20,gia:1250000,von:720000,dt:25000000,coc:0,daThu:0,ttThanhToan:"chua_thu",ngay:d(8),tt:"complete"},
+    {id:"BAN-M03",type:"ban",ten:"Nguồn LED Philips 150W",kh:"Khách mẫu C",sl:50,gia:420000,von:260000,dt:21000000,coc:21000000,daThu:21000000,ttThanhToan:"da_thu_du",ngay:d(12),tt:"complete"},
+    {id:"BAN-M04",type:"ban",ten:"Đèn đường LED 100W",kh:"Khách mẫu D",sl:8,gia:2100000,von:1280000,dt:16800000,coc:3000000,daThu:3000000,ttThanhToan:"mot_phan",ngay:d(15,-1),tt:"complete"},
+    {id:"NHAP-M01",type:"nhap",ten:"Module LED 200W",ncc:"NCC mẫu 1",sl:10,total:10500000,ngay:d(2),tt:"complete",tt_ncc:"chuathanh",used:"✔"},
+    {id:"NHAP-M02",type:"nhap",ten:"UFO 150W",ncc:"NCC mẫu 2",sl:20,total:14400000,ngay:d(6),tt:"complete",tt_ncc:"chuathanh",used:"✔"},
+    {id:"NHAP-M03",type:"nhap",ten:"Nguồn Philips 150W",ncc:"NCC mẫu 3",sl:50,total:13000000,ngay:d(10),tt:"complete",tt_ncc:"daThanh",ngay_tt_ncc:d(11),used:"✔"},
+    {id:"NHAP-M04",type:"nhap",ten:"Chip LED dự phòng",ncc:"NCC mẫu 1",sl:100,total:4500000,ngay:d(9),tt:"complete",tt_ncc:"",used:"✗"},
+    {id:"NHAP-M05",type:"nhap",ten:"Đèn đường LED 100W",ncc:"NCC mẫu 4",sl:8,total:10240000,ngay:d(14,-1),tt:"complete",tt_ncc:"daThanh",ngay_tt_ncc:d(5),used:"✔"},
+    {id:"CP-M01",type:"chiphi",ten:"Vận chuyển",hang:"van_chuyen",tien:850000,ngay:d(7),tt:"complete"},
+    {id:"CP-M02",type:"chiphi",ten:"Bao bì",hang:"bao_bi",tien:420000,ngay:d(13),tt:"complete"}
+  ];
+}
+
+let orders=demoOrders(),sourceName="dữ liệu mẫu",period="month",customRange=null;
+const hangLabel={van_chuyen:"Vận chuyển",bao_bi:"Bao bì",nhan_cong:"Nhân công",mat_bang:"Mặt bằng",marketing:"Marketing",khac:"Khác"};
+const tools=[["🧾","Báo giá","Tạo & gửi Zalo","tdl_bao_gia_hop_dong_xuat_kho_Zalo.html"],["📦","Quản lý đơn hàng","Hệ gốc","quan-ly-don-hang.html"],["🚚","Phiếu giao hàng","In phiếu giao","phieu-giao-hang.html"],["🏭","Xuất xưởng","Phiếu sản xuất","phieu-xuat-xuong.html"],["🔔","Chăm sóc KH","Nhắc chăm sóc","cham-soc.html"],["🛡️","Bảo hành","Phiếu bảo hành","bao-hanh.html"],["🏷️","Tem bạc","In tem","tem-bac.html"],["🧮","Tính đèn","Tính ánh sáng","tinh-toan-anh-sang.html"],["🔎","Tra cứu","Kiến thức & hướng dẫn","tra-cuu.html"],["💲","Tra cứu giá","Mở trang chủ hệ gốc",""]];
+
+function rangeFor(){
+  if(customRange)return customRange;
+  const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  let start,end;
+  if(period==="today"){start=today;end=new Date(today)}
+  else if(period==="lastmonth"){start=new Date(now.getFullYear(),now.getMonth()-1,1);end=new Date(now.getFullYear(),now.getMonth(),0)}
+  else if(period==="year"){start=new Date(now.getFullYear(),0,1);end=new Date(now.getFullYear(),11,31)}
+  else if(period==="all"){start=new Date(2000,0,1);end=new Date(2100,11,31)}
+  else{start=new Date(now.getFullYear(),now.getMonth(),1);end=new Date(now.getFullYear(),now.getMonth()+1,0)}
+  end.setHours(23,59,59,999);return{start,end};
+}
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3200)}
+function statusBadge(o){
+  if(o.type==="ban"){const s=o.ttThanhToan;if(s==="da_thu_du")return'<span class="badge b-green">Đã thu đủ</span>';if(s==="mot_phan")return'<span class="badge b-amber">Thu một phần</span>';if(s==="chua_thu")return'<span class="badge b-red">Chưa thu</span>';return'<span class="badge b-gray">Chưa rõ</span>'}
+  if(o.tt_ncc==="daThanh"||o.tt_ncc==="daT")return'<span class="badge b-green">Đã trả</span>';if(o.tt_ncc==="chuathanh")return'<span class="badge b-red">Chưa trả</span>';return'<span class="badge b-gray">Chưa rõ</span>';
+}
+function kpiCard(label,value,exact,hint,color,help){
+  return`<article class="card kpi" style="--c:${color}"><div class="label"><span>${label}</span><button class="helpbtn" data-help="${esc(help)}" aria-label="Giải thích ${esc(label)}">?</button></div><div class="value">${value}</div><div class="exact">${exact}</div><div class="hint">${hint}</div></article>`;
+}
+function render(){
+  const range=rangeFor(),s=calcStats(orders,range),q=qualityOf(orders);
+  $("#sourceLabel").textContent=`Bản sao chuẩn hoá · ${sourceName} · ${orders.length} dòng`;
+  $("#rangeLabel").textContent=period==="all"&&!customRange?"Toàn bộ dữ liệu đã tải":`${fmtDate(range.start)} – ${fmtDate(range.end)}`;
+  $("#periodTitle").textContent=customRange?"Tổng quan khoảng đã chọn":({today:"Tổng quan hôm nay",month:"Tổng quan tháng này",lastmonth:"Tổng quan tháng trước",year:"Tổng quan năm nay",all:"Tổng quan toàn bộ"}[period]||"Tổng quan");
+  $("#kpis").innerHTML=
+    kpiCard("Doanh thu",fmtTr(s.revenue),fmtVND(s.revenue),`${s.sales.length} đơn bán trong kỳ`,"var(--blue)","Doanh thu = tổng giá trị đơn bán không huỷ trong kỳ. Đây chưa phải tiền đã thu.")+
+    kpiCard("Lợi nhuận",fmtTr(s.profit),fmtVND(s.profit),"Sau giá vốn, chi phí và trả khách","var(--green)","Lợi nhuận = doanh thu − giá vốn hàng đã bán − chi phí vận hành − tiền trả khách.")+
+    kpiCard("Biên lợi nhuận",s.margin.toLocaleString("vi-VN",{maximumFractionDigits:1})+"%","Lợi nhuận / doanh thu","Bán 100 đồng thì lãi khoảng "+Math.round(s.margin)+" đồng","var(--violet)","Biên lợi nhuận cho biết hiệu quả bán hàng, không cho biết tiền mặt đang có.")+
+    kpiCard("Đã thu thực tế",fmtTr(s.collectedInRange),fmtVND(s.collectedInRange),"Tiền khách đã trả trong kỳ","var(--amber)","Đã thu lấy từ số đã thu thực tế. Đơn hoàn thành không tự coi là đã thu đủ.");
+  const missing=q.reduce((a,x)=>a+x.n,0);
+  $("#alerts").innerHTML=`
+    <article class="card alert"><div class="ic" style="background:#fef2f2">🧾</div><div><b>Khách còn nợ: ${fmtTr(s.customerDebtAll)}</b><p>Toàn bộ đơn bán đã tải. Trong kỳ đang xem còn nợ ${fmtTr(s.customerDebtPeriod)}.</p></div><a href="#" data-goto="debt">Xem →</a></article>
+    <article class="card alert"><div class="ic" style="background:#fffbeb">⚠️</div><div><b>Nợ NCC xác nhận: ${fmtTr(s.supplierDebt)}</b><p>Đã bán nhưng chưa trả: ${fmtTr(s.soldUnpaid)}. Chưa rõ trạng thái: ${fmtTr(s.supplierUnknown)}.</p></div><a href="#" data-goto="debt">Xem →</a></article>
+    <article class="card alert"><div class="ic" style="background:#eff6ff">✎</div><div><b>${missing} lượt thiếu dữ liệu</b><p>Ngày, đã thu hoặc trạng thái tiền còn thiếu sẽ làm báo cáo lệch.</p></div><a href="#" data-goto="quality">Xem →</a></article>`;
+  $("#cashRows").innerHTML=[
+    ["Đã thu trong kỳ",fmtVND(s.collectedInRange)],["Đã trả NCC trong kỳ",fmtVND(s.supplierPaid)],["Chi phí vận hành trong kỳ",fmtVND(s.expenseTotal)],["Trả khách trong kỳ",fmtVND(s.returnTotal)],
+    ["Dòng tiền ròng kỳ",`<span style="color:${s.cashflow>=0?"var(--green)":"var(--red)"}">${fmtVND(s.cashflow)}</span>`],
+    ["Giá vốn hàng đã bán",fmtVND(s.cogs)],["Tổng nhập trong kỳ",fmtVND(s.importTotal)],["Hàng tồn chưa bán",fmtVND(s.inventory)]
+  ].map(([a,b])=>`<div class="row"><span>${a}</span><b>${b}</b></div>`).join("");
+  const expMap={};s.expenses.forEach(o=>{const k=hangLabel[o.hang]||o.hang||o.ten||"Khác";expMap[k]=(expMap[k]||0)+num(o.tien)});
+  $("#expenseRows").innerHTML=Object.entries(expMap).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="row"><span>${esc(k)}</span><b>${fmtVND(v)}</b></div>`).join("")||'<div class="empty"><b>Chưa có chi phí trong kỳ</b>Đổi khoảng thời gian hoặc kiểm tra dữ liệu chi phí.</div>';
+  const top={};s.sales.forEach(o=>{const items=productsOf(o)||[{ten:o.ten,sl:o.sl,gia:o.gia,von:o.von}];items.forEach(p=>{const k=(p.ten||o.ten||"Không tên").trim();top[k]=top[k]||{sl:0,dt:0};top[k].sl+=num(p.sl);top[k].dt+=num(p.sl)*num(p.gia)})});
+  $("#topRows").innerHTML=Object.entries(top).sort((a,b)=>b[1].sl-a[1].sl).slice(0,6).map(([k,v],i)=>`<div class="row"><span>${i+1}. ${esc(k)}</span><b>${v.sl.toLocaleString("vi-VN")} · ${fmtTr(v.dt)}</b></div>`).join("")||'<div class="empty"><b>Chưa có đơn bán trong kỳ</b>Đổi khoảng thời gian để xem sản phẩm bán chạy.</div>';
+  renderMonthly(s);renderMonthlyAudit();renderSales();renderImports();renderDebt(s);renderQuality(q);
+  $$("[data-help]").forEach(b=>b.onclick=()=>toast(b.dataset.help));
+  $$("[data-goto]").forEach(a=>a.onclick=e=>{e.preventDefault();showView(a.dataset.goto)});
+}
+const inAppsScript=!!(window.google&&google.script&&google.script.run);
+function callCopy(action,data){
+  return new Promise((resolve,reject)=>{
+    google.script.run.withSuccessHandler(out=>{if(!out||out.status!=="ok")reject(new Error((out&&out.msg)||"Apps Script bản sao trả lỗi."));else resolve(out)})
+      .withFailureHandler(err=>reject(new Error(err&&err.message||String(err)))).api(action,data||{});
+  });
+}
+function renderMonthlyAudit(){
+  const act=orders.map(normalize).filter(o=>o.tt!=="cancel"&&o._date);
+  const keys=[...new Set(act.map(o=>o._date.getFullYear()+"-"+String(o._date.getMonth()+1).padStart(2,"0")))].sort().reverse();
+  $("#monthlyAuditBody").innerHTML=keys.map(k=>{
+    const [y,m]=k.split("-").map(Number);
+    const st=calcStats(orders,{start:new Date(y,m-1,1),end:new Date(y,m,0,23,59,59,999)});
+    const missing=act.filter(o=>o._missingDate&&o._date.getFullYear()===y&&o._date.getMonth()===m-1).length;
+    return`<tr><td><b>${String(m).padStart(2,"0")}/${y}</b></td><td class="num">${st.sales.length}</td><td class="num">${fmtVND(st.revenue)}</td><td class="num">${fmtVND(st.profit)}</td><td class="num">${st.margin.toLocaleString("vi-VN",{maximumFractionDigits:1})}%</td><td class="num">${fmtVND(st.collectedInRange)}</td><td class="num">${fmtVND(st.supplierPaid)}</td><td class="num"><b style="color:${st.cashflow>=0?"var(--green)":"var(--red)"}">${fmtVND(st.cashflow)}</b></td><td class="num">${missing?`<span class="badge b-amber">${missing}</span>`:"0"}</td></tr>`;
+  }).join("")||'<tr><td colspan="9"><div class="empty"><b>Chưa có dữ liệu theo tháng</b>Tải dữ liệu bản sao để kiểm tra.</div></td></tr>';
+}
+function renderMonthly(){
+  const now=new Date(),months=[];
+  for(let i=5;i>=0;i--){const start=new Date(now.getFullYear(),now.getMonth()-i,1),end=new Date(now.getFullYear(),now.getMonth()-i+1,0,23,59,59);const s=calcStats(orders,{start,end});months.push({label:"T"+(start.getMonth()+1),rev:s.revenue,profit:s.profit})}
+  const max=Math.max(1,...months.flatMap(x=>[x.rev,Math.abs(x.profit)]));
+  $("#monthlyBars").innerHTML=months.map(x=>`<div class="bar" title="Doanh thu ${fmtVND(x.rev)} · Lợi nhuận ${fmtVND(x.profit)}"><div class="pair"><i style="height:${Math.max(3,x.rev/max*148)}px"></i><i style="height:${Math.max(3,Math.abs(x.profit)/max*148)}px;${x.profit<0?"background:var(--red)":""}"></i></div><small>${x.label}</small></div>`).join("");
+}
+function match(o,q){return !q||JSON.stringify(o).toLowerCase().includes(q.toLowerCase())}
+function renderSales(){
+  const q=$("#salesSearch").value.trim(),rows=orders.map(normalize).filter(o=>o.type==="ban"&&match(o,q)).sort((a,b)=>(b._date||0)-(a._date||0));
+  $("#salesCount").textContent=`${rows.length} đơn · doanh thu ${fmtTr(rows.reduce((s,o)=>s+num(o.dt),0))}`;
+  $("#salesBody").innerHTML=rows.slice(0,150).map(o=>{const c=collectedOf(o);return`<tr><td>${fmtDate(o._date)}${o._missingDate?' <span class="badge b-amber">thiếu ngày</span>':""}</td><td><b>${esc(o.ten||"—")}</b><br><span class="muted small">${esc(o.id||"")}</span></td><td>${esc(o.kh||"—")}</td><td class="num">${fmtVND(num(o.dt))}</td><td class="num">${fmtVND(c.amt)}${c.estimated?' <span class="badge b-amber">tạm tính</span>':""}</td><td class="num"><b>${fmtVND(Math.max(0,num(o.dt)-c.amt))}</b></td><td>${statusBadge(o)}</td></tr>`}).join("")||'<tr><td colspan="7"><div class="empty"><b>Không tìm thấy đơn bán</b>Thử xoá từ khoá tìm kiếm.</div></td></tr>';
+}
+function renderImports(){
+  const q=$("#importsSearch").value.trim(),rows=orders.map(normalize).filter(o=>o.type==="nhap"&&match(o,q)).sort((a,b)=>(b._date||0)-(a._date||0));
+  $("#importsCount").textContent=`${rows.length} đơn · tổng nhập ${fmtTr(rows.reduce((s,o)=>s+num(o.total),0))}`;
+  $("#importsBody").innerHTML=rows.slice(0,150).map(o=>`<tr><td>${fmtDate(o._date)}${o._missingDate?' <span class="badge b-amber">thiếu ngày</span>':""}</td><td><b>${esc(o.ten||"—")}</b><br><span class="muted small">${esc(o.id||"")}</span></td><td>${esc(o.ncc||"—")}</td><td class="num">${fmtVND(num(o.total))}</td><td>${truthy(o.used)?'<span class="badge b-blue">Đã bán</span>':'<span class="badge b-amber">Chưa bán</span>'}</td><td>${statusBadge(o)}</td><td>${fmtDate(o._payDate)}</td></tr>`).join("")||'<tr><td colspan="7"><div class="empty"><b>Không tìm thấy đơn nhập</b>Thử xoá từ khoá tìm kiếm.</div></td></tr>';
+}
+function renderDebt(s){
+  $("#debtCards").innerHTML=`
+    <article class="card kpi" style="--c:var(--red)"><div class="label">Khách còn nợ mình</div><div class="value">${fmtTr(s.customerDebtAll)}</div><div class="exact">${fmtVND(s.customerDebtAll)}</div><div class="hint">Doanh thu trừ đã thu thực tế</div></article>
+    <article class="card kpi" style="--c:var(--amber)"><div class="label">Mình nợ NCC xác nhận</div><div class="value">${fmtTr(s.supplierDebt)}</div><div class="exact">${fmtVND(s.supplierDebt)}</div><div class="hint">Chỉ đơn ghi rõ chưa trả</div></article>
+    <article class="card kpi" style="--c:var(--violet)"><div class="label">Chưa rõ trạng thái NCC</div><div class="value">${fmtTr(s.supplierUnknown)}</div><div class="exact">${fmtVND(s.supplierUnknown)}</div><div class="hint">Cần xác nhận trước khi tính là nợ</div></article>`;
+  const byCust={},bySup={};
+  orders.map(normalize).forEach(o=>{if(o.type==="ban"){const debt=Math.max(0,num(o.dt)-collectedOf(o).amt);if(debt)byCust[o.kh||"Chưa ghi khách"]=(byCust[o.kh||"Chưa ghi khách"]||0)+debt}if(o.type==="nhap"&&o.tt_ncc==="chuathanh")bySup[o.ncc||"Chưa ghi NCC"]=(bySup[o.ncc||"Chưa ghi NCC"]||0)+num(o.total)});
+  const rows=m=>Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([k,v])=>`<div class="row"><span>${esc(k)}</span><b>${fmtVND(v)}</b></div>`).join("")||'<div class="empty"><b>Không có công nợ</b>Dữ liệu hiện tại không ghi khoản nợ nào.</div>';
+  $("#customerDebtRows").innerHTML=rows(byCust);$("#supplierDebtRows").innerHTML=rows(bySup);
+}
+function renderQuality(q){
+  $("#qualityList").innerHTML=q.map(x=>`<article class="checkitem"><div class="n" style="color:${x.n?"var(--amber)":"var(--green)"}">${x.n}</div><div><b>${x.title}</b><p>${x.desc}</p><p><b>Cách sửa:</b> ${x.fix}</p></div></article>`).join("");
+}
+function showView(name){
+  $$(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));
+  $$(".tab").forEach(t=>t.classList.toggle("active",t.dataset.view===name));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$$(".tab").forEach(t=>t.onclick=()=>showView(t.dataset.view));
+$$("#periodFilters .chip").forEach(c=>c.onclick=()=>{period=c.dataset.period;customRange=null;$$("#periodFilters .chip").forEach(x=>x.classList.toggle("active",x===c));render()});
+$("#applyRange").onclick=()=>{const a=parseDate($("#fromDate").value),b=parseDate($("#toDate").value);if(!a||!b)return toast("Tuấn chọn đủ ngày bắt đầu và ngày kết thúc nhé.");b.setHours(23,59,59,999);customRange={start:a,end:b};$$("#periodFilters .chip").forEach(x=>x.classList.remove("active"));render()};
+$("#salesSearch").oninput=renderSales;$("#importsSearch").oninput=renderImports;
+$("#fontBtn").onclick=()=>document.body.classList.toggle("large");
+$("#themeBtn").onclick=()=>document.body.classList.toggle("dark");
+$$("[data-open-help]").forEach(b=>b.onclick=()=>$("#helpModal").classList.add("open"));
+$("#settingsBtn").onclick=()=>{$("#apiUrl").value=localStorage.getItem("crm_copy_api_url")||"";$("#writeUrl").value=localStorage.getItem("crm_copy_write_url")||"";$("#settingsModal").classList.add("open")};
+$$("[data-close]").forEach(b=>b.onclick=()=>b.closest(".modal").classList.remove("open"));
+$$(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open")}));
+$("#demoBtn").onclick=()=>{orders=demoOrders();mergeLocalOrders();sourceName="dữ liệu mẫu + đơn lưu thử";$("#loadStatus").textContent="Đang dùng dữ liệu mẫu.";render();toast("Đã chuyển về dữ liệu mẫu.")};
+$("#loadApiBtn").onclick=async()=>{
+  const url=$("#apiUrl").value.trim();if(!inAppsScript&&!url)return toast("Tuấn dán địa chỉ Apps Script trước nhé.");
+  $("#loadStatus").textContent="Đang tải dữ liệu chỉ đọc…";
+  try{
+    let data;
+    if(inAppsScript){data=await callCopy("getAll",{})}
+    else{const resp=await fetch(url,{method:"POST",body:JSON.stringify({action:"getAll",data:{}})});if(!resp.ok)throw new Error("HTTP "+resp.status);data=await resp.json()}
+    const list=data.orders||data.data||[];
+    if(!Array.isArray(list))throw new Error("Dữ liệu trả về không đúng định dạng danh sách đơn.");
+    orders=list;mergeLocalOrders();sourceName=inAppsScript?"dữ liệu Sheet sao":"dữ liệu thật chỉ đọc + đơn lưu thử";if(url)localStorage.setItem("crm_copy_api_url",url);
+    $("#loadStatus").textContent=`Đã tải ${orders.length} dòng. Bản sao không ghi ngược hệ gốc.`;
+    render();toast(`Đã tải ${orders.length} dòng dữ liệu chỉ đọc.`);
+  }catch(e){$("#loadStatus").textContent="Chưa tải được: "+e.message+" Kiểm tra lại địa chỉ kết nối hoặc quyền truy cập Apps Script."}
+};
+$("#jsonFile").onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{const data=JSON.parse(await f.text());const list=Array.isArray(data)?data:(data.orders||[]);if(!Array.isArray(list)||!list.length)throw new Error("File không có danh sách đơn.");orders=list;sourceName="file JSON";$("#loadStatus").textContent=`Đã nhập ${orders.length} dòng từ file JSON.`;render()}
+  catch(err){$("#loadStatus").textContent="Chưa nhập được file: "+err.message}
+};
+$("#exportBtn").onclick=()=>{
+  const r=rangeFor(),s=calcStats(orders,r);
+  const rows=[["Chỉ số","Giá trị (đ)"],["Kỳ",`${fmtDate(r.start)} - ${fmtDate(r.end)}`],["Doanh thu",s.revenue],["Giá vốn hàng đã bán",s.cogs],["Chi phí vận hành",s.expenseTotal],["Trả khách",s.returnTotal],["Lợi nhuận",s.profit],["Đã thu trong kỳ",s.collectedInRange],["Đã trả NCC trong kỳ",s.supplierPaid],["Dòng tiền ròng",s.cashflow],["Khách còn nợ (toàn bộ)",s.customerDebtAll],["Nợ NCC xác nhận",s.supplierDebt],["Chưa rõ trạng thái NCC",s.supplierUnknown],["Hàng tồn chưa bán",s.inventory]];
+  const csv="\ufeff"+rows.map(x=>x.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="bao-cao-crm-thanh-dat-led.csv";a.click();URL.revokeObjectURL(a.href);
+};
+
+/* ===== Nhập đơn trên bản sao ===== */
+let orderType="nhap",writeEnabled=false,writeSession="";
+const localKey="crm_copy_local_orders_v1";
+function loadLocalOrders(){try{return JSON.parse(localStorage.getItem(localKey)||"[]")}catch(e){return[]}}
+function saveLocalOrders(list){localStorage.setItem(localKey,JSON.stringify(list))}
+function mergeLocalOrders(){const local=loadLocalOrders();const ids=new Set(orders.map(o=>String(o.id)));local.forEach(o=>{if(!ids.has(String(o.id)))orders.unshift(o)});return local.length}
+const orderGuides={
+ nhap:"<b>Hướng dẫn nhập hàng</b><ol><li>Điền tên hàng hoá và nhà cung cấp rõ ràng để sau này bán hàng chọn theo tên này.</li><li>Nhập số lượng và đơn giá, hệ tự tính tổng tiền.</li><li>Chọn ngày nhập và trạng thái nhận hàng.</li><li>Thanh toán NCC chỉ chọn Đã trả khi đã chuyển tiền thật và ghi ngày trả.</li></ol>",
+ ban:"<b>Hướng dẫn bán hàng</b><ol><li>Chọn đơn nhập liên kết nếu có để tự lấy tên hàng và giá vốn.</li><li>Nhập khách, số lượng, giá bán; hệ tự tính doanh thu và lợi nhuận.</li><li>Ghi số đã thu thực tế, không coi đơn hoàn thành là đã thu đủ.</li></ol>",
+ tra:"<b>Hướng dẫn trả hàng</b><ol><li>Chọn trả khách hay nhà cung cấp trả lại.</li><li>Ghi số tiền thực tế đã trả/nhận lại và ngày phát sinh.</li></ol>",
+ chiphi:"<b>Hướng dẫn chi phí</b><ol><li>Chọn hạng mục, ghi nội dung và số tiền.</li><li>Chỉ ghi chi phí vận hành, không ghi giá vốn hàng bán vào đây.</li></ol>"
+};
+function field(label,name,type="text",attrs="",hint=""){return`<div class="field"><label for="f-${name}">${label}</label><input id="f-${name}" name="${name}" type="${type}" ${attrs}>${hint?`<div class="hint">${hint}</div>`:""}</div>`}
+function selectField(label,name,options,attrs=""){return`<div class="field"><label for="f-${name}">${label}</label><select id="f-${name}" name="${name}" ${attrs}>${options.map(([v,t])=>`<option value="${v}">${t}</option>`).join("")}</select></div>`}
+function todayInput(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+function renderOrderForm(){
+  $$("#orderTypeBar .typebtn").forEach(b=>b.classList.toggle("active",b.dataset.otype===orderType));
+  $("#orderGuide").innerHTML=orderGuides[orderType];
+  const today=todayInput();let h='<div class="formgrid">';
+  if(orderType==="nhap"){
+    h+=field("Tên hàng hoá *","ten","text",'required placeholder="Ví dụ: Đèn pha module COB 150W"');
+    h+=field("Nhà cung cấp *","ncc","text",'required placeholder="Tên nhà cung cấp"');
+    h+=field("Số lượng *","sl","number",'required min="0" step="any" value="1"');
+    h+=field("Đơn giá (đ) *","gia","number",'required min="0" step="any" value="0"');
+    h+=field("Tổng tiền (tự tính)","total","text",'readonly');
+    h+=field("Ngày nhập *","ngay","date",`required value="${today}"`);
+    h+=selectField("Nhận hàng","tt",[["complete","Hoàn thành — đã nhận đủ"],["pending","Chờ xử lý — chưa nhận đủ"]]);
+    h+=selectField("Thanh toán NCC","tt_ncc",[["chuathanh","Chưa thanh toán"],["daThanh","Đã thanh toán"]]);
+    h+=field("Ngày thanh toán NCC","ngay_tt_ncc","date",'disabled',"Chỉ bật khi đã thanh toán.");
+  }else if(orderType==="ban"){
+    const imports=orders.filter(o=>o.type==="nhap");
+    h+=`<div class="field full"><label for="f-linked">Đơn nhập liên kết (nên chọn)</label><select id="f-linked" name="linked"><option value="">Không liên kết / nhập tay</option>${imports.slice(0,200).map(o=>`<option value="${esc(o.id)}">${esc(o.ten||o.id)} · ${esc(o.ncc||"")} · ${fmtVND(num(o.total))}${truthy(o.used)?" · đã gắn bán":""}</option>`).join("")}</select><div class="hint">Chọn để tự điền tên hàng và giá vốn, tránh báo lãi sai.</div></div>`;
+    h+=field("Khách hàng *","kh","text",'required placeholder="Tên khách / công ty"');
+    h+=field("Số điện thoại","sdt","tel",'placeholder="09…"',"Dùng để nối hồ sơ khách và chăm sóc.");
+    h+=field("Tên hàng hoá *","ten","text",'required placeholder="Tên sản phẩm"');
+    h+=field("Số lượng *","sl","number",'required min="0" step="any" value="1"');
+    h+=field("Giá bán / đơn vị (đ) *","gia","number",'required min="0" step="any" value="0"');
+    h+=field("Giá vốn / đơn vị (đ)","von","number",'min="0" step="any" value="0"',"Để trống nếu chưa biết; hệ sẽ cảnh báo thiếu vốn.");
+    h+=field("Doanh thu (tự tính)","dt","text",'readonly');
+    h+=field("Đã thu thực tế (đ)","daThu","number",'min="0" step="any" value="0"',"Gồm cọc và các lần khách đã trả.");
+    h+=field("Ngày bán *","ngay","date",`required value="${today}"`);
+    h+=selectField("Trạng thái đơn","tt",[["complete","Hoàn thành"],["pending","Chờ xử lý"]]);
+    h+=field("Kênh bán","kenh","text",'placeholder="Zalo / Website / Khách cũ…"');
+    h+=field("Nhân viên tư vấn","nhanVienTuVan","text",'placeholder="Tên nhân viên"');
+  }else if(orderType==="tra"){
+    h+=field("Nội dung trả hàng *","ten","text",'required placeholder="Sản phẩm / nội dung"');
+    h+=field("Khách / nhà cung cấp","kh","text",'placeholder="Tên đối tác"');
+    h+=field("Số tiền (đ) *","tien","number",'required min="0" step="any" value="0"');
+    h+=field("Ngày phát sinh *","ngay","date",`required value="${today}"`);
+    h+=selectField("Loại trả", "loai_tra",[["tra_khach","Trả tiền cho khách"],["ncc_tra","Nhà cung cấp trả lại"]]);
+    h+=selectField("Trạng thái","tt",[["complete","Hoàn thành"],["pending","Chờ xử lý"]]);
+  }else{
+    h+=selectField("Hạng mục chi phí","hang",[["van_chuyen","Vận chuyển"],["bao_bi","Bao bì"],["nhan_cong","Nhân công"],["mat_bang","Mặt bằng"],["marketing","Marketing"],["khac","Khác"]]);
+    h+=field("Nội dung chi *","ten","text",'required placeholder="Ví dụ: Cước giao hàng"');
+    h+=field("Số tiền (đ) *","tien","number",'required min="0" step="any" value="0"');
+    h+=field("Ngày chi *","ngay","date",`required value="${today}"`);
+    h+=selectField("Trạng thái","tt",[["complete","Đã chi"],["pending","Chưa chi"]]);
+  }
+  h+=`<div class="field full"><label for="f-note">Ghi chú</label><input id="f-note" name="note" type="text" placeholder="Ghi chú thêm nếu cần"></div></div>`;
+  $("#orderFields").innerHTML=h;
+  $("#orderForm").querySelectorAll("input,select").forEach(el=>el.addEventListener("input",updateOrderPreview));
+  const linked=$("#f-linked");if(linked)linked.addEventListener("change",()=>{
+    const o=orders.find(x=>String(x.id)===linked.value);if(!o)return;
+    $("#f-ten").value=o.ten||"";const sl=num(o.sl)||1;$("#f-von").value=Math.round(num(o.gia)||num(o.total)/sl);updateOrderPreview();
+  });
+  const ttNcc=$("#f-tt_ncc");if(ttNcc)ttNcc.addEventListener("change",updateOrderPreview);
+  updateOrderPreview();
+}
+function formValues(){const o={};new FormData($("#orderForm")).forEach((v,k)=>o[k]=String(v).trim());return o}
+function updateOrderPreview(){
+  const v=formValues();let text="";
+  if(orderType==="nhap"){
+    const total=num(v.sl)*num(v.gia);const t=$("#f-total");if(t)t.value=fmtVND(total);
+    const paid=v.tt_ncc==="daThanh";const d=$("#f-ngay_tt_ncc");if(d){d.disabled=!paid;if(paid&&!d.value)d.value=todayInput();if(!paid)d.value=""}
+    text=`Tổng nhập: ${fmtVND(total)} · ${paid?"Đã trả NCC":"Còn nợ NCC "+fmtVND(total)}`;
+  }else if(orderType==="ban"){
+    const dt=num(v.sl)*num(v.gia),ln=dt-num(v.sl)*num(v.von),debt=Math.max(0,dt-num(v.daThu));
+    const d=$("#f-dt");if(d)d.value=fmtVND(dt);
+    text=`Doanh thu: ${fmtVND(dt)} · Lợi nhuận dự kiến: ${fmtVND(ln)} · Khách còn nợ: ${fmtVND(debt)}`;
+  }else if(orderType==="tra"){
+    text=`${v.loai_tra==="ncc_tra"?"Nhà cung cấp trả lại":"Trả tiền cho khách"}: ${fmtVND(num(v.tien))}`;
+  }else{
+    text=`Chi phí vận hành: ${fmtVND(num(v.tien))} · ${v.tt==="complete"?"Đã chi":"Chưa chi"}`;
+  }
+  $("#orderPreview").textContent=text;
+}
+function buildOrder(){
+  const v=formValues();const now=new Date();
+  const prefix={nhap:"NH",ban:"BH",tra:"TH",chiphi:"CP"}[orderType];
+  const o={...v,id:prefix+String(now.getTime()).slice(-8),type:orderType,created_at:now.toISOString(),updated_at:now.toISOString(),_local:!writeEnabled};
+  ["sl","gia","von","daThu","tien"].forEach(k=>{if(o[k]!==undefined)o[k]=num(o[k])});
+  if(orderType==="nhap"){o.total=o.sl*o.gia;o.used=false;if(o.tt_ncc!=="daThanh")o.ngay_tt_ncc=""}
+  if(orderType==="ban"){
+    o.dt=o.sl*o.gia;o.coc=Math.min(o.daThu,o.dt);o.conlai=Math.max(0,o.dt-o.daThu);o.ln=o.dt-o.sl*o.von;
+    o.ttThanhToan=o.conlai<=0?"da_thu_du":(o.daThu>0?"mot_phan":"chua_thu");o.ngayThuCuoi=o.daThu>0?o.ngay:"";
+    if(v.linked)o.used_by=v.linked;
+  }
+  delete o.linked;delete o.total;if(orderType==="nhap")o.total=o.sl*o.gia;delete o.dt;if(orderType==="ban")o.dt=o.sl*o.gia;
+  return o;
+}
+function validateOrder(o){
+  if(!o.ten)return"Tuấn điền tên hàng hoá/nội dung trước nhé.";
+  if(!o.ngay)return"Tuấn chọn ngày phát sinh nhé.";
+  if(orderType==="nhap"&&(!o.ncc||o.sl<=0||o.gia<0))return"Đơn nhập cần nhà cung cấp, số lượng lớn hơn 0 và đơn giá hợp lệ.";
+  if(orderType==="nhap"&&o.tt_ncc==="daThanh"&&!o.ngay_tt_ncc)return"Đã trả NCC thì cần ngày thanh toán thực tế.";
+  if(orderType==="ban"&&(!o.kh||o.sl<=0||o.gia<0))return"Đơn bán cần khách hàng, số lượng lớn hơn 0 và giá bán hợp lệ.";
+  if(orderType==="ban"&&o.daThu>o.dt)return"Số đã thu đang lớn hơn doanh thu, Tuấn kiểm tra lại nhé.";
+  if((orderType==="tra"||orderType==="chiphi")&&o.tien<=0)return"Số tiền cần lớn hơn 0.";
+  return"";
+}
+async function postCopy(action,data){
+  if(inAppsScript)return callCopy(action,{...data,session:writeSession});
+  const url=$("#writeUrl").value.trim();
+  const resp=await fetch(url,{method:"POST",body:JSON.stringify({action,data:{...data,session:writeSession}})});
+  if(!resp.ok)throw new Error("HTTP "+resp.status);
+  const out=await resp.json();if(out.status!=="ok")throw new Error(out.msg||"Apps Script bản sao trả lỗi.");return out;
+}
+$("#addOrderBtn").onclick=()=>{renderOrderForm();$("#orderError").textContent="";$("#orderModal").classList.add("open")};
+$$("#orderTypeBar .typebtn").forEach(b=>b.onclick=()=>{orderType=b.dataset.otype;renderOrderForm()});
+$("#orderForm").addEventListener("submit",async e=>{
+  e.preventDefault();const o=buildOrder(),err=validateOrder(o);
+  if(err){$("#orderError").textContent=err;return}
+  $("#saveOrderBtn").disabled=true;$("#orderError").textContent="";
+  try{
+    if(writeEnabled){
+      await postCopy("add",o);
+      if(o.used_by)await postCopy("update",{id:o.used_by,used:true,used_by:o.id});
+      o._local=false;
+    }else{
+      const local=loadLocalOrders();local.unshift(o);saveLocalOrders(local);
+      if(o.used_by){const imp=orders.find(x=>String(x.id)===String(o.used_by));if(imp){imp.used=true;imp.used_by=o.id}}
+    }
+    orders.unshift(o);render();$("#orderModal").classList.remove("open");
+    toast(writeEnabled?"Đã ghi đơn vào Apps Script bản sao.":"Đã lưu đơn thử trên máy này, chưa ghi hệ gốc.");
+  }catch(ex){$("#orderError").textContent="Chưa lưu được: "+ex.message}
+  $("#saveOrderBtn").disabled=false;
+});
+$("#enableWriteBtn").onclick=async()=>{
+  const url=$("#writeUrl").value.trim(),pin=$("#writePin").value;
+  if(inAppsScript){
+    writeEnabled=true;$("#writeStatus").textContent="Đã bật ghi vào Sheet sao. Giai đoạn thử chưa dùng PIN, không chia sẻ link rộng rãi.";
+    $("#modePill").textContent="BẢN SAO · đang ghi Sheet sao";$("#orderModeNote").textContent="Đơn mới sẽ ghi vào Sheet sao, không ghi hệ gốc.";
+    $("#saveOrderBtn").textContent="Lưu vào bản sao";toast("Đã bật ghi vào bản sao.");return;
+  }
+  if(!url||!pin)return toast("Tuấn nhập địa chỉ Apps Script bản sao và PIN trước nhé.");
+  if(!$("#confirmCopy").checked)return toast("Tuấn xác nhận đây là địa chỉ bản sao trước nhé.");
+  $("#writeStatus").textContent="Đang đăng nhập bản sao…";
+  try{
+    const resp=await fetch(url,{method:"POST",body:JSON.stringify({action:"login",data:{pin}})});
+    const out=await resp.json();if(out.status!=="ok"||!out.session)throw new Error(out.msg||"PIN chưa đúng.");
+    writeSession=out.session;writeEnabled=true;
+    localStorage.setItem("crm_copy_write_url",url);
+    $("#writeStatus").textContent="Đã bật ghi vào Apps Script bản sao trong phiên này.";
+    $("#modePill").textContent="BẢN SAO · đang ghi Apps Script sao";
+    $("#orderModeNote").textContent="Đơn mới sẽ ghi vào Apps Script bản sao đã xác nhận.";
+    $("#saveOrderBtn").textContent="Lưu vào bản sao";
+    toast("Đã bật ghi vào bản sao.");
+  }catch(ex){$("#writeStatus").textContent="Chưa bật được ghi: "+ex.message}
+};
+$("#clearLocalBtn").onclick=()=>{const local=loadLocalOrders();saveLocalOrders([]);orders=orders.filter(o=>!o._local);render();toast(`Đã xoá ${local.length} đơn lưu thử trên máy này.`)};
+mergeLocalOrders();
+if(inAppsScript){
+  writeEnabled=true;sourceName="đang tải dữ liệu Sheet sao";
+  const mp=$("#modePill");if(mp)mp.textContent="BẢN SAO · ghi vào Sheet sao";
+  const on=$("#orderModeNote");if(on)on.textContent="Đơn mới sẽ ghi vào Sheet sao, không ghi hệ gốc.";
+  const sb=$("#saveOrderBtn");if(sb)sb.textContent="Lưu vào bản sao";
+  callCopy("getAll",{}).then(data=>{
+    orders=Array.isArray(data.orders)?data.orders:[];sourceName="dữ liệu Sheet sao";render();
+    toast(`Đã tải ${orders.length} dòng từ Sheet sao.`);
+  }).catch(e=>{sourceName="chưa tải được Sheet sao";render();toast("Chưa tải được dữ liệu bản sao: "+e.message)});
+}
+$("#toolGrid").innerHTML=tools.map(([ic,name,sub,path])=>`<a class="tool" target="_blank" rel="noopener" href="https://quanly.thanhdatled.com/${path}"><span>${ic}</span>${name}<small>${sub}</small></a>`).join("");
+render();
+</script>
+</body>
+</html>
