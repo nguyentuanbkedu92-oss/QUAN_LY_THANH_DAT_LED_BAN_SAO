@@ -255,7 +255,7 @@ details p{color:var(--muted);line-height:1.55}
   <!-- BÁO GIÁ -->
   <div class="view" id="view-quotes">
     <div class="head"><div><h1>Báo giá</h1><div class="sub">Danh sách báo giá/hợp đồng đọc từ tab BaoGia của Sheet CRM 2027.</div></div></div>
-    <article class="card"><h2>Tạo báo giá</h2><div class="secsub">Mỗi dòng hàng ghi dạng: Tên hàng | Số lượng | Đơn giá. Hệ tự tính tổng và lưu vào tab BaoGia.</div><div class="formgrid"><div class="field"><label for="bgKh">Khách hàng *</label><input type="text" id="bgKh" placeholder="Tên khách / công trình" value=""></div><div class="field"><label for="bgSdt">Số điện thoại</label><input type="text" id="bgSdt" placeholder="09…" value=""></div><div class="field"><label for="bgSo">Số báo giá / hợp đồng</label><input type="text" id="bgSo" placeholder="BG-2026-…" value=""></div></div><div class="field"><label for="bgItems">Danh sách hàng *</label><textarea id="bgItems" rows="5" style="width:100%;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:11px;padding:10px" placeholder="Đèn pha LED 200W | 10 | 1800000"></textarea><div class="hint">Mỗi dòng một mặt hàng, ngăn cách bằng dấu |</div></div><div style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn primary" id="bgSave">Lưu &amp; in báo giá</button></div></article><div style="height:14px"></div><article class="card"><h2>Xem trước báo giá</h2><div class="secsub">Sửa thông số bên trên, mẫu dưới cập nhật ngay.</div><div id="bgPreview"></div></article><div style="height:14px"></div><div class="tablewrap"><table><thead><tr><th>Ngày</th><th>Số hợp đồng</th><th>Khách hàng</th><th>SĐT</th><th class="num">Tổng tiền</th><th>Ghi chú</th></tr></thead><tbody id="quoteBody"><tr><td colspan="6"><div class="empty"><b>Đang tải…</b></div></td></tr></tbody></table></div>
+    <article class="card"><h2>Tạo báo giá</h2><div class="secsub">Mỗi dòng hàng ghi dạng: Tên hàng | Số lượng | Đơn giá. Hệ tự tính tổng và lưu vào tab BaoGia.</div><div class="formgrid"><div class="field"><label for="bgKh">Khách hàng *</label><input type="text" id="bgKh" placeholder="Tên khách / công trình" value=""></div><div class="field"><label for="bgSdt">Số điện thoại</label><input type="text" id="bgSdt" placeholder="09…" value=""></div><div class="field"><label for="bgSo">Số báo giá / hợp đồng</label><input type="text" id="bgSo" placeholder="BG-2026-…" value=""></div></div><div class="field"><label for="bgItems">Danh sách hàng *</label><textarea id="bgItems" rows="5" style="width:100%;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:11px;padding:10px" placeholder="Đèn pha LED 200W | 10 | 1800000"></textarea><div class="hint">Mỗi dòng một mặt hàng, ngăn cách bằng dấu |</div></div><div style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn primary" id="bgSave">Lưu &amp; in báo giá</button><button class="btn" id="bgToOrder">Khách chốt → Tạo đơn bán</button></div></article><div style="height:14px"></div><article class="card"><h2>Xem trước báo giá</h2><div class="secsub">Sửa thông số bên trên, mẫu dưới cập nhật ngay.</div><div id="bgPreview"></div></article><div style="height:14px"></div><div class="tablewrap"><table><thead><tr><th>Ngày</th><th>Số hợp đồng</th><th>Khách hàng</th><th>SĐT</th><th class="num">Tổng tiền</th><th>Ghi chú</th></tr></thead><tbody id="quoteBody"><tr><td colspan="6"><div class="empty"><b>Đang tải…</b></div></td></tr></tbody></table></div>
   </div>
 
   <!-- XUẤT XƯỞNG -->
@@ -1204,7 +1204,12 @@ async function searchCatalog(){
     const d=await callCopy("searchPriceCatalog",{q});
     catalogRows=d.rows||[];
     $("#catalogStatus").textContent=`${catalogRows.length} kết quả · tổng ${d.total} dòng bảng giá`;
-    $("#catalogList").innerHTML=catalogRows.map((r,i)=>`<div class="row"><span><b>${esc(r.tenSP||r.maSP)}</b><br>${esc(r.maSP)} · ${esc(r.nguon)}${r.congSuat?" · "+r.congSuat+"W":""} · ${esc(r.cauHinh||"")}<br>Sàn ${fmtVND(r.giaSan)} · Web ${fmtVND(r.giaWeb)} · Lẻ ${fmtVND(r.giaBanLe)} · SL50+ ${fmtVND(r.sl50)}</span><button class="btn" data-catalog-quote="${i}">Đưa sang báo giá</button></div>`).join("")||'<div class="empty"><b>Không tìm thấy</b>Thử mã ngắn hơn hoặc gõ công suất dạng 50w.</div>';
+    $("#catalogList").innerHTML=catalogRows.map((r,i)=>`<div class="row"><span><b>${esc(r.tenSP||r.maSP)}</b><br>${esc(r.maSP)} · ${esc(r.nguon)}${r.congSuat?" · "+r.congSuat+"W":""} · ${esc(r.cauHinh||"")}<br>Sàn ${fmtVND(r.giaSan)} · Web ${fmtVND(r.giaWeb)} · Lẻ ${fmtVND(r.giaBanLe)} · SL50+ ${fmtVND(r.sl50)}</span><span><button class="btn" data-catalog-quote="${i}">Báo giá</button> <button class="btn" data-catalog-copy="${i}">Copy Zalo</button></span></div>`).join("")||'<div class="empty"><b>Không tìm thấy</b>Thử mã ngắn hơn hoặc gõ công suất dạng 50w.</div>';
+    $$("[data-catalog-copy]").forEach(b=>b.onclick=async()=>{
+      const r=catalogRows[Number(b.dataset.catalogCopy)];
+      const text=`🔥 ${r.tenSP||r.maSP}\nMã: ${r.maSP}${r.congSuat?" | "+r.congSuat+"W":""}\n${r.cauHinh?"Cấu hình: "+r.cauHinh+"\n":""}Giá lẻ: ${fmtVND(r.giaBanLe)}\nSL 5-9: ${fmtVND(r.sl59)} | SL 10-19: ${fmtVND(r.sl1019)} | SL 20-49: ${fmtVND(r.sl2049)} | SL 50+: ${fmtVND(r.sl50)}`;
+      try{await navigator.clipboard.writeText(text);toast("Đã copy nội dung Zalo.")}catch(e){toast("Trình duyệt chặn copy, Tuấn thử lại nhé.")}
+    });
     $$("[data-catalog-quote]").forEach(b=>b.onclick=()=>{
       const r=catalogRows[Number(b.dataset.catalogQuote)];
       const line=`${r.tenSP||r.maSP} (${r.maSP}) | 1 | ${r.giaBanLe||r.giaWeb}`;
@@ -1221,6 +1226,23 @@ $("#catalogHealthBtn").onclick=async()=>{
     const d=await callCopy("priceCatalogHealth",{});
     $("#catalogStatus").textContent=`Tổng ${d.total} dòng · trùng ${d.duplicate} · thiếu ảnh ${d.noImage} · thiếu nhóm giá ${d.noGroup} · thiếu giá nhập ${d.noCost} · thiếu giá bán ${d.noPrice}`;
   }catch(e){$("#catalogStatus").textContent="Chưa kiểm tra được: "+e.message}
+};
+
+
+/* Báo giá -> đơn bán, không nhập lại */
+$("#bgToOrder").onclick=()=>{
+  const items=parseItems($("#bgItems").value);
+  if(!$("#bgKh").value.trim()||!items.length){toast("Điền khách hàng và danh sách hàng trước nhé.");return}
+  orderType="ban";renderOrderForm();
+  $("#f-kh").value=$("#bgKh").value.trim();
+  $("#f-sdt").value=$("#bgSdt").value.trim();
+  const total=items.reduce((a,x)=>a+x.sl*x.gia,0);
+  $("#f-ten").value=items.map(x=>x.ten).join("; ");
+  $("#f-sl").value=1;$("#f-gia").value=total;
+  $("#f-note").value="Chuyển từ báo giá "+($("#bgSo").value.trim()||"");
+  updateOrderPreview();
+  $("#orderModal").classList.add("open");
+  toast("Đã điền sẵn đơn bán từ báo giá. Tuấn kiểm tra giá vốn/đã thu rồi lưu.");
 };
 
 mergeLocalOrders();
