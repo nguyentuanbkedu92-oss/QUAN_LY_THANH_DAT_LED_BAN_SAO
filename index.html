@@ -899,12 +899,12 @@ $("#bhSave").onclick=async()=>{
   }catch(e){toast("Chưa lưu được bảo hành: "+e.message)}
 };
 function renderTem(){
-  const ten=$("#temTen").value.trim()||"Tên sản phẩm",ma=$("#temMa").value.trim(),ts=$("#temThongSo").value.trim();
+  const ten=$("#temTen").value.trim()||"Tên sản phẩm",ma=$("#temMa").value.trim(),ts=$("#temCongSuat").value.trim();
   const n=Math.min(60,Math.max(1,num($("#temSl").value)||12));
   const one=`<div class="tool" style="cursor:default"><span style="font-size:15px;margin:0">THÀNH ĐẠT LED</span><b>${esc(ten)}</b><small>${esc(ma)}${ma&&ts?" · ":""}${esc(ts)}<br>Hotline/Zalo: 0986474671</small></div>`;
   $("#temPreview").innerHTML=one.repeat(Math.min(6,n));return {ten,ma,ts,n};
 }
-["temTen","temMa","temThongSo","temSl"].forEach(id=>$("#"+id).oninput=renderTem);
+["temTen","temMa","temCongSuat","temSl"].forEach(id=>$("#"+id).oninput=renderTem);
 $("#temMake").onclick=()=>{
   const t=renderTem();
   if(!$("#temTen").value.trim())return toast("Tuấn điền tên sản phẩm trước nhé.");
