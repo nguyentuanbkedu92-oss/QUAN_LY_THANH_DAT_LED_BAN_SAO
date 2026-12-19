@@ -117,6 +117,14 @@ body.dark{--bg:#0a101d;--card:#111a2b;--text:#e8edf7;--muted:#93a2ba;--line:#223
   .actions{width:100%}.actions .btn{flex:1}
   .actions #addOrderBtn{flex:2}
 }
+
+/* Gọn, dễ dùng, ghi chú người mới */
+.card{padding:16px}.secsub{margin-bottom:10px}
+.quickstart{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0}
+.quickstart b{color:var(--text)}.quickstart span{color:var(--muted)}
+details{border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:9px 0;background:var(--card)}
+summary{cursor:pointer;font-weight:800;min-height:28px}
+details p{color:var(--muted);line-height:1.55}
 </style>
 </head>
 <body class="dark">
@@ -380,14 +388,15 @@ body.dark{--bg:#0a101d;--card:#111a2b;--text:#e8edf7;--muted:#93a2ba;--line:#223
 <div class="modal" id="helpModal" role="dialog" aria-modal="true" aria-label="Hướng dẫn sử dụng">
   <div class="dialog">
     <button class="btn ghost close" data-close>✕</button>
-    <h2>Hướng dẫn nhanh</h2><p class="muted">Đọc 1 phút là dùng được. Ghi chú chi tiết nằm trong mục “Chuẩn CRM”.</p>
-    <details open><summary>1. Xem tình hình kinh doanh</summary><p>Ở “Tổng quan”, chọn Hôm nay / Tháng này / Tháng trước. Nhìn 4 thẻ đầu: doanh thu, lợi nhuận, biên lợi nhuận, đã thu thực tế. Sau đó xem “Cần xử lý trước”.</p></details>
-    <details><summary>2. Kiểm tra tiền và công nợ</summary><p>“Tiền &amp; công nợ” cho biết tiền đã thu, đã trả NCC và dòng tiền. Mục “Công nợ” liệt kê khách còn nợ và NCC mình còn nợ.</p></details>
-    <details><summary>3. Tìm một đơn</summary><p>Vào “Đơn bán” hoặc “Nhập hàng”, gõ mã đơn, tên khách/NCC hoặc sản phẩm vào ô tìm kiếm.</p></details>
-    <details><summary>4. Thêm đơn hàng</summary><p>Bấm “+ Thêm đơn”, chọn Nhập hàng / Bán hàng / Trả hàng / Chi phí và điền các ô có dấu *. Mở bằng link bản sao thì đơn ghi thẳng vào Sheet sao. Mở file rời trên máy thì đơn chỉ lưu thử trên máy đó.</p></details>
-    <details><summary>5. Link bản sao và PIN</summary><p>Mở link GitHub bản sao là hệ tự tải dữ liệu Sheet sao, không cần dán địa chỉ. GitHub giữ giao diện cho nhanh, Apps Script chỉ làm API đọc/ghi, Sheet sao chứa dữ liệu. Giai đoạn thử chưa bật PIN nên chỉ giữ link cho người được giao việc; khi dùng thật sẽ bật PIN phía máy chủ.</p></details>
-    <details><summary>6. Kiểm tra dữ liệu các tháng</summary><p>Ở Tổng quan, kéo xuống “Kiểm tra dữ liệu theo tháng” để xem doanh thu, lợi nhuận, đã thu, đã trả NCC và dòng tiền từng tháng. Cột “Thiếu ngày” cho biết tháng nào số còn tạm tính.</p></details>
-    <details><summary>7. Khi số liệu có cảnh báo</summary><p>Vào “Dữ liệu cần bổ sung”. Bổ sung ngày, đã thu, trạng thái trả NCC trong hệ gốc khi đã duyệt, rồi tải lại để kiểm tra.</p></details>
+    <h2>Hướng dẫn cho người mới</h2><p class="muted">Không biết gì cũng dùng được: cứ làm theo từng bước. Ô có dấu * là bắt buộc. Sửa thông số là mẫu xem trước đổi ngay.</p>
+    <details open><summary>1. Xem tình hình kinh doanh</summary><p>Ở Dashboard chọn Hôm nay / Tháng này / Tháng trước. Nhìn Doanh thu, Lợi nhuận, Tiền thu về, Dòng tiền. Kéo xuống “Cần xử lý trước” để biết khách nào còn nợ, NCC nào chưa trả.</p></details>
+    <details><summary>2. Thêm đơn hàng</summary><p>Bấm “+ Thêm đơn” → chọn Nhập hàng / Bán hàng / Trả hàng / Chi phí → điền ô có dấu * → Lưu. Đơn ghi vào Sheet sao. Thu tiền khách thì vào Đơn bán bấm “Thu tiền”; trả NCC thì vào Nhập hàng bấm “Trả NCC”.</p></details>
+    <details><summary>3. Báo giá, Chăm sóc KH</summary><p>Báo giá: điền khách và hàng dạng “Tên | Số lượng | Đơn giá”, xem trước rồi Lưu &amp; in. Chăm sóc KH: ghi việc cần gọi lại/gửi báo giá, làm xong bấm “Đã xử lý”.</p></details>
+    <details><summary>4. Xuất xưởng, Bảo hành</summary><p>Xuất xưởng: điền dự án, khách, sản phẩm và 7 thông số, xem trước chứng nhận rồi Lưu &amp; in. Bảo hành: điền khách, sản phẩm, số tháng bảo hành; hệ tự tính ngày hết hạn.</p></details>
+    <details><summary>5. Tem bạc, Phiếu giao hàng</summary><p>Tem bạc: sửa thông số, xem trước tem, Xuất ảnh PNG hoặc in nhiều tem. Phiếu giao hàng: điền người nhận, địa chỉ, ghi chú shipper, tên hàng; xem trước phiếu A5, Xuất ảnh A5 hoặc Lưu &amp; in.</p></details>
+    <details><summary>6. Tính đèn, Tra cứu, Tra cứu giá</summary><p>Tính đèn: nhập dài × rộng, lux cần, lumen mỗi đèn rồi bấm Tính. Tra cứu: gõ từ khoá kỹ thuật/quy trình. Tra cứu giá: gõ tên sản phẩm để xem giá bán và giá nhập gần nhất.</p></details>
+    <details><summary>7. Khi số liệu có cảnh báo</summary><p>Vào “Dữ liệu cần bổ sung” xem thiếu ngày/thiếu đã thu/chưa rõ trả NCC ở đâu. Bổ sung đúng dữ liệu rồi tải lại trang. Đơn hoàn thành không tự coi là đã thu đủ.</p></details>
+    <details><summary>8. An toàn</summary><p>Đây là bản sao thử, chưa bật PIN, chỉ gửi link cho người được giao việc. Không sửa hệ gốc khi chưa được Tuấn duyệt.</p></details>
   </div>
 </div>
 
@@ -1173,6 +1182,12 @@ $("#ghPng").onclick=()=>{
 /* Điện thoại: chuyển mục cuộn về đầu, menu tự đưa mục đang chọn vào tầm nhìn */
 const _showViewBase=showView;
 showView=function(name){_showViewBase(name);if(window.innerWidth<=940){window.scrollTo({top:0,behavior:"smooth"});const t=document.querySelector('.tab[data-view="'+name+'"]');if(t)t.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"})}};
+
+
+const qs=$("#quickStart");
+if(qs){if(localStorage.getItem("crm_hide_quick")==="1")qs.style.display="none";
+$("#hideQuick").onclick=()=>{qs.style.display="none";localStorage.setItem("crm_hide_quick","1")}}
+$$("[data-open-help]").forEach(b=>b.onclick=()=>$("#helpModal").classList.add("open"));
 
 mergeLocalOrders();
 {
