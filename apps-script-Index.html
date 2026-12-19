@@ -131,6 +131,7 @@ details p{color:var(--muted);line-height:1.55}
 .navgroup{pointer-events:none;font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin:16px 10px 6px}.quote-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.quote-tab{flex:1;min-width:105px;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:700;cursor:pointer}.quote-tab.active{background:#e87722;color:#fff;border-color:#e87722}
 @media(min-width:941px){.top{width:262px}.wrap{margin-left:262px}.tabs{width:262px;display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:7px;padding:10px 12px 20px}.navgroup{grid-column:1/-1;margin:10px 2px 1px}.tab{min-height:58px;padding:8px 6px;text-align:center;white-space:normal;line-height:1.25;background:#111c30;border:1px solid #22304a;border-radius:12px;font-size:13px}.tab:hover{border-color:#3b82f6;color:#fff}.tab.active{background:#1d4ed8;border-color:#60a5fa;color:#fff}.tab[data-view="overview"]{grid-column:1/-1;min-height:46px}}
 @media(max-width:940px){.navgroup{display:none}}
+.topfilter{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px;margin-top:10px}.topfilter label{font-size:12px;color:var(--muted);font-weight:700}.topfilter select{width:100%;margin-top:4px;min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);padding:8px}@media(max-width:580px){.topfilter{grid-template-columns:1fr 1fr}.topfilter label:last-child{grid-column:1/-1}}
 </style>
 </head>
 <body class="dark">
@@ -218,7 +219,7 @@ details p{color:var(--muted);line-height:1.55}
 
     <section class="grid2e">
       <article class="card"><h2>Phân bổ chi phí</h2><div class="secsub">Chỉ gồm dòng chi phí, không gồm giá vốn hàng bán.</div><div class="rows" id="expenseRows"></div></article>
-      <article class="card"><h2>Sản phẩm bán chạy trong kỳ</h2><div class="secsub">Xếp theo số lượng bán, cùng kỳ với bộ lọc phía trên.</div><div class="rows" id="topRows"></div></article>
+      <article class="card"><h2>Sản phẩm bán chạy</h2><div class="secsub">Lọc riêng theo tháng, năm; xếp theo số lượng hoặc doanh thu.</div><div class="topfilter"><label>Tháng<select id="topMonth"><option value="all">Tất cả tháng</option></select></label><label>Năm<select id="topYear"><option value="all">Tất cả năm</option></select></label><label>Xếp theo<select id="topSort"><option value="sl">Số lượng bán</option><option value="dt">Doanh thu</option><option value="ln">Lợi nhuận</option></select></label></div><div class="small muted" id="topSummary" style="margin:8px 0"></div><div class="rows" id="topRows"></div></article>
     </section>
   </div>
 
@@ -629,6 +630,41 @@ function statusBadge(o){
 function kpiCard(label,value,exact,hint,color,help){
   return`<article class="card kpi" style="--c:${color}"><div class="label"><span>${label}</span><button class="helpbtn" data-help="${esc(help)}" aria-label="Giải thích ${esc(label)}">?</button></div><div class="value">${value}</div><div class="exact">${exact}</div><div class="hint">${hint}</div></article>`;
 }
+
+function renderTopProducts(){
+  const monthEl=$("#topMonth"),yearEl=$("#topYear"),sortEl=$("#topSort");
+  if(!monthEl||!yearEl||!sortEl)return;
+  const sales=orders.map(normalize).filter(o=>o.type==="ban"&&o.tt!=="cancel"&&o._date);
+  if(!monthEl.dataset.ready){
+    monthEl.innerHTML='<option value="all">Tất cả tháng</option>'+Array.from({length:12},(_,i)=>`<option value="${i+1}">Tháng ${i+1}</option>`).join("");
+    const now=new Date();monthEl.value=String(now.getMonth()+1);monthEl.dataset.ready="1";
+  }
+  const years=[...new Set(sales.map(o=>o._date.getFullYear()))].sort((a,b)=>b-a);
+  const oldYear=yearEl.value||String(new Date().getFullYear());
+  yearEl.innerHTML='<option value="all">Tất cả năm</option>'+years.map(y=>`<option value="${y}">${y}</option>`).join("");
+  yearEl.value=years.includes(+oldYear)?oldYear:(years[0]?String(years[0]):"all");
+  monthEl.onchange=renderTopProducts;yearEl.onchange=renderTopProducts;sortEl.onchange=renderTopProducts;
+  const m=monthEl.value,y=yearEl.value,sort=sortEl.value;
+  const filtered=sales.filter(o=>(m==="all"||o._date.getMonth()+1===+m)&&(y==="all"||o._date.getFullYear()===+y));
+  const top={};
+  filtered.forEach(o=>{
+    const items=productsOf(o)||[{ten:o.ten,sl:o.sl,gia:o.gia,von:o.von}];
+    items.forEach(p=>{
+      const k=String(p.ten||o.ten||"Không tên").trim()||"Không tên";
+      const sl=num(p.sl)||1;
+      const dt=num(p.gia)?sl*num(p.gia):(items.length===1?num(o.dt):0);
+      const ln=dt-sl*num(p.von);
+      top[k]=top[k]||{sl:0,dt:0,ln:0,orders:0};
+      top[k].sl+=sl;top[k].dt+=dt;top[k].ln+=ln;top[k].orders++;
+    });
+  });
+  const list=Object.entries(top).sort((a,b)=>b[1][sort]-a[1][sort]).slice(0,10);
+  const totalSl=filtered.reduce((s,o)=>s+(productsOf(o)||[{sl:o.sl}]).reduce((a,p)=>a+(num(p.sl)||1),0),0);
+  const totalDt=filtered.reduce((s,o)=>s+num(o.dt),0);
+  const label=(m==="all"?"Tất cả tháng":"Tháng "+m)+(y==="all"?" · tất cả năm":"/"+y);
+  $("#topSummary").textContent=`${label}: ${filtered.length} đơn bán · ${totalSl.toLocaleString("vi-VN")} sản phẩm · doanh thu ${fmtVND(totalDt)}`;
+  $("#topRows").innerHTML=list.map(([k,v],i)=>`<div class="row"><span>${i+1}. ${esc(k)}<br><small class="muted">${v.orders} lượt bán · lãi ${fmtTr(v.ln)}</small></span><b>${v.sl.toLocaleString("vi-VN")} · ${fmtTr(v.dt)}</b></div>`).join("")||'<div class="empty"><b>Chưa có đơn bán trong tháng/năm này</b>Chọn tháng hoặc năm khác để xem.</div>';
+}
 function render(){
   const range=rangeFor(),s=calcStats(orders,range),q=qualityOf(orders);
   $("#sourceLabel").textContent=`CRM 2027 chuẩn hoá · ${sourceName} · ${orders.length} dòng`;
@@ -661,8 +697,7 @@ function render(){
   const expList=Object.entries(expMap).sort((a,b)=>b[1]-a[1]),expColors=["#38bdf8","#34d399","#facc15","#f472b6","#a78bfa","#fb923c"];
   let expAcc=0;const expGrad=expList.map(([k,v],i)=>{const a=s.expenseTotal?expAcc/s.expenseTotal*360:0;expAcc+=v;const b=s.expenseTotal?expAcc/s.expenseTotal*360:0;return `${expColors[i%expColors.length]} ${a}deg ${b}deg`}).join(",");
   $("#expenseRows").innerHTML=expList.length?`<div class="donut" style="background:conic-gradient(${expGrad})"></div>`+expList.map(([k,v],i)=>`<div class="row"><span><i class="dot" style="background:${expColors[i%expColors.length]}"></i>${esc(k)}</span><b>${fmtVND(v)}</b></div>`).join(""):'<div class="empty"><b>Chưa có chi phí trong kỳ</b>Đổi khoảng thời gian hoặc kiểm tra dữ liệu chi phí.</div>';
-  const top={};s.sales.forEach(o=>{const items=productsOf(o)||[{ten:o.ten,sl:o.sl,gia:o.gia,von:o.von}];items.forEach(p=>{const k=(p.ten||o.ten||"Không tên").trim();top[k]=top[k]||{sl:0,dt:0};top[k].sl+=num(p.sl);top[k].dt+=num(p.sl)*num(p.gia)})});
-  $("#topRows").innerHTML=Object.entries(top).sort((a,b)=>b[1].sl-a[1].sl).slice(0,6).map(([k,v],i)=>`<div class="row"><span>${i+1}. ${esc(k)}</span><b>${v.sl.toLocaleString("vi-VN")} · ${fmtTr(v.dt)}</b></div>`).join("")||'<div class="empty"><b>Chưa có đơn bán trong kỳ</b>Đổi khoảng thời gian để xem sản phẩm bán chạy.</div>';
+  renderTopProducts();
   renderMonthly(s);renderMonthlyAudit();renderSales();renderImports();renderAllOrders();renderCustomers();renderDebt(s);renderQuality(q);
   $$("[data-help]").forEach(b=>b.onclick=()=>toast(b.dataset.help));
   $$("[data-goto]").forEach(a=>a.onclick=e=>{e.preventDefault();showView(a.dataset.goto)});
