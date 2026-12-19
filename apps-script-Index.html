@@ -325,8 +325,8 @@ details p{color:var(--muted);line-height:1.55}
     <div class="head"><div><h1>Công nợ</h1><div class="sub">Ba nhóm tách riêng: khách nợ mình, mình nợ NCC, và khoản chưa rõ trạng thái.</div></div></div>
     <div class="grid3" id="debtCards"></div>
     <section class="grid2e">
-      <article class="card"><h2>Khách còn nợ nhiều nhất</h2><div class="secsub">Tính trên toàn bộ dữ liệu đã tải, không theo bộ lọc tháng.</div><div class="rows" id="customerDebtRows"></div></article>
-      <article class="card"><h2>Nợ nhà cung cấp theo NCC</h2><div class="secsub">Chỉ cộng đơn ghi rõ “chưa thanh toán”.</div><div class="rows" id="supplierDebtRows"></div></article>
+      <article class="card"><h2>Khách còn nợ nhiều nhất</h2><div class="secsub">Bấm Đã thu đủ khi khách thanh toán; hệ ghi vào Sheet CRM 2027 và tự giảm công nợ.</div><div class="rows" id="customerDebtRows"></div></article>
+      <article class="card"><h2>Nợ nhà cung cấp theo NCC</h2><div class="secsub">Bấm Đã thanh toán khi Tuấn đã trả đủ cho NCC; hệ ghi ngày trả và tự giảm công nợ.</div><div class="rows" id="supplierDebtRows"></div></article>
     </section>
   </div>
 
@@ -633,15 +633,16 @@ function renderImports(){
   $("#importsCount").textContent=`${rows.length} đơn · tổng nhập ${fmtTr(rows.reduce((s,o)=>s+num(o.total),0))}`;
   $("#importsBody").innerHTML=rows.slice(0,150).map(o=>`<tr><td>${fmtDate(o._date)}${o._missingDate?' <span class="badge b-amber">thiếu ngày</span>':""}</td><td><b>${esc(o.ten||"—")}</b><br><span class="muted small">${esc(o.id||"")}</span></td><td>${esc(o.ncc||"—")}</td><td class="num">${fmtVND(num(o.total))}</td><td>${truthy(o.used)?'<span class="badge b-blue">Đã bán</span>':'<span class="badge b-amber">Chưa bán</span>'}</td><td>${statusBadge(o)}</td><td>${fmtDate(o._payDate)}</td><td><button class="btn" data-act="tra" data-id="${esc(o.id)}">Trả NCC</button> <button class="btn" data-act="del" data-id="${esc(o.id)}">Xoá</button></td></tr>`).join("")||'<tr><td colspan="8"><div class="empty"><b>Không tìm thấy đơn nhập</b>Thử xoá từ khoá tìm kiếm.</div></td></tr>';
 }
+function canonNcc(v){const t=String(v||"").trim();if(!t)return"Chưa ghi NCC";return t.toLowerCase()==="hk"?"Hk":t}
 function renderDebt(s){
   $("#debtCards").innerHTML=`
     <article class="card kpi" style="--c:var(--red)"><div class="label">Khách còn nợ mình</div><div class="value">${fmtTr(s.customerDebtAll)}</div><div class="exact">${fmtVND(s.customerDebtAll)}</div><div class="hint">Doanh thu trừ đã thu thực tế</div></article>
     <article class="card kpi" style="--c:var(--amber)"><div class="label">Mình nợ NCC xác nhận</div><div class="value">${fmtTr(s.supplierDebt)}</div><div class="exact">${fmtVND(s.supplierDebt)}</div><div class="hint">Chỉ đơn ghi rõ chưa trả</div></article>
     <article class="card kpi" style="--c:var(--violet)"><div class="label">Chưa rõ trạng thái NCC</div><div class="value">${fmtTr(s.supplierUnknown)}</div><div class="exact">${fmtVND(s.supplierUnknown)}</div><div class="hint">Cần xác nhận trước khi tính là nợ</div></article>`;
   const byCust={},bySup={};
-  orders.map(normalize).forEach(o=>{if(o.type==="ban"){const debt=Math.max(0,num(o.dt)-collectedOf(o).amt);if(debt)byCust[o.kh||"Chưa ghi khách"]=(byCust[o.kh||"Chưa ghi khách"]||0)+debt}if(o.type==="nhap"&&o.tt_ncc==="chuathanh")bySup[o.ncc||"Chưa ghi NCC"]=(bySup[o.ncc||"Chưa ghi NCC"]||0)+num(o.total)});
-  const rows=m=>Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([k,v])=>`<div class="row"><span>${esc(k)}</span><b>${fmtVND(v)}</b></div>`).join("")||'<div class="empty"><b>Không có công nợ</b>Dữ liệu hiện tại không ghi khoản nợ nào.</div>';
-  $("#customerDebtRows").innerHTML=rows(byCust);$("#supplierDebtRows").innerHTML=rows(bySup);
+  orders.map(normalize).forEach(o=>{if(o.type==="ban"){const debt=Math.max(0,num(o.dt)-collectedOf(o).amt);if(debt)byCust[o.kh||"Chưa ghi khách"]=(byCust[o.kh||"Chưa ghi khách"]||0)+debt}if(o.type==="nhap"&&o.tt_ncc==="chuathanh")bySup[canonNcc(o.ncc)]=(bySup[canonNcc(o.ncc)]||0)+num(o.total)});
+  const rows=(m,act,label)=>Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([k,v])=>`<div class="row"><span>${esc(k)}<br><b>${fmtVND(v)}</b></span><button class="btn primary" data-act="${act}" data-name="${esc(k)}" data-amount="${v}">${label}</button></div>`).join("")||'<div class="empty"><b>Không có công nợ</b>Dữ liệu hiện tại không ghi khoản nợ nào.</div>';
+  $("#customerDebtRows").innerHTML=rows(byCust,"debtThu","Đã thu đủ");$("#supplierDebtRows").innerHTML=rows(bySup,"debtTra","Đã thanh toán");
 }
 function renderQuality(q){
   $("#qualityList").innerHTML=q.map(x=>`<article class="checkitem"><div class="n" style="color:${x.n?"var(--amber)":"var(--green)"}">${x.n}</div><div><b>${x.title}</b><p>${x.desc}</p><p><b>Cách sửa:</b> ${x.fix}</p></div></article>`).join("");
@@ -698,6 +699,21 @@ document.addEventListener("click",async e=>{
       const v=prompt("Số tiền trả nhà cung cấp cho đơn "+id+" (đồng):",o?String(num(o.total)):"");if(!v)return;
       const amt=num(v);if(amt<=0)return toast("Số tiền chưa đúng.");
       await postCopy("traNCC",{id,soTien:amt});if(o){o.tt_ncc="daThanh";o.ngay_tt_ncc=new Date().toISOString().slice(0,10)}render();toast("Đã ghi trả NCC vào Sheet CRM 2027.");
+    }else if(act==="debtThu"){
+      const name=b.dataset.name,total=num(b.dataset.amount);
+      const v=prompt("Số tiền đã thu của "+name+" (đồng). Để nguyên nếu thu đủ:",String(total));if(!v)return;
+      let amt=num(v);if(amt<=0||amt>total)return toast("Số tiền chưa đúng hoặc lớn hơn công nợ.");
+      if(!confirm("Ghi thu "+fmtVND(amt)+" của "+name+" vào CRM 2027?"))return;
+      const ds=orders.map(normalize).filter(o=>o.type==="ban"&&(o.kh||"Chưa ghi khách")===name&&Math.max(0,num(o.dt)-collectedOf(o).amt)>0).sort((a,b2)=>(a._date||0)-(b2._date||0));
+      for(const o of ds){if(amt<=0)break;const debt=Math.max(0,num(o.dt)-collectedOf(o).amt),pay=Math.min(debt,amt);
+        await postCopy("thuTien",{id:o.id,soTien:pay});const raw=orders.find(x=>String(x.id)===String(o.id));if(raw){raw.daThu=num(raw.daThu)+pay;raw.conlai=Math.max(0,num(raw.dt)-raw.daThu);raw.ttThanhToan=raw.conlai<=0?"da_thu_du":"mot_phan"}amt-=pay;}
+      render();toast("Đã ghi thu tiền của "+name+" vào CRM 2027.");
+    }else if(act==="debtTra"){
+      const name=b.dataset.name,total=num(b.dataset.amount);
+      if(!confirm("Xác nhận Tuấn đã thanh toán đủ "+fmtVND(total)+" cho "+name+"? Hệ sẽ ghi ngày trả hôm nay vào CRM 2027."))return;
+      const ds=orders.map(normalize).filter(o=>o.type==="nhap"&&o.tt_ncc==="chuathanh"&&canonNcc(o.ncc)===name);
+      for(const o of ds){await postCopy("traNCC",{id:o.id,soTien:num(o.total)});const raw=orders.find(x=>String(x.id)===String(o.id));if(raw){raw.tt_ncc="daThanh";raw.ngay_tt_ncc=new Date().toISOString().slice(0,10)}}
+      render();toast("Đã ghi thanh toán đủ cho "+name+" vào CRM 2027.");
     }else if(act==="careDone"){
       await postCopy("markDone",{id});moduleLoaded.care=false;loadModule("care");toast("Đã đóng việc chăm sóc.");
     }
