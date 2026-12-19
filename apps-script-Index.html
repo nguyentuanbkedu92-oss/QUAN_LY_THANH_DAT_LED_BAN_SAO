@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap" rel="stylesheet">
 <title>Thành Đạt LED — CRM chuẩn hoá (CRM 2027)</title>
 <style>
 :root{--bg:#f4f6fb;--card:#fff;--text:#172033;--muted:#667085;--line:#e2e8f0;--blue:#2563eb;--green:#059669;--red:#dc2626;--amber:#d97706;--violet:#7c3aed;--soft:#eff6ff;--radius:16px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Be Vietnam Pro",Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 body.large{font-size:17px}body.dark{--bg:#0b1220;--card:#131c2e;--text:#eef2ff;--muted:#a5b4c9;--line:#26334d;--soft:#16243f}
 a{color:inherit}button,input,select{font:inherit}button{cursor:pointer}
 .top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -1124,7 +1125,7 @@ $("#clearLocalBtn").onclick=()=>{const local=loadLocalOrders();saveLocalOrders([
 /* ===== Module chuyên nghiệp đồng bộ: bảo hành, tem, tính đèn, giao hàng, tra cứu ===== */
 function printSlip(title, bodyHtml){
   const w=window.open("","_blank");if(!w)return toast("Trình duyệt đang chặn cửa sổ in, Tuấn cho phép mở cửa sổ mới nhé.");
-  w.document.write(`<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font-family:Arial,sans-serif;color:#111;margin:36px}h1{text-align:center;font-size:22px}.brand{text-align:center;font-weight:800;color:#b45309;letter-spacing:.04em}.sub{text-align:center;color:#555;margin-bottom:22px}table{width:100%;border-collapse:collapse;margin:16px 0}th,td{border:1px solid #bbb;padding:9px;text-align:left}th{background:#f3f4f6}.num{text-align:right}.sign{display:flex;justify-content:space-between;margin-top:44px;text-align:center}.sign div{width:42%}.labels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.label{border:1.5px solid #999;border-radius:10px;padding:12px;text-align:center}.label b{color:#b45309}</style></head><body><div class="brand">THÀNH ĐẠT LED · TDL</div><div class="sub">938 Quang Trung, Yên Nghĩa, Hà Nội · Hotline/Zalo: 0986474671</div><h1>${esc(title)}</h1>${bodyHtml}<script>window.onload=()=>window.print()<\/script></body></html>`);
+  w.document.write(`<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>${esc(title)}</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap" rel="stylesheet"><style>body{font-family:"Be Vietnam Pro",Arial,sans-serif;color:#111;margin:36px}h1{text-align:center;font-size:22px}.brand{text-align:center;font-weight:800;color:#b45309;letter-spacing:.04em}.sub{text-align:center;color:#555;margin-bottom:22px}table{width:100%;border-collapse:collapse;margin:16px 0}th,td{border:1px solid #bbb;padding:9px;text-align:left}th{background:#f3f4f6}.num{text-align:right}.sign{display:flex;justify-content:space-between;margin-top:44px;text-align:center}.sign div{width:42%}.labels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.label{border:1.5px solid #999;border-radius:10px;padding:12px;text-align:center}.label b{color:#b45309}</style></head><body><div class="brand">THÀNH ĐẠT LED · TDL</div><div class="sub">938 Quang Trung, Yên Nghĩa, Hà Nội · Hotline/Zalo: 0986474671</div><h1>${esc(title)}</h1>${bodyHtml}<script>window.onload=()=>window.print()<\/script></body></html>`);
   w.document.close();
 }
 
@@ -1135,7 +1136,7 @@ function printExact(title,bodyHtml,pageSize){
   w.document.write(`<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>${esc(title)}</title><style>
   @page{size:${size};margin:8mm}
   *{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
-  body{font-family:Arial,"Be Vietnam Pro",sans-serif;color:#111;margin:0;background:#fff}
+  body{font-family:"Be Vietnam Pro",Arial,sans-serif;color:#111;margin:0;background:#fff}
   .printdoc{width:100%}.printdoc>div{width:100%!important;max-width:none!important;min-width:0!important;box-shadow:none!important}
   button{display:none!important}table{page-break-inside:auto}tr{page-break-inside:avoid}
   </style></head><body><div class="printdoc">${bodyHtml}</div><script>window.onload=()=>setTimeout(()=>window.print(),250)<\/script></body></html>`);
@@ -1271,7 +1272,7 @@ render=function(){_renderBase();renderPrice()};
 function temData(){return{ten:$("#temTen").value.trim(),ma:$("#temMa").value.trim(),cs:$("#temCongSuat").value.trim(),chip:$("#temChip").value.trim(),da:$("#temDienAp").value.trim(),as:$("#temAnhSang").value.trim(),web:$("#temWebsite").value.trim(),hot:$("#temHotline").value.trim(),n:Math.min(60,Math.max(1,num($("#temSl").value)||12))}}
 function temHtml(t){
   const row=(a,b)=>`<div style="display:flex;gap:14px;border-bottom:1.5px dashed #9ca3af;padding:5px 0"><b style="width:118px">${a}</b><span>${esc(b)}</span></div>`;
-  return `<div style="background:#fff;color:#111;border:1.5px solid #111;padding:16px 20px;font-family:Arial,sans-serif">
+  return `<div style="background:#fff;color:#111;border:1.5px solid #111;padding:16px 20px;font-family:"Be Vietnam Pro",Arial,sans-serif">
     <div style="display:flex;justify-content:space-between"><b>THÀNH ĐẠT LED - TDL</b><i>Bừng sáng không gian</i></div>
     <div style="text-align:center;font-weight:900;font-size:19px;border-top:3px solid #111;border-bottom:5px solid #111;padding:7px 0;margin:7px 0">${esc(t.ten||"TÊN SẢN PHẨM")}</div>
     ${row("Mã SP:",t.ma)}${row("Công suất:",t.cs)}${row("Chip/Nguồn:",t.chip)}${row("Điện áp:",t.da)}${row("Ánh sáng:",t.as)}${row("Website:",t.web)}${row("Hotline:",t.hot)}
@@ -1287,19 +1288,19 @@ $("#temMake").onclick=()=>{
 $("#temPng").onclick=()=>{
   const t=temData(),c=document.createElement("canvas");c.width=1240;c.height=820;const x=c.getContext("2d");
   x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.strokeStyle="#111";x.lineWidth=4;x.strokeRect(20,20,1200,780);
-  x.fillStyle="#111";x.font="bold 34px Arial";x.fillText("THÀNH ĐẠT LED - TDL",55,80);
-  x.font="italic 30px Arial";x.textAlign="right";x.fillText("Bừng sáng không gian",1185,80);x.textAlign="left";
-  x.fillRect(55,105,1130,6);x.font="900 44px Arial";x.textAlign="center";x.fillText(t.ten,620,175);x.textAlign="left";x.fillRect(55,200,1130,10);
+  x.fillStyle="#111";x.font="bold 34px 'Be Vietnam Pro',Arial";x.fillText("THÀNH ĐẠT LED - TDL",55,80);
+  x.font="italic 30px 'Be Vietnam Pro',Arial";x.textAlign="right";x.fillText("Bừng sáng không gian",1185,80);x.textAlign="left";
+  x.fillRect(55,105,1130,6);x.font="900 44px 'Be Vietnam Pro',Arial";x.textAlign="center";x.fillText(t.ten,620,175);x.textAlign="left";x.fillRect(55,200,1130,10);
   const rows=[["Mã SP:",t.ma],["Công suất:",t.cs],["Chip/Nguồn:",t.chip],["Điện áp:",t.da],["Ánh sáng:",t.as],["Website:",t.web],["Hotline:",t.hot]];
-  rows.forEach((r,i)=>{const y=275+i*62;x.font="bold 36px Arial";x.fillText(r[0],70,y);x.font="36px Arial";x.fillText(r[1],330,y);
+  rows.forEach((r,i)=>{const y=275+i*62;x.font="bold 36px 'Be Vietnam Pro',Arial";x.fillText(r[0],70,y);x.font="36px 'Be Vietnam Pro',Arial";x.fillText(r[1],330,y);
     x.strokeStyle="#9ca3af";x.setLineDash([8,7]);x.beginPath();x.moveTo(55,y+18);x.lineTo(1185,y+18);x.stroke();x.setLineDash([])});
-  x.fillStyle="#111";x.fillRect(55,720,1130,6);x.font="bold 30px Arial";x.fillText("⚠ CE",70,775);
+  x.fillStyle="#111";x.fillRect(55,720,1130,6);x.font="bold 30px 'Be Vietnam Pro',Arial";x.fillText("⚠ CE",70,775);
   x.textAlign="right";x.fillText("Thành Đạt LED (TDL) - Việt Nam",1185,775);
   const a=document.createElement("a");a.download="tem-"+(t.ma||"tdl")+".png";a.href=c.toDataURL("image/png");a.click();
 };
 function ghData(){const items=parseItems($("#ghNoiDung").value);return{kh:$("#ghKh").value.trim(),sdt:$("#ghSdt").value.trim(),dc:$("#ghDiaChi").value.trim(),ship:$("#ghShipper").value.trim(),note:$("#ghNote").value.trim(),items,hang:items.map(i=>i.ten+(i.sl>1?" × "+i.sl:"")).join(", ")||"Đèn LED"}}
 function ghHtml(d){
-  return `<div style="background:#fff;color:#111;font-family:Arial,sans-serif;border:1px solid #ccc">
+  return `<div style="background:#fff;color:#111;font-family:"Be Vietnam Pro",Arial,sans-serif;border:1px solid #ccc">
   <div style="background:#d92323;color:#fff;text-align:center;font-weight:800;padding:9px">● THÀNH ĐẠT LED — PHIẾU GIAO HÀNG ●</div>
   <div style="display:flex;gap:18px;padding:16px;border-bottom:2px solid #111"><div style="background:#d92323;color:#fff;font-weight:900;font-size:34px;padding:14px 18px;height:fit-content">TDL</div>
   <div><div style="color:#666;font-size:12px">NGƯỜI GỬI</div><b style="color:#d92323;font-size:19px">CÔNG TY TNHH TM &amp; DV<br>THÀNH ĐẠT LED</b><div>☎ 0986.474.671</div><div style="color:#d92323">🌐 Thanhdatled.com</div></div></div>
@@ -1334,7 +1335,7 @@ $("#xxSave").onclick=async()=>{
   try{
     const out=await postCopy("saveXuatXuong",data);moduleLoaded.factory=false;loadModule("factory");
     const info=(a,b)=>`<tr><td style="border:none;width:150px"><b style="color:#17365d">${a}</b></td><td style="border:none;border-bottom:1px dotted #888">${esc(b)}</td></tr>`;
-    printExact("GIẤY CHỨNG NHẬN CHẤT LƯỢNG XUẤT XƯỞNG",certHtml()+`<p style="text-align:right;color:#666;font-family:Arial">Mã phiếu: ${esc(out.id||"")}</p>`);
+    printExact("GIẤY CHỨNG NHẬN CHẤT LƯỢNG XUẤT XƯỞNG",certHtml()+`<p style="text-align:right;color:#666;font-family:"Be Vietnam Pro",Arial">Mã phiếu: ${esc(out.id||"")}</p>`);
     toast("Đã lưu phiếu xuất xưởng vào Sheet CRM 2027.");
   }catch(e){toast("Chưa lưu được xuất xưởng: "+e.message)}
 };
@@ -1342,7 +1343,7 @@ $("#xxSave").onclick=async()=>{
 
 /* ===== Mọi thông số sửa được + xem trước trực quan ngay khi gõ ===== */
 function slipPreview(title, rows){
-  return `<div style="background:#fff;color:#111;border:1.5px solid #17365d;padding:18px 20px;font-family:Arial,sans-serif">
+  return `<div style="background:#fff;color:#111;border:1.5px solid #17365d;padding:18px 20px;font-family:"Be Vietnam Pro",Arial,sans-serif">
   <div style="text-align:center"><b style="color:#b91c1c">THÀNH ĐẠT LED · TDL</b><div style="font-weight:900;font-size:21px;color:#17365d;margin:6px 0">${title}</div></div>
   <table style="width:100%;border-collapse:collapse">${rows.map(([a,b])=>`<tr><td style="border-bottom:1px dotted #999;padding:7px;width:170px"><b>${a}</b></td><td style="border-bottom:1px dotted #999;padding:7px">${esc(b||"—")}</td></tr>`).join("")}</table></div>`;
 }
@@ -1351,7 +1352,7 @@ function bhHtml(d){
   d=d||{};const ngay=d.ngayCap||$("#bhNgay").value||new Date().toISOString().slice(0,10),thang=num(d.thoiHanThang||$("#bhThang").value)||24;
   const het=d.ngayHetHan||(()=>{const x=new Date(ngay);x.setMonth(x.getMonth()+thang);return x.toISOString().slice(0,10)})();
   const row=(a,b)=>`<tr><td style="border:1px solid #d0d8e8;padding:8px;width:170px;background:#f8faff"><b>${a}</b></td><td style="border:1px solid #d0d8e8;padding:8px">${esc(b||"—")}</td></tr>`;
-  return `<div style="background:#fff;color:#111;padding:28px 32px;min-width:640px;font-family:Arial,sans-serif">
+  return `<div style="background:#fff;color:#111;padding:28px 32px;min-width:640px;font-family:"Be Vietnam Pro",Arial,sans-serif">
   <div style="display:flex;justify-content:space-between;border-bottom:2.5px solid #e87722;padding-bottom:12px"><div><b style="color:#e87722;font-size:14px">CÔNG TY TNHH TM &amp; DV THÀNH ĐẠT LED</b><div style="font-size:11px;color:#555;line-height:1.7">Mã số thuế: 0109594143<br>Địa chỉ: Số 938 đường Quang Trung, Phường Yên Nghĩa, TP Hà Nội<br>Hotline: 0986.474.671 | thanhdatled.com</div></div><div style="text-align:right"><div style="font-size:42px;font-weight:900;color:#e87722;line-height:1">TDL</div><i style="font-size:10px;color:#555">Bừng sáng không gian</i></div></div>
   <h2 style="text-align:center;color:#1d4ed8;font-size:19px;letter-spacing:1px;margin:20px 0 14px">PHIẾU BẢO HÀNH</h2>
   <table style="width:100%;border-collapse:collapse;font-size:13px">${row("Khách hàng",d.khachHang||$("#bhKh").value)}${row("Số điện thoại",d.sdt||$("#bhSdt").value)}${row("Sản phẩm",d.tenSP||$("#bhSp").value)}${row("Số lượng",d.soLuong||$("#bhSl").value)}${row("Ngày cấp",fmtDateVN(ngay))}${row("Thời hạn bảo hành",thang+" tháng")}${row("Ngày hết hạn",fmtDateVN(het))}${d.id?row("Mã phiếu",d.id):""}</table>
@@ -1369,7 +1370,7 @@ let quoteTab="form",depositDot=1;
 function quoteItems(){return $("#bgItems").value.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{const a=l.split("|").map(x=>x.trim());if(a.length>=4)return{ten:a[0],ghiChu:a[1],sl:num(a[2])||1,gia:num(a[3])};return{ten:a[0]||"",ghiChu:"",sl:num(a[1])||1,gia:num(a[2])}})}
 function quoteTotals(){const items=quoteItems(),sub=items.reduce((s,i)=>s+i.sl*i.gia,0),discPct=num($("#bgDiscount").value),vatPct=num($("#bgVat").value),disc=sub*discPct/100,base=sub-disc,vat=base*vatPct/100,total=base+vat,depPct=num($("#bgTamUngPct").value),deposit=Math.round(total*depPct/100);return{items,sub,discPct,disc,vatPct,vat,base,total,depPct,deposit,remain:total-deposit}}
 function quoteData(){const v=id=>$("#"+id).value.trim();return{kh:v("bgKh"),mst:v("bgMst"),sdt:v("bgSdt"),diaChi:v("bgDiaChi"),lienHe:v("bgLienHe"),nhanVien:v("bgNhanVien"),daiDien:v("bgDaiDien"),chucVu:v("bgChucVu"),stk:v("bgStk"),nganhang:v("bgNganHang"),so:v("bgSo"),ngayKy:v("bgNgayKy"),giaoNgay:v("bgGiaoNgay"),baoHanh:v("bgBaoHanh"),soPhieuXuat:v("bgSoPhieuXuat"),ngayXuat:v("bgNgayXuat"),kho:v("bgKho"),diaDiemGiao:v("bgDiaDiemGiao"),nguoiGiao:v("bgNguoiGiao"),phuongTien:v("bgPhuongTien"),nguoiNhan:v("bgNguoiNhan"),thuKho:v("bgThuKho"),ghiChuXuat:v("bgGhiChuXuat")}}
-function quotePaper(title,body){return `<div style="background:#fff;color:#111;padding:28px;min-width:640px"><div style="display:flex;justify-content:space-between;border-bottom:3px solid #e87722;padding-bottom:12px"><div><b style="color:#e87722">CÔNG TY TNHH TM &amp; DV THÀNH ĐẠT LED</b><div>Mã số thuế: 0109594143<br>Số 938 đường Quang Trung, P.Yên Nghĩa, TP Hà Nội<br>Hotline: 0986.474.671 | thanhdatled.com</div></div><div style="font-family:Georgia,serif;font-size:42px;font-weight:900;color:#e87722">TDL</div></div><h2 style="text-align:center;color:#1d4ed8;margin:20px 0">${title}</h2>${body}</div>`}
+function quotePaper(title,body){return `<div style="background:#fff;color:#111;padding:28px;min-width:640px"><div style="display:flex;justify-content:space-between;border-bottom:3px solid #e87722;padding-bottom:12px"><div><b style="color:#e87722">CÔNG TY TNHH TM &amp; DV THÀNH ĐẠT LED</b><div>Mã số thuế: 0109594143<br>Số 938 đường Quang Trung, P.Yên Nghĩa, TP Hà Nội<br>Hotline: 0986.474.671 | thanhdatled.com</div></div><div style="font-family:"Be Vietnam Pro",Arial,sans-serif;font-size:42px;font-weight:900;color:#e87722">TDL</div></div><h2 style="text-align:center;color:#1d4ed8;margin:20px 0">${title}</h2>${body}</div>`}
 function quoteTable(t){return `<table style="width:100%;border-collapse:collapse"><thead><tr><th style="border:1px solid #ccc;padding:8px">STT</th><th style="border:1px solid #ccc;padding:8px">Sản phẩm</th><th style="border:1px solid #ccc;padding:8px">Ghi chú</th><th style="border:1px solid #ccc;padding:8px">SL</th><th style="border:1px solid #ccc;padding:8px">Đơn giá</th><th style="border:1px solid #ccc;padding:8px">Thành tiền</th></tr></thead><tbody>${t.items.map((i,x)=>`<tr><td style="border:1px solid #ccc;padding:8px">${x+1}</td><td style="border:1px solid #ccc;padding:8px">${esc(i.ten)}</td><td style="border:1px solid #ccc;padding:8px">${esc(i.ghiChu)}</td><td style="border:1px solid #ccc;padding:8px;text-align:center">${i.sl}</td><td style="border:1px solid #ccc;padding:8px;text-align:right">${fmtVND(i.gia)}</td><td style="border:1px solid #ccc;padding:8px;text-align:right">${fmtVND(i.sl*i.gia)}</td></tr>`).join("")}</tbody></table>
 <div style="text-align:right;margin-top:12px;line-height:1.9">Cộng tiền hàng: <b>${fmtVND(t.sub)}</b>${t.disc?`<br>Chiết khấu ${t.discPct}%: <b>-${fmtVND(t.disc)}</b>`:""}${t.vat?`<br>VAT ${t.vatPct}%: <b>${fmtVND(t.vat)}</b>`:""}<br><span style="color:#1d4ed8;font-size:18px">TỔNG THANH TOÁN: <b>${fmtVND(t.total)}</b></span><br>Tạm ứng ${t.depPct}%: <b>${fmtVND(t.deposit)}</b> · Còn lại: <b>${fmtVND(t.remain)}</b></div>`}
 function moneyWords(n){n=Math.round(num(n));if(!n)return"Không đồng";const u=["","một","hai","ba","bốn","năm","sáu","bảy","tám","chín"],g=["","nghìn","triệu","tỷ","nghìn tỷ"];let parts=[],i=0;while(n>0){let x=n%1000;n=Math.floor(n/1000);if(x){let h=Math.floor(x/100),t=Math.floor(x%100/10),o=x%10,w=[];if(h)w.push(u[h]+" trăm");if(t>1){w.push(u[t]+" mươi");if(o===1)w.push("mốt");else if(o===5)w.push("lăm");else if(o)w.push(u[o])}else if(t===1){w.push("mười");if(o===5)w.push("lăm");else if(o)w.push(u[o])}else if(o){if(h)w.push("lẻ");w.push(u[o])}parts.unshift(w.join(" ")+(g[i]?" "+g[i]:""))}i++}let r=parts.join(" ").replace(/\s+/g," ").trim();return r.charAt(0).toUpperCase()+r.slice(1)+" đồng"}
@@ -1396,7 +1397,7 @@ function totalsHtml(t,boxed){
   return `<div style="${boxed?"background:#f0f5ff;border:1px solid #d0d8e8;border-radius:4px;padding:7px 10px;margin:7px 0":"margin-bottom:10px"}">${row(boxed?"Tổng tiền hàng:":"CỘNG TIỀN HÀNG:",fmtVND(t.sub))}${t.disc?row(`CHIẾT KHẤU (${t.discPct}%):`,"- "+fmtVND(t.disc)):""}${t.vat?row(`VAT (${t.vatPct}%):`,fmtVND(t.vat)):""}${row("TỔNG THANH TOÁN:",fmtVND(t.total),true)}</div>`;
 }
 function quoteHtml(d,t){
-  return `<div style="background:#fff;color:#111;padding:30px 34px;min-width:680px;font-family:Arial,sans-serif">${companyHeader()}
+  return `<div style="background:#fff;color:#111;padding:30px 34px;min-width:680px;font-family:"Be Vietnam Pro",Arial,sans-serif">${companyHeader()}
   <div style="text-align:center;font-size:16px;font-weight:800;color:#1d4ed8;letter-spacing:1px;margin:12px 0">BÁO GIÁ SẢN PHẨM</div>
   <div style="display:grid;grid-template-columns:1fr auto;gap:8px;font-size:12px;line-height:1.7;margin-bottom:10px"><div><strong>Kính gửi:</strong> ${esc(d.kh)}${d.sdt?`<br><strong>SĐT:</strong> ${esc(d.sdt)}`:""}${d.diaChi?`<br><strong>Địa chỉ:</strong> ${esc(d.diaChi)}`:""}</div><div style="text-align:right;color:#333"><strong>Ngày:</strong> ${fmtDateVN(d.ngayKy)}<br><strong>Số HĐ:</strong> ${esc(d.so)}</div></div>
   <div style="font-size:12px;font-style:italic;color:#444;text-align:center;margin-bottom:10px">THÀNH ĐẠT LED trân trọng gửi đến Quý khách bảng báo giá chi tiết như sau:</div>
@@ -1412,7 +1413,7 @@ function xkHtml(d,t){
   const td=(x,a)=>`<td style="border:1px solid #d0d8e8;padding:6px 4px;text-align:${a||"left"};vertical-align:top">${x}</td>`;
   const totalSl=t.items.reduce((s,i)=>s+i.sl,0);
   const info=(a,b)=>`<div><span style="color:#555">${a}: </span><strong>${esc(b||"_______________")}</strong></div>`;
-  return `<div style="background:#fff;color:#111;padding:28px 32px;min-width:680px;font-family:Arial,sans-serif">
+  return `<div style="background:#fff;color:#111;padding:28px 32px;min-width:680px;font-family:"Be Vietnam Pro",Arial,sans-serif">
   <div style="display:flex;justify-content:space-between;gap:20px;border-bottom:2.5px solid #e87722;padding-bottom:12px"><div><b style="color:#e87722;font-size:14px">CÔNG TY TNHH TM &amp; DV THÀNH ĐẠT LED</b><div style="font-size:11px;color:#555;line-height:1.7">MST: 0109594143 &nbsp;|&nbsp; Hotline: 0986.474.671<br>938 Quang Trung, Yên Nghĩa, Hà Đông, Hà Nội</div></div><div style="text-align:right"><b style="color:#1d4ed8;font-size:12px">CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM</b><div style="font-size:11px;font-weight:700;color:#555">Độc lập — Tự do — Hạnh phúc</div><div style="color:#e87722">— ✦ —</div></div></div>
   <div style="text-align:center;font-size:18px;font-weight:800;color:#1d4ed8;letter-spacing:1px;margin:16px 0 4px">PHIẾU XUẤT KHO</div>
   <div style="text-align:center;font-size:12px;color:#555;margin-bottom:14px">Số: ${esc(d.soPhieuXuat)} &nbsp;|&nbsp; Ngày xuất: ${fmtDateVN(d.ngayXuat)} &nbsp;|&nbsp; Căn cứ HĐ: ${esc(d.so)}</div>
@@ -1426,7 +1427,7 @@ function xkHtml(d,t){
 }
 function contractHtml(d,t){
   const sec=(title,body)=>`<div style="margin:13px 0"><div style="font-weight:800;font-size:12px;color:#1d4ed8;border-bottom:1px solid #e0e7ff;padding-bottom:3px;margin-bottom:6px;text-transform:uppercase">${title}</div><div style="font-size:11.5px;line-height:1.9;color:#333">${body}</div></div>`;
-  return `<div style="background:#fff;color:#111;padding:28px 34px;min-width:680px;font-family:Arial,sans-serif">${nationHeader()}
+  return `<div style="background:#fff;color:#111;padding:28px 34px;min-width:680px;font-family:"Be Vietnam Pro",Arial,sans-serif">${nationHeader()}
   <div style="text-align:center;font-size:15px;font-weight:800;color:#1d4ed8;letter-spacing:1px">HỢP ĐỒNG MUA BÁN SỐ: ${esc(d.so)}</div><div style="text-align:center;font-size:12px;color:#555;font-style:italic;margin:4px 0 12px">V/v: Cung cấp thiết bị điện chiếu sáng</div>
   <div style="font-size:11px;line-height:1.8;color:#444"><p><em>- Căn cứ Bộ luật dân sự số 91/2015/QH13 được Quốc hội nước CHXHCN Việt Nam thông qua ngày 24/11/2015, có hiệu lực từ 01/01/2017;</em></p><p><em>- Căn cứ Luật thương mại số 36/2005/QH11, có hiệu lực từ 01/01/2006;</em></p><p><em>- Căn cứ nhu cầu và khả năng của các Bên tham gia ký hợp đồng.</em></p><p>Hôm nay ngày ${fmtDateVN(d.ngayKy)}, tại CÔNG TY TNHH TM &amp; DV THÀNH ĐẠT LED, chúng tôi gồm:</p></div>
   ${partyBoxes(d,"BÊN MUA (BÊN A)","BÊN BÁN (BÊN B)")}
@@ -1443,7 +1444,7 @@ function depositHtml(d,t){
   const dot1=depositDot===1,amount=dot1?t.deposit:t.remain,rate=dot1?t.depPct:100-t.depPct;
   const title=dot1?"PHIẾU TẠM ỨNG / ĐỀ NGHỊ THANH TOÁN ĐỢT 1":"PHIẾU ĐỀ NGHỊ THANH TOÁN ĐỢT 2 (THANH TOÁN NỐT)";
   const row=(a,b,main)=>`<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #d0d8e8;font-size:12px;${main?"color:#1d4ed8;font-weight:800;font-size:13px":""}"><span>${a}</span><span style="font-weight:700">${b}</span></div>`;
-  return `<div style="background:#fff;color:#111;padding:28px 34px;min-width:680px;font-family:Arial,sans-serif">${nationHeader()}
+  return `<div style="background:#fff;color:#111;padding:28px 34px;min-width:680px;font-family:"Be Vietnam Pro",Arial,sans-serif">${nationHeader()}
   <div style="text-align:center;font-size:15px;font-weight:800;color:#1d4ed8;letter-spacing:.5px">${title}</div><div style="text-align:center;font-size:12px;color:#555;font-style:italic;margin:4px 0 12px">Thuộc Hợp đồng số: ${esc(d.so)} — Ngày ${fmtDateVN(d.ngayKy)}</div>
   ${partyBoxes(d,dot1?"BÊN TẠM ỨNG (BÊN A)":"BÊN THANH TOÁN (BÊN A)",dot1?"BÊN NHẬN TẠM ỨNG (BÊN B)":"BÊN NHẬN THANH TOÁN (BÊN B)")}
   <div style="margin:14px 0"><div style="font-weight:800;font-size:12px;color:#1d4ed8;border-bottom:1px solid #e0e7ff;padding-bottom:3px;margin-bottom:7px">${dot1?"NỘI DUNG TẠM ỨNG":"NỘI DUNG THANH TOÁN"}</div>
@@ -1499,9 +1500,9 @@ function certHtml(){
   const stamp=$("#xxStamp").checked?`<img src="https://quan-ly-thanh-dat-led-ban-sao.pages.dev/dau-cong-ty.png" alt="Dấu công ty" style="position:absolute;right:18%;bottom:8px;width:150px;opacity:.92;transform:rotate(-4deg)">`:"";
   const sigImg=sig?`<img src="${sig}" alt="Chữ ký" style="position:absolute;right:22%;bottom:74px;width:170px;max-height:90px;object-fit:contain">`:"";
   return `<div style="background:#fff;color:#111;border:2px solid #17365d;outline:1px solid #b91c1c;outline-offset:4px;padding:28px;min-width:640px">
-  <div style="display:flex;justify-content:space-between;gap:20px"><div style="font-family:Georgia,serif;font-size:44px;font-weight:900;color:#17365d">TDL</div>
+  <div style="display:flex;justify-content:space-between;gap:20px"><div style="font-family:"Be Vietnam Pro",Arial,sans-serif;font-size:44px;font-weight:900;color:#17365d">TDL</div>
   <div style="text-align:right"><b style="color:#b91c1c;font-size:18px">CÔNG TY TNHH TM &amp; DV THÀNH ĐẠT LED</b><div>Website: www.thanhdatled.com | Hotline: 0986.474.671</div><div>Địa chỉ: Số 938 đường Quang Trung, P.Yên Nghĩa, TP Hà Nội</div></div></div>
-  <div style="text-align:center;margin:24px 0"><div style="font-family:Georgia,serif;font-size:34px;font-weight:900;color:#17365d;letter-spacing:3px">GIẤY CHỨNG NHẬN</div><b style="color:#b91c1c;font-size:20px">CHẤT LƯỢNG XUẤT XƯỞNG</b></div>
+  <div style="text-align:center;margin:24px 0"><div style="font-family:"Be Vietnam Pro",Arial,sans-serif;font-size:34px;font-weight:900;color:#17365d;letter-spacing:3px">GIẤY CHỨNG NHẬN</div><b style="color:#b91c1c;font-size:20px">CHẤT LƯỢNG XUẤT XƯỞNG</b></div>
   <table style="width:100%;border-collapse:collapse">${info("Dự án:",$("#xxDuAn").value)}${info("Khách hàng:",$("#xxKh").value)}${info("Sản phẩm:",$("#xxSp").value)}${info("Mã sản phẩm:",$("#xxMa").value)}${info("Số lượng:",$("#xxSl").value)}</table>
   <table style="width:100%;border-collapse:collapse;margin-top:16px"><thead><tr><th style="border:1px solid #17365d;padding:8px">STT</th><th style="border:1px solid #17365d;padding:8px;text-align:left">Chỉ Tiêu Kỹ Thuật</th><th style="border:1px solid #17365d;padding:8px">Thông Số Chi Tiết</th></tr></thead><tbody>
   ${specs.map(([a,id],i)=>`<tr><td style="border:1px solid #17365d;padding:8px;text-align:center">${i+1}</td><td style="border:1px solid #17365d;padding:8px">${a}</td><td style="border:1px solid #17365d;padding:8px;text-align:center"><b style="color:#17365d">${esc($("#"+id).value||"—")}</b></td></tr>`).join("")}
@@ -1527,30 +1528,30 @@ $("#sigUpload").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new 
 $("#ghPng").onclick=()=>{
   const d=ghData(),c=document.createElement("canvas");c.width=1240;c.height=1754;const x=c.getContext("2d");
   x.fillStyle="#fff";x.fillRect(0,0,1240,1754);
-  x.fillStyle="#d92323";x.fillRect(0,0,1240,92);x.fillStyle="#fff";x.font="bold 38px Arial";x.textAlign="center";
+  x.fillStyle="#d92323";x.fillRect(0,0,1240,92);x.fillStyle="#fff";x.font="bold 38px 'Be Vietnam Pro',Arial";x.textAlign="center";
   x.fillText("● THÀNH ĐẠT LED — PHIẾU GIAO HÀNG ●",620,60);x.textAlign="left";
-  x.fillStyle="#d92323";x.fillRect(70,150,250,150);x.fillStyle="#fff";x.font="900 82px Arial";x.fillText("TDL",105,255);
-  x.fillStyle="#666";x.font="30px Arial";x.fillText("NGƯỜI GỬI",390,175);
-  x.fillStyle="#d92323";x.font="bold 46px Arial";x.fillText("CÔNG TY TNHH TM & DV",390,235);x.fillText("THÀNH ĐẠT LED",390,295);
-  x.fillStyle="#111";x.font="36px Arial";x.fillText("☎ 0986.474.671",390,355);x.fillStyle="#d92323";x.fillText("🌐 Thanhdatled.com",390,410);
+  x.fillStyle="#d92323";x.fillRect(70,150,250,150);x.fillStyle="#fff";x.font="900 82px 'Be Vietnam Pro',Arial";x.fillText("TDL",105,255);
+  x.fillStyle="#666";x.font="30px 'Be Vietnam Pro',Arial";x.fillText("NGƯỜI GỬI",390,175);
+  x.fillStyle="#d92323";x.font="bold 46px 'Be Vietnam Pro',Arial";x.fillText("CÔNG TY TNHH TM & DV",390,235);x.fillText("THÀNH ĐẠT LED",390,295);
+  x.fillStyle="#111";x.font="36px 'Be Vietnam Pro',Arial";x.fillText("☎ 0986.474.671",390,355);x.fillStyle="#d92323";x.fillText("🌐 Thanhdatled.com",390,410);
   x.strokeStyle="#111";x.lineWidth=4;x.beginPath();x.moveTo(50,470);x.lineTo(1190,470);x.stroke();
-  x.fillStyle="#111";x.textAlign="center";x.font="900 62px Arial";x.fillText("PHIẾU GIAO HÀNG",620,575);
-  x.font="italic 32px Arial";x.fillStyle="#666";x.fillText("Vui lòng kiểm tra hàng trước khi ký nhận",620,635);x.textAlign="left";
+  x.fillStyle="#111";x.textAlign="center";x.font="900 62px 'Be Vietnam Pro',Arial";x.fillText("PHIẾU GIAO HÀNG",620,575);
+  x.font="italic 32px 'Be Vietnam Pro',Arial";x.fillStyle="#666";x.fillText("Vui lòng kiểm tra hàng trước khi ký nhận",620,635);x.textAlign="left";
   x.strokeStyle="#111";x.beginPath();x.moveTo(50,690);x.lineTo(1190,690);x.stroke();
   x.beginPath();x.moveTo(320,690);x.lineTo(320,1250);x.stroke();
-  x.fillStyle="#111";x.font="34px Arial";x.fillText("Người nhận",90,985);
-  x.font="bold 52px Arial";x.fillText(d.kh||"Tên người nhận",370,850);
-  x.font="38px Arial";
+  x.fillStyle="#111";x.font="34px 'Be Vietnam Pro',Arial";x.fillText("Người nhận",90,985);
+  x.font="bold 52px 'Be Vietnam Pro',Arial";x.fillText(d.kh||"Tên người nhận",370,850);
+  x.font="38px 'Be Vietnam Pro',Arial";
   const wrap=(text,y)=>{let line="",yy=y;String(text||"").split(" ").forEach(w=>{if(x.measureText(line+" "+w).width>760){x.fillText(line,370,yy);yy+=52;line=w}else line=line?line+" "+w:w});x.fillText(line,370,yy);return yy};
-  let y=wrap(d.dc,925);x.font="bold 42px Arial";x.fillText("☎ "+d.sdt,370,y+85);
-  x.font="italic 34px Arial";wrap(d.ship,y+155);
+  let y=wrap(d.dc,925);x.font="bold 42px 'Be Vietnam Pro',Arial";x.fillText("☎ "+d.sdt,370,y+85);
+  x.font="italic 34px 'Be Vietnam Pro',Arial";wrap(d.ship,y+155);
   x.strokeStyle="#111";x.beginPath();x.moveTo(50,1250);x.lineTo(1190,1250);x.stroke();
-  x.fillStyle="#111";x.font="34px Arial";x.fillText("Tên hàng hóa",70,1345);
-  x.font="bold 46px Arial";x.fillText(d.hang,370,1345);
+  x.fillStyle="#111";x.font="34px 'Be Vietnam Pro',Arial";x.fillText("Tên hàng hóa",70,1345);
+  x.font="bold 46px 'Be Vietnam Pro',Arial";x.fillText(d.hang,370,1345);
   x.beginPath();x.moveTo(50,1410);x.lineTo(1190,1410);x.stroke();
-  x.textAlign="center";x.font="900 48px Arial";x.fillText("ĐÈN LED – "+d.note,620,1525);
-  x.font="bold 40px Arial";x.fillText("XIN TRÂN TRỌNG CẢM ƠN !!!",620,1600);x.textAlign="left";
-  x.fillStyle="#d92323";x.fillRect(0,1662,1240,92);x.fillStyle="#fff";x.font="bold 36px Arial";x.textAlign="center";
+  x.textAlign="center";x.font="900 48px 'Be Vietnam Pro',Arial";x.fillText("ĐÈN LED – "+d.note,620,1525);
+  x.font="bold 40px 'Be Vietnam Pro',Arial";x.fillText("XIN TRÂN TRỌNG CẢM ƠN !!!",620,1600);x.textAlign="left";
+  x.fillStyle="#d92323";x.fillRect(0,1662,1240,92);x.fillStyle="#fff";x.font="bold 36px 'Be Vietnam Pro',Arial";x.textAlign="center";
   x.fillText("THANHDATLED.COM — 0986.474.671",620,1720);
   const a=document.createElement("a");a.download="phieu-giao-hang-A5.png";a.href=c.toDataURL("image/png");a.click();
 };
