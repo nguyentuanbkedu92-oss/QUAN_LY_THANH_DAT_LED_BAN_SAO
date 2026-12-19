@@ -127,6 +127,7 @@ summary{cursor:pointer;font-weight:800;min-height:28px}
 details p{color:var(--muted);line-height:1.55}
 .factory-layout{display:grid;grid-template-columns:360px minmax(0,1fr);gap:14px;align-items:start}.factory-form{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto}.factory-form .formgrid{grid-template-columns:1fr}.sigpad{width:100%;height:130px;background:#fff;border:1px dashed #888;border-radius:10px;touch-action:none}
 @media(max-width:900px){.factory-layout{grid-template-columns:1fr}.factory-form{position:static;max-height:none}}
+.navgroup{font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin:16px 10px 6px}.quote-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.quote-tab{flex:1;min-width:105px;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:700;cursor:pointer}.quote-tab.active{background:#e87722;color:#fff;border-color:#e87722}
 </style>
 </head>
 <body class="dark">
@@ -145,20 +146,20 @@ details p{color:var(--muted);line-height:1.55}
 <main class="wrap">
   <nav class="tabs" aria-label="Mục chính">
     <button class="tab active" data-view="overview">📊 Dashboard</button>
-    <button class="tab" data-view="sales">🧾 Bán hàng</button>
+    <div class="navgroup">Bán hàng & khách</div><button class="tab" data-view="sales">🧾 Bán hàng</button>
     <button class="tab" data-view="imports">📦 Nhập hàng</button>
     <button class="tab" data-view="all">🗂️ Tất cả đơn</button>
     <button class="tab" data-view="customers">👥 Khách hàng</button>
     <button class="tab" data-view="care">🔔 Chăm sóc KH</button>
-    <button class="tab" data-view="quotes">🧾 Báo giá</button>
+    <div class="navgroup">Chứng từ</div><button class="tab" data-view="quotes">🧾 Báo giá</button>
     <button class="tab" data-view="factory">🏭 Xuất xưởng</button>
     <button class="tab" data-view="warranty">🛡️ Bảo hành</button>
-    <button class="tab" data-view="labels">🏷️ Tem bạc</button>
+    <div class="navgroup">Công cụ kỹ thuật</div><button class="tab" data-view="labels">🏷️ Tem bạc</button>
     <button class="tab" data-view="lighting">🧮 Tính đèn</button>
     <button class="tab" data-view="delivery">🚚 Phiếu giao hàng</button>
     <button class="tab" data-view="lookup">🔍 Tra cứu</button>
     <button class="tab" data-view="price">💲 Tra cứu giá</button>
-    <button class="tab" data-view="debt">💳 Công nợ</button>
+    <div class="navgroup">Tài chính & hệ thống</div><button class="tab" data-view="debt">💳 Công nợ</button>
     <button class="tab" data-view="quality">⚠️ Dữ liệu cần bổ sung</button>
     <button class="tab" data-view="standard">📘 Chuẩn CRM &amp; hướng dẫn</button>
     <button class="tab" data-view="tools">🧰 Công cụ</button>
@@ -256,8 +257,53 @@ details p{color:var(--muted);line-height:1.55}
 
   <!-- BÁO GIÁ -->
   <div class="view" id="view-quotes">
-    <div class="head"><div><h1>Báo giá</h1><div class="sub">Danh sách báo giá/hợp đồng đọc từ tab BaoGia của Sheet CRM 2027.</div></div></div>
-    <article class="card"><h2>Tạo báo giá</h2><div class="secsub">Mỗi dòng hàng ghi dạng: Tên hàng | Số lượng | Đơn giá. Hệ tự tính tổng và lưu vào tab BaoGia.</div><div class="formgrid"><div class="field"><label for="bgKh">Khách hàng *</label><input type="text" id="bgKh" placeholder="Tên khách / công trình" value=""></div><div class="field"><label for="bgSdt">Số điện thoại</label><input type="text" id="bgSdt" placeholder="09…" value=""></div><div class="field"><label for="bgSo">Số báo giá / hợp đồng</label><input type="text" id="bgSo" placeholder="BG-2026-…" value=""></div></div><div class="field"><label for="bgItems">Danh sách hàng *</label><textarea id="bgItems" rows="5" style="width:100%;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:11px;padding:10px" placeholder="Đèn pha LED 200W | 10 | 1800000"></textarea><div class="hint">Mỗi dòng một mặt hàng, ngăn cách bằng dấu |</div></div><div style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn primary" id="bgSave">Lưu &amp; in báo giá</button><button class="btn" id="bgToOrder">Khách chốt → Tạo đơn bán</button></div></article><div style="height:14px"></div><article class="card"><h2>Xem trước báo giá</h2><div class="secsub">Sửa thông số bên trên, mẫu dưới cập nhật ngay.</div><div id="bgPreview"></div></article><div style="height:14px"></div><div class="tablewrap"><table><thead><tr><th>Ngày</th><th>Số hợp đồng</th><th>Khách hàng</th><th>SĐT</th><th class="num">Tổng tiền</th><th>Ghi chú</th></tr></thead><tbody id="quoteBody"><tr><td colspan="6"><div class="empty"><b>Đang tải…</b></div></td></tr></tbody></table></div>
+    <div class="head"><div><h1>THÀNH ĐẠT LED</h1><div class="sub">Báo giá &amp; Hợp đồng tự động · Nhập một lần, dùng cho Báo giá, Xuất kho, Hợp đồng, Tạm ứng và Lịch sử.</div></div></div>
+    <div class="quote-tabs" id="quoteTabs">
+      <button class="quote-tab active" data-qtab="form">📝 Nhập liệu</button><button class="quote-tab" data-qtab="quote">📄 Báo giá</button><button class="quote-tab" data-qtab="xk">📦 Xuất kho</button><button class="quote-tab" data-qtab="contract">📋 Hợp đồng</button><button class="quote-tab" data-qtab="deposit">💵 Tạm ứng</button><button class="quote-tab" data-qtab="history">📁 Lịch sử</button>
+    </div>
+    <article class="card" id="quoteFormCard"><h2>🏢 Thông tin khách hàng (Bên Mua)</h2>
+      <div class="formgrid">
+      <div class="field"><label for="bgKh">Tên công ty / khách hàng *</label><input type="text" id="bgKh" placeholder="VD: CÔNG TY CỔ PHẦN ABC" value=""></div>
+      <div class="field"><label for="bgMst">Mã số thuế</label><input type="text" id="bgMst" placeholder="0109xxxxx" value=""></div>
+      <div class="field"><label for="bgSdt">Số điện thoại *</label><input type="text" id="bgSdt" placeholder="VD: 0986474671" value=""></div>
+      <div class="field"><label for="bgDiaChi">Địa chỉ khách hàng</label><input type="text" id="bgDiaChi" placeholder="Địa chỉ khách hàng" value=""></div>
+      <div class="field"><label for="bgLienHe">Người liên hệ</label><input type="text" id="bgLienHe" placeholder="VD: Chị Thu - 0934xxxxxx" value=""></div>
+      <div class="field"><label for="bgNhanVien">Nhân viên tư vấn</label><input type="text" id="bgNhanVien" placeholder="Tên nhân viên báo giá/chốt đơn" value=""></div>
+      <div class="field"><label for="bgDaiDien">Người đại diện (ký hợp đồng)</label><input type="text" id="bgDaiDien" placeholder="Nguyễn Văn A" value=""></div>
+      <div class="field"><label for="bgChucVu">Chức vụ</label><input type="text" id="bgChucVu" placeholder="Giám đốc" value=""></div>
+      <div class="field"><label for="bgStk">Số tài khoản khách</label><input type="text" id="bgStk" placeholder="123456789" value=""></div>
+      <div class="field"><label for="bgNganHang">Ngân hàng khách</label><input type="text" id="bgNganHang" placeholder="Vietcombank" value=""></div>
+      </div>
+      <h2 style="margin-top:20px">📋 Thông tin hợp đồng</h2><div class="formgrid">
+      <div class="field"><label for="bgSo">Số hợp đồng</label><input type="text" id="bgSo" placeholder="HDTDL-191226" value=""></div>
+      <div class="field"><label for="bgNgayKy">Ngày ký *</label><input type="date" id="bgNgayKy" placeholder="" value=""></div>
+      <div class="field"><label for="bgGiaoNgay">Thời gian giao hàng (ngày)</label><input type="number" id="bgGiaoNgay" placeholder="15" value="15"></div>
+      <div class="field"><label for="bgBaoHanh">Bảo hành (tháng)</label><input type="number" id="bgBaoHanh" placeholder="24" value="24"></div>
+      </div>
+      <h2 style="margin-top:20px">📦 Sản phẩm</h2>
+      <div class="field"><label for="bgItems">Danh sách hàng * — mỗi dòng: Mô tả | Ghi chú | Số lượng | Đơn giá</label><textarea id="bgItems" rows="6" style="width:100%;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:11px;padding:10px" placeholder="Đèn pha LED 200W | Done/Bridgelux | 10 | 1800000"></textarea><div class="hint">Từ Tra cứu giá bấm Báo giá, hàng sẽ tự thêm vào đây.</div></div>
+      <h2 style="margin-top:20px">🧾 Thuế &amp; Chiết khấu</h2><div class="formgrid">
+      <div class="field"><label for="bgVat">VAT (%)</label><select id="bgVat"><option value="0">0% — Không VAT</option><option value="8" selected>8%</option><option value="10">10%</option></select></div>
+      <div class="field"><label for="bgDiscount">Chiết khấu (%)</label><input type="number" id="bgDiscount" placeholder="0" value="0"></div>
+      <div class="field"><label for="bgTamUngPct">% Tạm ứng (đặt cọc)</label><input type="number" id="bgTamUngPct" placeholder="30" value="30"></div>
+      </div>
+      <div class="preview" id="bgSummary" style="margin-top:14px"></div>
+      <h2 style="margin-top:20px">📦 Thông tin xuất kho</h2><div class="formgrid">
+      <div class="field"><label for="bgSoPhieuXuat">Số phiếu xuất kho</label><input type="text" id="bgSoPhieuXuat" placeholder="PXK-191226" value=""></div>
+      <div class="field"><label for="bgNgayXuat">Ngày xuất kho</label><input type="date" id="bgNgayXuat" placeholder="" value=""></div>
+      <div class="field"><label for="bgKho">Kho xuất</label><input type="text" id="bgKho" placeholder="Kho Hà Nội" value="Kho Hà Nội"></div>
+      <div class="field"><label for="bgDiaDiemGiao">Địa điểm giao hàng</label><input type="text" id="bgDiaDiemGiao" placeholder="Địa chỉ nhận hàng" value=""></div>
+      <div class="field"><label for="bgNguoiGiao">Người giao hàng</label><input type="text" id="bgNguoiGiao" placeholder="Nguyễn Văn B" value=""></div>
+      <div class="field"><label for="bgPhuongTien">Phương tiện vận chuyển</label><input type="text" id="bgPhuongTien" placeholder="Xe tải / Grab..." value=""></div>
+      <div class="field"><label for="bgNguoiNhan">Người nhận hàng</label><input type="text" id="bgNguoiNhan" placeholder="Nguyễn Văn C" value=""></div>
+      <div class="field"><label for="bgThuKho">Thủ kho</label><input type="text" id="bgThuKho" placeholder="Trần Văn D" value=""></div>
+      <div class="field"><label for="bgGhiChuXuat">Ghi chú xuất kho</label><input type="text" id="bgGhiChuXuat" placeholder="Hàng mới 100%, đóng gói nguyên kiện..." value=""></div>
+      </div>
+      <div style="margin-top:16px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn primary" id="bgSave">☁ Lưu lên CRM 2027</button><button class="btn" id="bgCopyZalo">📋 Copy Zalo</button><button class="btn" id="bgToOrder">Khách chốt → Tạo đơn bán</button></div>
+      <div class="preview" id="bgZalo" style="margin-top:14px;white-space:pre-wrap"></div>
+    </article>
+    <article class="card" id="quotePreviewCard" style="display:none"><div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px"><button class="btn primary" id="bgPrint">🖨 In / Lưu PDF</button><button class="btn" id="bgBackForm">✏ Sửa nhập liệu</button></div><div id="bgPreview"></div></article>
+    <div id="quoteHistoryCard" style="display:none"><div class="tablewrap"><table><thead><tr><th>Ngày</th><th>Số hợp đồng</th><th>Khách hàng</th><th>SĐT</th><th class="num">Tổng tiền</th><th>Ghi chú</th></tr></thead><tbody id="quoteBody"><tr><td colspan="6"><div class="empty"><b>Đang tải…</b></div></td></tr></tbody></table></div></div>
   </div>
 
   <!-- XUẤT XƯỞNG -->
@@ -485,8 +531,7 @@ details p{color:var(--muted);line-height:1.55}
 
 <div class="toast" id="toast"></div>
 
-<script>
-"use strict";
+<script>\n"use strict";
 /* ===== Chuẩn dữ liệu & công thức dùng chung ===== */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -835,8 +880,7 @@ const orderGuides={
  nhap:"<b>Hướng dẫn nhập hàng</b><ol><li>Điền tên hàng hoá và nhà cung cấp rõ ràng để sau này bán hàng chọn theo tên này.</li><li>Nhập số lượng và đơn giá, hệ tự tính tổng tiền.</li><li>Chọn ngày nhập và trạng thái nhận hàng.</li><li>Thanh toán NCC chỉ chọn Đã trả khi đã chuyển tiền thật và ghi ngày trả.</li></ol>",
  ban:"<b>Hướng dẫn bán hàng</b><ol><li>Chọn đơn nhập liên kết nếu có để tự lấy tên hàng và giá vốn.</li><li>Nhập khách, số lượng, giá bán; hệ tự tính doanh thu và lợi nhuận.</li><li>Ghi số đã thu thực tế, không coi đơn hoàn thành là đã thu đủ.</li></ol>",
  tra:"<b>Hướng dẫn trả hàng</b><ol><li>Chọn trả khách hay nhà cung cấp trả lại.</li><li>Ghi số tiền thực tế đã trả/nhận lại và ngày phát sinh.</li></ol>",
- chiphi:"<b>Hướng dẫn chi phí</b><ol><li>Chọn hạng mục, ghi nội dung và số tiền.</li><li>Chỉ ghi chi phí vận hành, không ghi giá vốn hàng bán vào đây.</li></ol>"
-};
+ chiphi:"<b>Hướng dẫn chi phí</b><ol><li>Chọn hạng mục, ghi nội dung và số tiền.</li><li>Chỉ ghi chi phí vận hành, không ghi giá vốn hàng bán vào đây.</li></ol>"\n};
 function field(label,name,type="text",attrs="",hint=""){return`<div class="field"><label for="f-${name}">${label}</label><input id="f-${name}" name="${name}" type="${type}" ${attrs}>${hint?`<div class="hint">${hint}</div>`:""}</div>`}
 function selectField(label,name,options,attrs=""){return`<div class="field"><label for="f-${name}">${label}</label><select id="f-${name}" name="${name}" ${attrs}>${options.map(([v,t])=>`<option value="${v}">${t}</option>`).join("")}</select></div>`}
 function todayInput(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
@@ -1057,15 +1101,11 @@ $("#ghSave").onclick=async()=>{
   }catch(e){toast("Chưa lưu được phiếu giao: "+e.message)}
 };
 $("#bgSave").onclick=async()=>{
-  const kh=$("#bgKh").value.trim(),items=parseItems($("#bgItems").value);
-  if(!kh||!items.length)return toast("Tuấn điền khách hàng và danh sách hàng báo giá trước nhé.");
-  const t=itemsTable(items),ngay=new Date().toISOString().slice(0,10);
-  const data={khachHang:kh,sdt:$("#bgSdt").value.trim(),soHopDong:$("#bgSo").value.trim()||("BG"+Date.now().toString().slice(-8)),ngayKy:ngay,tongTien:t.total,products:items};
-  try{
-    await postCopy("saveBaoGia",data);moduleLoaded.quotes=false;loadModule("quotes");
-    printSlip("BÁO GIÁ",`<table><tbody><tr><th>Khách hàng</th><td>${esc(kh)}</td><th>Số điện thoại</th><td>${esc(data.sdt)}</td></tr><tr><th>Số báo giá</th><td>${esc(data.soHopDong)}</td><th>Ngày</th><td>${ngay}</td></tr></tbody></table>${t.html}<p>Giá chưa gồm thuế và chi phí vận chuyển nếu không ghi khác. Báo giá có giá trị 07 ngày.</p><div class="sign"><div>Khách hàng<br><br><br>……………</div><div>Thành Đạt LED<br><br><br>……………</div></div>`);
-    toast("Đã lưu báo giá vào Sheet CRM 2027.");
-  }catch(e){toast("Chưa lưu được báo giá: "+e.message)}
+  const d=quoteData(),t=quoteTotals();
+  if(!d.kh||!t.items.length)return toast("Tuấn điền khách hàng và danh sách hàng trước nhé.");
+  if(d.sdt.replace(/\D/g,"").length!==10)return toast("Cần số điện thoại đúng 10 số để khách vào CRM.");
+  const data={khachHang:d.kh,mst:d.mst,sdt:d.sdt,diaChi:d.diaChi,nguoiLienHe:d.lienHe,nhanVienTuVan:d.nhanVien,daiDien:d.daiDien,chucVu:d.chucVu,stk:d.stk,nganhang:d.nganhang,soHopDong:d.so,ngayKy:d.ngayKy,tgGiaoHang:d.giaoNgay,vatRate:t.vatPct,discount:t.discPct,soPhieuXuat:d.soPhieuXuat,ngayXuatKho:d.ngayXuat,khoXuat:d.kho,diaDiemGiao:d.diaDiemGiao,nguoiGiao:d.nguoiGiao,phuongTien:d.phuongTien,nguoiNhan:d.nguoiNhan,thuKho:d.thuKho,ghiChuXuat:d.ghiChuXuat,tongTien:t.total,products:t.items};
+  try{await postCopy("saveBaoGia",data);moduleLoaded.quotes=false;toast("Đã lưu báo giá/hợp đồng vào CRM 2027.");setQuoteTab("quote")}catch(e){toast("Chưa lưu được báo giá: "+e.message)}
 };
 $("#xxSave").onclick=async()=>{
   const kh=$("#xxKh").value.trim(),sp=$("#xxSp").value.trim();
@@ -1207,11 +1247,38 @@ function renderBh(){
   $("#bhPreview").innerHTML=slipPreview("PHIẾU BẢO HÀNH",[["Khách hàng",$("#bhKh").value],["Số điện thoại",$("#bhSdt").value],["Sản phẩm",$("#bhSp").value],["Số lượng",$("#bhSl").value],["Ngày cấp",ngay],["Thời hạn",thang+" tháng"],["Hết hạn",het.toISOString().slice(0,10)]]);
 }
 ["bhKh","bhSdt","bhSp","bhSl","bhThang","bhNgay"].forEach(id=>$("#"+id).oninput=renderBh);renderBh();
+
+let quoteTab="form",depositDot=1;
+function quoteItems(){return $("#bgItems").value.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{const a=l.split("|").map(x=>x.trim());if(a.length>=4)return{ten:a[0],ghiChu:a[1],sl:num(a[2])||1,gia:num(a[3])};return{ten:a[0]||"",ghiChu:"",sl:num(a[1])||1,gia:num(a[2])}})}
+function quoteTotals(){const items=quoteItems(),sub=items.reduce((s,i)=>s+i.sl*i.gia,0),discPct=num($("#bgDiscount").value),vatPct=num($("#bgVat").value),disc=sub*discPct/100,base=sub-disc,vat=base*vatPct/100,total=base+vat,depPct=num($("#bgTamUngPct").value),deposit=Math.round(total*depPct/100);return{items,sub,discPct,disc,vatPct,vat,base,total,depPct,deposit,remain:total-deposit}}
+function quoteData(){const v=id=>$("#"+id).value.trim();return{kh:v("bgKh"),mst:v("bgMst"),sdt:v("bgSdt"),diaChi:v("bgDiaChi"),lienHe:v("bgLienHe"),nhanVien:v("bgNhanVien"),daiDien:v("bgDaiDien"),chucVu:v("bgChucVu"),stk:v("bgStk"),nganhang:v("bgNganHang"),so:v("bgSo"),ngayKy:v("bgNgayKy"),giaoNgay:v("bgGiaoNgay"),baoHanh:v("bgBaoHanh"),soPhieuXuat:v("bgSoPhieuXuat"),ngayXuat:v("bgNgayXuat"),kho:v("bgKho"),diaDiemGiao:v("bgDiaDiemGiao"),nguoiGiao:v("bgNguoiGiao"),phuongTien:v("bgPhuongTien"),nguoiNhan:v("bgNguoiNhan"),thuKho:v("bgThuKho"),ghiChuXuat:v("bgGhiChuXuat")}}
+function quotePaper(title,body){return `<div style="background:#fff;color:#111;padding:28px;min-width:640px"><div style="display:flex;justify-content:space-between;border-bottom:3px solid #e87722;padding-bottom:12px"><div><b style="color:#e87722">CÔNG TY TNHH TM &amp; DV THÀNH ĐẠT LED</b><div>Mã số thuế: 0109594143<br>Số 938 đường Quang Trung, P.Yên Nghĩa, TP Hà Nội<br>Hotline: 0986.474.671 | thanhdatled.com</div></div><div style="font-family:Georgia,serif;font-size:42px;font-weight:900;color:#e87722">TDL</div></div><h2 style="text-align:center;color:#1d4ed8;margin:20px 0">${title}</h2>${body}</div>`}
+function quoteTable(t){return `<table style="width:100%;border-collapse:collapse"><thead><tr><th style="border:1px solid #ccc;padding:8px">STT</th><th style="border:1px solid #ccc;padding:8px">Sản phẩm</th><th style="border:1px solid #ccc;padding:8px">Ghi chú</th><th style="border:1px solid #ccc;padding:8px">SL</th><th style="border:1px solid #ccc;padding:8px">Đơn giá</th><th style="border:1px solid #ccc;padding:8px">Thành tiền</th></tr></thead><tbody>${t.items.map((i,x)=>`<tr><td style="border:1px solid #ccc;padding:8px">${x+1}</td><td style="border:1px solid #ccc;padding:8px">${esc(i.ten)}</td><td style="border:1px solid #ccc;padding:8px">${esc(i.ghiChu)}</td><td style="border:1px solid #ccc;padding:8px;text-align:center">${i.sl}</td><td style="border:1px solid #ccc;padding:8px;text-align:right">${fmtVND(i.gia)}</td><td style="border:1px solid #ccc;padding:8px;text-align:right">${fmtVND(i.sl*i.gia)}</td></tr>`).join("")}</tbody></table>
+<div style="text-align:right;margin-top:12px;line-height:1.9">Cộng tiền hàng: <b>${fmtVND(t.sub)}</b>${t.disc?`<br>Chiết khấu ${t.discPct}%: <b>-${fmtVND(t.disc)}</b>`:""}${t.vat?`<br>VAT ${t.vatPct}%: <b>${fmtVND(t.vat)}</b>`:""}<br><span style="color:#1d4ed8;font-size:18px">TỔNG THANH TOÁN: <b>${fmtVND(t.total)}</b></span><br>Tạm ứng ${t.depPct}%: <b>${fmtVND(t.deposit)}</b> · Còn lại: <b>${fmtVND(t.remain)}</b></div>`}
 function renderBg(){
-  const items=parseItems($("#bgItems").value),t=itemsTable(items);
-  $("#bgPreview").innerHTML=slipPreview("BÁO GIÁ",[["Khách hàng",$("#bgKh").value],["Số điện thoại",$("#bgSdt").value],["Số báo giá",$("#bgSo").value],["Hàng hoá",items.map(i=>`${i.ten} × ${i.sl}`).join(", ")],["Tổng cộng",fmtVND(t.total)]]);
+  const d=quoteData(),t=quoteTotals();
+  $("#bgSummary").innerHTML=`Tổng tiền hàng <b>${fmtVND(t.sub)}</b> · Chiết khấu <b>${fmtVND(t.disc)}</b> · VAT <b>${fmtVND(t.vat)}</b><br><span style="font-size:18px">TỔNG THANH TOÁN <b>${fmtVND(t.total)}</b></span><br>Tạm ứng ${t.depPct}% <b>${fmtVND(t.deposit)}</b> · Còn lại <b>${fmtVND(t.remain)}</b>`;
+  $("#bgZalo").textContent=`📦 ĐƠN HÀNG ĐÈN LED TDL
+${t.items.map((i,x)=>`${x+1}. ${i.ten}
+   SL: ${i.sl} × ${fmtVND(i.gia)} = ${fmtVND(i.sl*i.gia)}`).join("\n")}
+💰 TỔNG: ${fmtVND(t.total)} (chưa ship)
+👤 ${d.kh}${d.sdt?"\n📞 "+d.sdt:""}${d.diaChi?"\n📍 "+d.diaChi:""}
+✅ Hàng mới 100% | Bảo hành ${d.baoHanh||24} tháng chính hãng TDL
+🏠 THÀNH ĐẠT LED | ☎ 0986.474.671 | 🌐 thanhdatled.com`;
+  let html="";
+  if(quoteTab==="quote")html=quotePaper("BÁO GIÁ SẢN PHẨM",`<p><b>Kính gửi:</b> ${esc(d.kh)} ${d.sdt?"· "+esc(d.sdt):""}<br>${esc(d.diaChi)}</p><p style="text-align:right">Số: ${esc(d.so)} · Ngày: ${esc(d.ngayKy)}</p>${quoteTable(t)}<p>Giao hàng trong ${esc(d.giaoNgay)} ngày. Bảo hành ${esc(d.baoHanh)} tháng.</p><div style="display:flex;justify-content:space-between;text-align:center;margin-top:36px"><div style="width:42%"><b>KHÁCH HÀNG</b><br><br><br>${esc(d.daiDien)}</div><div style="width:42%"><b>THÀNH ĐẠT LED</b><br><br><br>${esc(d.nhanVien)}</div></div>`);
+  if(quoteTab==="xk")html=quotePaper("PHIẾU XUẤT KHO",`<p>Số phiếu: <b>${esc(d.soPhieuXuat)}</b> · Ngày xuất: ${esc(d.ngayXuat)} · Kho: ${esc(d.kho)}<br>Khách: <b>${esc(d.kh)}</b> · Giao tại: ${esc(d.diaDiemGiao||d.diaChi)}<br>Người giao: ${esc(d.nguoiGiao)} · Phương tiện: ${esc(d.phuongTien)} · Người nhận: ${esc(d.nguoiNhan)} · Thủ kho: ${esc(d.thuKho)}</p>${quoteTable(t)}<p>${esc(d.ghiChuXuat)}</p><div style="display:flex;justify-content:space-between;text-align:center;margin-top:36px"><div>THỦ KHO<br><br><br>${esc(d.thuKho)}</div><div>NGƯỜI GIAO<br><br><br>${esc(d.nguoiGiao)}</div><div>NGƯỜI NHẬN<br><br><br>${esc(d.nguoiNhan)}</div></div>`);
+  if(quoteTab==="contract")html=quotePaper("HỢP ĐỒNG MUA BÁN",`<p style="text-align:center">Số: ${esc(d.so)} · Ngày ký: ${esc(d.ngayKy)}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px"><div style="border:1px solid #ccc;padding:12px"><b>BÊN BÁN</b><br>CÔNG TY TNHH TM &amp; DV THÀNH ĐẠT LED<br>MST: 0109594143<br>938 Quang Trung, Yên Nghĩa, Hà Nội<br>Hotline: 0986.474.671</div><div style="border:1px solid #ccc;padding:12px"><b>BÊN MUA</b><br>${esc(d.kh)}<br>MST: ${esc(d.mst)}<br>${esc(d.diaChi)}<br>Đại diện: ${esc(d.daiDien)} - ${esc(d.chucVu)}<br>SĐT: ${esc(d.sdt)}</div></div>${quoteTable(t)}<p>Giao hàng trong ${esc(d.giaoNgay)} ngày kể từ khi tạm ứng. Bảo hành ${esc(d.baoHanh)} tháng. Bên mua tạm ứng ${t.depPct}% (${fmtVND(t.deposit)}), thanh toán còn lại ${fmtVND(t.remain)} khi nhận hàng.</p><div style="display:flex;justify-content:space-between;text-align:center;margin-top:40px"><div style="width:42%"><b>BÊN MUA</b><br><br><br>${esc(d.daiDien)}</div><div style="width:42%"><b>BÊN BÁN</b><br><br><br>THÀNH ĐẠT LED</div></div>`);
+  if(quoteTab==="deposit")html=quotePaper(depositDot===1?"PHIẾU TẠM ỨNG — ĐỢT 1":"PHIẾU THANH TOÁN — ĐỢT 2",`<p>Khách hàng: <b>${esc(d.kh)}</b> · SĐT: ${esc(d.sdt)}<br>Hợp đồng: ${esc(d.so)} · Ngày: ${esc(d.ngayKy)}</p><p style="font-size:20px;text-align:center">Số tiền ${depositDot===1?"tạm ứng":"thanh toán nốt"}: <b>${fmtVND(depositDot===1?t.deposit:t.remain)}</b></p><p>Tổng hợp đồng: ${fmtVND(t.total)} · Đã tạm ứng: ${fmtVND(t.deposit)} · Còn lại: ${fmtVND(t.remain)}</p><div style="display:flex;gap:9px"><button class="btn" onclick="depositDot=1;renderBg()">Đợt 1 — Tạm ứng</button><button class="btn" onclick="depositDot=2;renderBg()">Đợt 2 — Thanh toán nốt</button></div><div style="display:flex;justify-content:space-between;text-align:center;margin-top:40px"><div style="width:42%"><b>NGƯỜI NỘP</b><br><br><br>${esc(d.daiDien||d.kh)}</div><div style="width:42%"><b>THÀNH ĐẠT LED</b><br><br><br>${esc(d.nhanVien)}</div></div>`);
+  $("#bgPreview").innerHTML=html;
 }
-["bgKh","bgSdt","bgSo","bgItems"].forEach(id=>$("#"+id).oninput=renderBg);renderBg();
+function setQuoteTab(tab){quoteTab=tab;$$("#quoteTabs .quote-tab").forEach(b=>b.classList.toggle("active",b.dataset.qtab===tab));$("#quoteFormCard").style.display=tab==="form"?"":"none";$("#quotePreviewCard").style.display=["quote","xk","contract","deposit"].includes(tab)?"":"none";$("#quoteHistoryCard").style.display=tab==="history"?"":"none";if(tab==="history"){moduleLoaded.quotes=false;loadModule("quotes")}renderBg()}
+$$("#quoteTabs .quote-tab").forEach(b=>b.onclick=()=>setQuoteTab(b.dataset.qtab));
+$("#bgBackForm").onclick=()=>setQuoteTab("form");
+$("#bgPrint").onclick=()=>printSlip("BÁO GIÁ & HỢP ĐỒNG",$("#bgPreview").innerHTML);
+$("#bgCopyZalo").onclick=async()=>{renderBg();await navigator.clipboard.writeText($("#bgZalo").textContent);toast("Đã copy nội dung Zalo.")};
+(function(){const d=new Date(),code=String(d.getDate()).padStart(2,"0")+String(d.getMonth()+1).padStart(2,"0")+String(d.getFullYear()).slice(-2);$("#bgSo").value="HDTDL-"+code;$("#bgSoPhieuXuat").value="PXK-"+code;$("#bgNgayKy").value=d.toISOString().slice(0,10);$("#bgNgayXuat").value=d.toISOString().slice(0,10)})();
+["bgKh","bgMst","bgSdt","bgDiaChi","bgLienHe","bgNhanVien","bgDaiDien","bgChucVu","bgStk","bgNganHang","bgSo","bgNgayKy","bgGiaoNgay","bgBaoHanh","bgItems","bgVat","bgDiscount","bgTamUngPct","bgSoPhieuXuat","bgNgayXuat","bgKho","bgDiaDiemGiao","bgNguoiGiao","bgPhuongTien","bgNguoiNhan","bgThuKho","bgGhiChuXuat"].forEach(id=>$("#"+id).oninput=renderBg);renderBg();
 
 function certHtml(){
   const specs=[["Công suất tiêu thụ","xxSpec1"],["Điện áp hoạt động","xxSpec2"],["Quang thông (Lumen)","xxSpec3"],["Nhiệt độ màu (CCT)","xxSpec4"],["Chỉ số hoàn màu (CRI)","xxSpec5"],["Cấp bảo vệ (IP/IK)","xxSpec6"],["Nguồn / Chip LED","xxSpec7"]];
