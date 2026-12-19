@@ -305,7 +305,7 @@ details p{color:var(--muted);line-height:1.55}
       <div class="preview" id="bgZalo" style="margin-top:14px;white-space:pre-wrap"></div>
     </article>
     <article class="card" id="quotePreviewCard" style="display:none"><div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px"><button class="btn primary" id="bgPrint">🖨 In / Lưu PDF</button><button class="btn" id="bgBackForm">✏ Sửa nhập liệu</button></div><div id="bgPreview"></div></article>
-    <div id="quoteHistoryCard" style="display:none"><div class="tablewrap"><table><thead><tr><th>Ngày</th><th>Số hợp đồng</th><th>Khách hàng</th><th>SĐT</th><th class="num">Tổng tiền</th><th>Ghi chú</th></tr></thead><tbody id="quoteBody"><tr><td colspan="6"><div class="empty"><b>Đang tải…</b></div></td></tr></tbody></table></div></div>
+    <div id="quoteHistoryCard" style="display:none"><div class="tablewrap"><table><thead><tr><th>Ngày</th><th>Số hợp đồng</th><th>Khách hàng</th><th>SĐT</th><th class="num">Tổng tiền</th><th>Ghi chú</th><th>Thao tác</th></tr></thead><tbody id="quoteBody"><tr><td colspan="6"><div class="empty"><b>Đang tải…</b></div></td></tr></tbody></table></div></div>
   </div>
 
   <!-- XUẤT XƯỞNG -->
@@ -748,7 +748,7 @@ async function loadModule(name){
     }
     if(name==="quotes"){
       const d=await callCopy("listBaoGia",{}),rows=(d.rows||[]).slice().reverse();
-      $("#quoteBody").innerHTML=rows.map(r=>`<tr><td>${esc(String(r.ngayKy||r.timestamp||"—").slice(0,10))}</td><td>${esc(r.soHopDong||"—")}</td><td><b>${esc(r.khachHang||"—")}</b></td><td>${esc(r.sdt||"—")}</td><td class="num">${fmtVND(num(r.tongTien))}</td><td>${esc(r.ghiChuXuat||"")}</td></tr>`).join("")||'<tr><td colspan="6"><div class="empty"><b>Chưa có báo giá</b></div></td></tr>';
+      window._quoteRows=rows;$("#quoteBody").innerHTML=rows.map((r,qi)=>`<tr><td>${esc(String(r.ngayKy||r.timestamp||"—").slice(0,10))}</td><td>${esc(r.soHopDong||"—")}</td><td><b>${esc(r.khachHang||"—")}</b></td><td>${esc(r.sdt||"—")}</td><td class="num">${fmtVND(num(r.tongTien))}</td><td>${esc(r.ghiChuXuat||"")}</td><td><button class="btn" onclick="openQuoteHistory(${qi})">Mở lại</button></td></tr>`).join("")||'<tr><td colspan="7"><div class="empty"><b>Chưa có báo giá</b></div></td></tr>';
     }
     if(name==="factory"){
       const d=await callCopy("listXuatXuong",{}),rows=(d.rows||[]).filter(r=>!r.deleted_at);
@@ -1108,7 +1108,7 @@ $("#bgSave").onclick=async()=>{
   const d=quoteData(),t=quoteTotals();
   if(!d.kh||!t.items.length)return toast("Tuấn điền khách hàng và danh sách hàng trước nhé.");
   if(d.sdt.replace(/\D/g,"").length!==10)return toast("Cần số điện thoại đúng 10 số để khách vào CRM.");
-  const data={khachHang:d.kh,mst:d.mst,sdt:d.sdt,diaChi:d.diaChi,nguoiLienHe:d.lienHe,nhanVienTuVan:d.nhanVien,daiDien:d.daiDien,chucVu:d.chucVu,stk:d.stk,nganhang:d.nganhang,soHopDong:d.so,ngayKy:d.ngayKy,tgGiaoHang:d.giaoNgay,vatRate:t.vatPct,discount:t.discPct,soPhieuXuat:d.soPhieuXuat,ngayXuatKho:d.ngayXuat,khoXuat:d.kho,diaDiemGiao:d.diaDiemGiao,nguoiGiao:d.nguoiGiao,phuongTien:d.phuongTien,nguoiNhan:d.nguoiNhan,thuKho:d.thuKho,ghiChuXuat:d.ghiChuXuat,tongTien:t.total,products:t.items};
+  const data={khachHang:d.kh,mst:d.mst,sdt:d.sdt,diaChi:d.diaChi,nguoiLienHe:d.lienHe,nhanVienTuVan:d.nhanVien,daiDien:d.daiDien,chucVu:d.chucVu,stk:d.stk,nganhang:d.nganhang,soHopDong:d.so,ngayKy:d.ngayKy,tgGiaoHang:d.giaoNgay,baoHanhThang:d.baoHanh,tamUngPct:t.depPct,vatRate:t.vatPct,discount:t.discPct,soPhieuXuat:d.soPhieuXuat,ngayXuatKho:d.ngayXuat,khoXuat:d.kho,diaDiemGiao:d.diaDiemGiao,nguoiGiao:d.nguoiGiao,phuongTien:d.phuongTien,nguoiNhan:d.nguoiNhan,thuKho:d.thuKho,ghiChuXuat:d.ghiChuXuat,tongTien:t.total,products:t.items};
   try{await postCopy("saveBaoGia",data);moduleLoaded.quotes=false;toast("Đã lưu báo giá/hợp đồng vào CRM 2027.");setQuoteTab("quote")}catch(e){toast("Chưa lưu được báo giá: "+e.message)}
 };
 $("#xxSave").onclick=async()=>{
@@ -1276,6 +1276,10 @@ ${t.items.map((i,x)=>`${x+1}. ${i.ten}
   if(quoteTab==="deposit")html=quotePaper(depositDot===1?"PHIẾU TẠM ỨNG — ĐỢT 1":"PHIẾU THANH TOÁN — ĐỢT 2",`<p>Khách hàng: <b>${esc(d.kh)}</b> · SĐT: ${esc(d.sdt)}<br>Hợp đồng: ${esc(d.so)} · Ngày: ${esc(d.ngayKy)}</p><p style="font-size:20px;text-align:center">Số tiền ${depositDot===1?"tạm ứng":"thanh toán nốt"}: <b>${fmtVND(depositDot===1?t.deposit:t.remain)}</b></p><p>Tổng hợp đồng: ${fmtVND(t.total)} · Đã tạm ứng: ${fmtVND(t.deposit)} · Còn lại: ${fmtVND(t.remain)}</p><div style="display:flex;gap:9px"><button class="btn" onclick="depositDot=1;renderBg()">Đợt 1 — Tạm ứng</button><button class="btn" onclick="depositDot=2;renderBg()">Đợt 2 — Thanh toán nốt</button></div><div style="display:flex;justify-content:space-between;text-align:center;margin-top:40px"><div style="width:42%"><b>NGƯỜI NỘP</b><br><br><br>${esc(d.daiDien||d.kh)}</div><div style="width:42%"><b>THÀNH ĐẠT LED</b><br><br><br>${esc(d.nhanVien)}</div></div>`);
   $("#bgPreview").innerHTML=html;
 }
+function openQuoteHistory(i){const r=(window._quoteRows||[])[i];if(!r)return;const set=(id,v)=>{const e=$("#"+id);if(e)e.value=v||""};
+set("bgKh",r.khachHang);set("bgMst",r.mst);set("bgSdt",r.sdt);set("bgDiaChi",r.diaChi);set("bgLienHe",r.nguoiLienHe);set("bgNhanVien",r.nhanVienTuVan);set("bgDaiDien",r.daiDien);set("bgChucVu",r.chucVu);set("bgStk",r.stk);set("bgNganHang",r.nganhang);set("bgSo",r.soHopDong);set("bgNgayKy",String(r.ngayKy||"").slice(0,10));set("bgGiaoNgay",r.tgGiaoHang);set("bgBaoHanh",r.baoHanhThang||24);set("bgVat",r.vatRate||0);set("bgDiscount",r.discount||0);set("bgTamUngPct",r.tamUngPct||30);set("bgSoPhieuXuat",r.soPhieuXuat);set("bgNgayXuat",String(r.ngayXuatKho||"").slice(0,10));set("bgKho",r.khoXuat);set("bgDiaDiemGiao",r.diaDiemGiao);set("bgNguoiGiao",r.nguoiGiao);set("bgPhuongTien",r.phuongTien);set("bgNguoiNhan",r.nguoiNhan);set("bgThuKho",r.thuKho);set("bgGhiChuXuat",r.ghiChuXuat);
+let items=[];try{items=typeof r.products==="string"?JSON.parse(r.products):(r.products||[])}catch(e){}
+$("#bgItems").value=items.map(x=>[x.ten,x.ghiChu||"",x.sl,x.gia].join(" | ")).join("\n");setQuoteTab("form");toast("Đã mở lại báo giá để xem/sửa/nhân bản.")}
 function setQuoteTab(tab){quoteTab=tab;$$("#quoteTabs .quote-tab").forEach(b=>b.classList.toggle("active",b.dataset.qtab===tab));$("#quoteFormCard").style.display=tab==="form"?"":"none";$("#quotePreviewCard").style.display=["quote","xk","contract","deposit"].includes(tab)?"":"none";$("#quoteHistoryCard").style.display=tab==="history"?"":"none";if(tab==="history"){moduleLoaded.quotes=false;loadModule("quotes")}renderBg()}
 $$("#quoteTabs .quote-tab").forEach(b=>b.onclick=()=>setQuoteTab(b.dataset.qtab));
 $("#bgBackForm").onclick=()=>setQuoteTab("form");
@@ -1397,18 +1401,16 @@ $("#catalogHealthBtn").onclick=async()=>{
 
 /* Báo giá -> đơn bán, không nhập lại */
 $("#bgToOrder").onclick=()=>{
-  const items=parseItems($("#bgItems").value);
-  if(!$("#bgKh").value.trim()||!items.length){toast("Điền khách hàng và danh sách hàng trước nhé.");return}
+  const d=quoteData(),t=quoteTotals();
+  if(!d.kh||!t.items.length){toast("Điền khách hàng và danh sách hàng trước nhé.");return}
   orderType="ban";renderOrderForm();
-  $("#f-kh").value=$("#bgKh").value.trim();
-  $("#f-sdt").value=$("#bgSdt").value.trim();
-  const total=items.reduce((a,x)=>a+x.sl*x.gia,0);
-  $("#f-ten").value=items.map(x=>x.ten).join("; ");
-  $("#f-sl").value=1;$("#f-gia").value=total;
-  $("#f-note").value="Chuyển từ báo giá "+($("#bgSo").value.trim()||"");
-  updateOrderPreview();
-  $("#orderModal").classList.add("open");
-  toast("Đã điền sẵn đơn bán từ báo giá. Tuấn kiểm tra giá vốn/đã thu rồi lưu.");
+  $("#f-kh").value=d.kh;$("#f-sdt").value=d.sdt;
+  const dc=$("#f-diachi");if(dc)dc.value=d.diaChi;
+  $("#f-ten").value=t.items.map(x=>x.ten+(x.ghiChu?" ("+x.ghiChu+")":"")+" x"+x.sl).join("; ");
+  $("#f-sl").value=1;$("#f-gia").value=Math.round(t.total);
+  $("#f-note").value="Chuyển từ báo giá "+(d.so||"")+" · Tổng gồm VAT/chiết khấu "+fmtVND(t.total)+" · Tạm ứng "+t.depPct+"% "+fmtVND(t.deposit);
+  updateOrderPreview();$("#orderModal").classList.add("open");
+  toast("Đã điền đơn bán đúng tổng báo giá "+fmtVND(t.total)+". Tuấn kiểm tra giá vốn/đã thu rồi lưu.");
 };
 
 mergeLocalOrders();

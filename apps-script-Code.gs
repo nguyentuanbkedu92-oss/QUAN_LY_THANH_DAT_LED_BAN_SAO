@@ -21,7 +21,7 @@
 
 var SCHEMA = {
   DonHang: ['id','type','ten','kh','sdt','diachi','nguoiLienHe','nhanVienTuVan','ncc','sl','gia','von','total','dt','ln','coc','conlai','kenh','ngay','tt','tt_ncc','used','used_by','note','lydo','goc','loai_tra','hang','tien','products_json','created_at','updated_at','daThu','ttThanhToan','ngayThuCuoi','vonNguon','ngay_tt_ncc','deleted_at'],
-  BaoGia: ['timestamp','soHopDong','ngayKy','khachHang','mst','sdt','diaChi','nguoiLienHe','nhanVienTuVan','daiDien','chucVu','stk','nganhang','tgGiaoHang','vatRate','discount','soPhieuXuat','ngayXuatKho','khoXuat','diaDiemGiao','nguoiGiao','phuongTien','nguoiNhan','thuKho','ghiChuXuat','tongTien','products','updated_at','deleted_at'],
+  BaoGia: ['timestamp','soHopDong','ngayKy','khachHang','mst','sdt','diaChi','nguoiLienHe','nhanVienTuVan','daiDien','chucVu','stk','nganhang','tgGiaoHang','baoHanhThang','tamUngPct','vatRate','discount','soPhieuXuat','ngayXuatKho','khoXuat','diaDiemGiao','nguoiGiao','phuongTien','nguoiNhan','thuKho','ghiChuXuat','tongTien','products','updated_at','deleted_at'],
   KhachHang: ['sdt','ten','diachi','nguoiLienHe','loaiKhach','khuVuc','nhuCauChinh','soLuong','donGia','nhanVien','soDon','tongDoanhThu','tongLoiNhuan','ngayMuaGanNhat','ngayBaoGiaGanNhat','phanLoai','updatedAt'],
   ChamSoc: ['id','sdt','ten','loaiViec','ngayCanLam','ghiChu','trangThai','createdAt','uuTien','updated_at'],
   XuatXuong: ['id','ngayCap','duAn','khachHang','sdt','maDonHang','tenSP','maSP','soLuong','p1','p2','p3','p4','p5','p6','p7','extra_json','createdAt','updatedAt','deleted_at'],
