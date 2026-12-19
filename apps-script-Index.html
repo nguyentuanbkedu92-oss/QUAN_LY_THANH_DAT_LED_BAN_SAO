@@ -128,7 +128,8 @@ details p{color:var(--muted);line-height:1.55}
 .factory-layout{display:grid;grid-template-columns:360px minmax(0,1fr);gap:14px;align-items:start}.factory-form{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto}.factory-form .formgrid{grid-template-columns:1fr}.sigpad{width:100%;height:130px;background:#fff;border:1px dashed #888;border-radius:10px;touch-action:none}
 @media(max-width:900px){.factory-layout{grid-template-columns:1fr}.factory-form{position:static;max-height:none}}
 .navgroup{pointer-events:none;font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin:16px 10px 6px}.quote-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.quote-tab{flex:1;min-width:105px;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:700;cursor:pointer}.quote-tab.active{background:#e87722;color:#fff;border-color:#e87722}
-.tabs{position:relative;z-index:5}.actions{pointer-events:none}.actions button{pointer-events:auto}
+@media(min-width:941px){.top{width:262px}.wrap{margin-left:262px}.tabs{width:262px;display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:7px;padding:10px 12px 20px}.navgroup{grid-column:1/-1;margin:10px 2px 1px}.tab{min-height:58px;padding:8px 6px;text-align:center;white-space:normal;line-height:1.25;background:#111c30;border:1px solid #22304a;border-radius:12px;font-size:13px}.tab:hover{border-color:#3b82f6;color:#fff}.tab.active{background:#1d4ed8;border-color:#60a5fa;color:#fff}.tab[data-view="overview"]{grid-column:1/-1;min-height:46px}}
+@media(max-width:940px){.navgroup{display:none}}
 </style>
 </head>
 <body class="dark">
