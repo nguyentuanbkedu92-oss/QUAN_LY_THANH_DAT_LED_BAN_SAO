@@ -223,7 +223,7 @@ details{border:1px solid var(--line);background:var(--card);border-radius:13px;p
     <details><summary>2. Kiểm tra tiền và công nợ</summary><p>“Tiền &amp; công nợ” cho biết tiền đã thu, đã trả NCC và dòng tiền. Mục “Công nợ” liệt kê khách còn nợ và NCC mình còn nợ.</p></details>
     <details><summary>3. Tìm một đơn</summary><p>Vào “Đơn bán” hoặc “Nhập hàng”, gõ mã đơn, tên khách/NCC hoặc sản phẩm vào ô tìm kiếm.</p></details>
     <details><summary>4. Thêm đơn hàng</summary><p>Bấm “+ Thêm đơn”, chọn Nhập hàng / Bán hàng / Trả hàng / Chi phí và điền các ô có dấu *. Mở bằng link bản sao thì đơn ghi thẳng vào Sheet sao. Mở file rời trên máy thì đơn chỉ lưu thử trên máy đó.</p></details>
-    <details><summary>5. Link bản sao và PIN</summary><p>Mở link bản sao là hệ tự tải dữ liệu Sheet sao, không cần dán địa chỉ. Giai đoạn thử chưa bật PIN nên chỉ giữ link cho người được giao việc; khi dùng thật sẽ bật PIN phía máy chủ.</p></details>
+    <details><summary>5. Link bản sao và PIN</summary><p>Mở link GitHub bản sao là hệ tự tải dữ liệu Sheet sao, không cần dán địa chỉ. GitHub giữ giao diện cho nhanh, Apps Script chỉ làm API đọc/ghi, Sheet sao chứa dữ liệu. Giai đoạn thử chưa bật PIN nên chỉ giữ link cho người được giao việc; khi dùng thật sẽ bật PIN phía máy chủ.</p></details>
     <details><summary>6. Kiểm tra dữ liệu các tháng</summary><p>Ở Tổng quan, kéo xuống “Kiểm tra dữ liệu theo tháng” để xem doanh thu, lợi nhuận, đã thu, đã trả NCC và dòng tiền từng tháng. Cột “Thiếu ngày” cho biết tháng nào số còn tạm tính.</p></details>
     <details><summary>7. Khi số liệu có cảnh báo</summary><p>Vào “Dữ liệu cần bổ sung”. Bổ sung ngày, đã thu, trạng thái trả NCC trong hệ gốc khi đã duyệt, rồi tải lại để kiểm tra.</p></details>
   </div>
@@ -405,11 +405,20 @@ function render(){
   $$("[data-goto]").forEach(a=>a.onclick=e=>{e.preventDefault();showView(a.dataset.goto)});
 }
 const inAppsScript=!!(window.google&&google.script&&google.script.run);
-function callCopy(action,data){
-  return new Promise((resolve,reject)=>{
-    google.script.run.withSuccessHandler(out=>{if(!out||out.status!=="ok")reject(new Error((out&&out.msg)||"Apps Script bản sao trả lỗi."));else resolve(out)})
-      .withFailureHandler(err=>reject(new Error(err&&err.message||String(err)))).api(action,data||{});
-  });
+/* Giao diện chạy trên GitHub Pages cho nhanh; Apps Script sao chỉ làm API đọc/ghi Sheet sao. */
+const COPY_API="https://script.google.com/macros/s/AKfycbxYjFm4pQpFewodjoqdivhQzhqF7_Q3M8XbWmcN-nSdIDXo67A5NTG8RugHwbHF01sYLA/exec";
+async function callCopy(action,data){
+  if(inAppsScript){
+    return new Promise((resolve,reject)=>{
+      google.script.run.withSuccessHandler(out=>{if(!out||out.status!=="ok")reject(new Error((out&&out.msg)||"Apps Script bản sao trả lỗi."));else resolve(out)})
+        .withFailureHandler(err=>reject(new Error(err&&err.message||String(err)))).api(action,data||{});
+    });
+  }
+  const resp=await fetch(COPY_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,data:data||{}})});
+  if(!resp.ok)throw new Error("HTTP "+resp.status);
+  const out=await resp.json();
+  if(!out||out.status!=="ok")throw new Error((out&&out.msg)||"Apps Script bản sao trả lỗi.");
+  return out;
 }
 function renderMonthlyAudit(){
   const act=orders.map(normalize).filter(o=>o.tt!=="cancel"&&o._date);
@@ -468,15 +477,15 @@ $$("[data-close]").forEach(b=>b.onclick=()=>b.closest(".modal").classList.remove
 $$(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open")}));
 $("#demoBtn").onclick=()=>{orders=demoOrders();mergeLocalOrders();sourceName="dữ liệu mẫu + đơn lưu thử";$("#loadStatus").textContent="Đang dùng dữ liệu mẫu.";render();toast("Đã chuyển về dữ liệu mẫu.")};
 $("#loadApiBtn").onclick=async()=>{
-  const url=$("#apiUrl").value.trim();if(!inAppsScript&&!url)return toast("Tuấn dán địa chỉ Apps Script trước nhé.");
+  const url=$("#apiUrl").value.trim();
   $("#loadStatus").textContent="Đang tải dữ liệu chỉ đọc…";
   try{
     let data;
-    if(inAppsScript){data=await callCopy("getAll",{})}
-    else{const resp=await fetch(url,{method:"POST",body:JSON.stringify({action:"getAll",data:{}})});if(!resp.ok)throw new Error("HTTP "+resp.status);data=await resp.json()}
+    if(!url||url===COPY_API){data=await callCopy("getAll",{})}
+    else{const resp=await fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"getAll",data:{}})});if(!resp.ok)throw new Error("HTTP "+resp.status);data=await resp.json()}
     const list=data.orders||data.data||[];
     if(!Array.isArray(list))throw new Error("Dữ liệu trả về không đúng định dạng danh sách đơn.");
-    orders=list;mergeLocalOrders();sourceName=inAppsScript?"dữ liệu Sheet sao":"dữ liệu thật chỉ đọc + đơn lưu thử";if(url)localStorage.setItem("crm_copy_api_url",url);
+    orders=list;mergeLocalOrders();sourceName="dữ liệu Sheet sao";try{localStorage.setItem("crm_copy_cache_v1",JSON.stringify({at:Date.now(),orders:list}))}catch(e){}if(url)localStorage.setItem("crm_copy_api_url",url);
     $("#loadStatus").textContent=`Đã tải ${orders.length} dòng. Bản sao không ghi ngược hệ gốc.`;
     render();toast(`Đã tải ${orders.length} dòng dữ liệu chỉ đọc.`);
   }catch(e){$("#loadStatus").textContent="Chưa tải được: "+e.message+" Kiểm tra lại địa chỉ kết nối hoặc quyền truy cập Apps Script."}
@@ -604,9 +613,9 @@ function validateOrder(o){
   return"";
 }
 async function postCopy(action,data){
-  if(inAppsScript)return callCopy(action,{...data,session:writeSession});
   const url=$("#writeUrl").value.trim();
-  const resp=await fetch(url,{method:"POST",body:JSON.stringify({action,data:{...data,session:writeSession}})});
+  if(inAppsScript||!url||url===COPY_API)return callCopy(action,{...data,session:writeSession});
+  const resp=await fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,data:{...data,session:writeSession}})});
   if(!resp.ok)throw new Error("HTTP "+resp.status);
   const out=await resp.json();if(out.status!=="ok")throw new Error(out.msg||"Apps Script bản sao trả lỗi.");return out;
 }
@@ -632,7 +641,7 @@ $("#orderForm").addEventListener("submit",async e=>{
 });
 $("#enableWriteBtn").onclick=async()=>{
   const url=$("#writeUrl").value.trim(),pin=$("#writePin").value;
-  if(inAppsScript){
+  if(inAppsScript||(!url&&!pin)){
     writeEnabled=true;$("#writeStatus").textContent="Đã bật ghi vào Sheet sao. Giai đoạn thử chưa dùng PIN, không chia sẻ link rộng rãi.";
     $("#modePill").textContent="BẢN SAO · đang ghi Sheet sao";$("#orderModeNote").textContent="Đơn mới sẽ ghi vào Sheet sao, không ghi hệ gốc.";
     $("#saveOrderBtn").textContent="Lưu vào bản sao";toast("Đã bật ghi vào bản sao.");return;
@@ -654,15 +663,22 @@ $("#enableWriteBtn").onclick=async()=>{
 };
 $("#clearLocalBtn").onclick=()=>{const local=loadLocalOrders();saveLocalOrders([]);orders=orders.filter(o=>!o._local);render();toast(`Đã xoá ${local.length} đơn lưu thử trên máy này.`)};
 mergeLocalOrders();
-if(inAppsScript){
-  writeEnabled=true;sourceName="đang tải dữ liệu Sheet sao";
-  const mp=$("#modePill");if(mp)mp.textContent="BẢN SAO · ghi vào Sheet sao";
+{
+  writeEnabled=true;
+  let coDem=false;
+  try{
+    const dem=JSON.parse(localStorage.getItem("crm_copy_cache_v1")||"null");
+    if(dem&&Array.isArray(dem.orders)&&dem.orders.length){orders=dem.orders;coDem=true;sourceName="dữ liệu Sheet sao · đang làm mới"}
+  }catch(e){}
+  if(!coDem)sourceName="đang tải dữ liệu Sheet sao";
+  const mp=$("#modePill");if(mp)mp.textContent=inAppsScript?"BẢN SAO · ghi vào Sheet sao":"BẢN SAO · GitHub + Sheet sao";
   const on=$("#orderModeNote");if(on)on.textContent="Đơn mới sẽ ghi vào Sheet sao, không ghi hệ gốc.";
   const sb=$("#saveOrderBtn");if(sb)sb.textContent="Lưu vào bản sao";
   callCopy("getAll",{}).then(data=>{
-    orders=Array.isArray(data.orders)?data.orders:[];sourceName="dữ liệu Sheet sao";render();
-    toast(`Đã tải ${orders.length} dòng từ Sheet sao.`);
-  }).catch(e=>{sourceName="chưa tải được Sheet sao";render();toast("Chưa tải được dữ liệu bản sao: "+e.message)});
+    orders=Array.isArray(data.orders)?data.orders:[];sourceName="dữ liệu Sheet sao";
+    try{localStorage.setItem("crm_copy_cache_v1",JSON.stringify({at:Date.now(),orders}))}catch(e){}
+    render();if(!coDem)toast(`Đã tải ${orders.length} dòng từ Sheet sao.`);
+  }).catch(e=>{if(!coDem){sourceName="chưa tải được Sheet sao";render()}toast("Chưa làm mới được dữ liệu bản sao: "+e.message)});
 }
 $("#toolGrid").innerHTML=tools.map(([ic,name,sub,path])=>`<a class="tool" target="_blank" rel="noopener" href="https://quanly.thanhdatled.com/${path}"><span>${ic}</span>${name}<small>${sub}</small></a>`).join("");
 render();
