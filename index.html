@@ -533,7 +533,8 @@ details p{color:var(--muted);line-height:1.55}
 
 <div class="toast" id="toast"></div>
 
-<script>\n"use strict";
+<script>
+"use strict";
 /* ===== Chuẩn dữ liệu & công thức dùng chung ===== */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -882,7 +883,8 @@ const orderGuides={
  nhap:"<b>Hướng dẫn nhập hàng</b><ol><li>Điền tên hàng hoá và nhà cung cấp rõ ràng để sau này bán hàng chọn theo tên này.</li><li>Nhập số lượng và đơn giá, hệ tự tính tổng tiền.</li><li>Chọn ngày nhập và trạng thái nhận hàng.</li><li>Thanh toán NCC chỉ chọn Đã trả khi đã chuyển tiền thật và ghi ngày trả.</li></ol>",
  ban:"<b>Hướng dẫn bán hàng</b><ol><li>Chọn đơn nhập liên kết nếu có để tự lấy tên hàng và giá vốn.</li><li>Nhập khách, số lượng, giá bán; hệ tự tính doanh thu và lợi nhuận.</li><li>Ghi số đã thu thực tế, không coi đơn hoàn thành là đã thu đủ.</li></ol>",
  tra:"<b>Hướng dẫn trả hàng</b><ol><li>Chọn trả khách hay nhà cung cấp trả lại.</li><li>Ghi số tiền thực tế đã trả/nhận lại và ngày phát sinh.</li></ol>",
- chiphi:"<b>Hướng dẫn chi phí</b><ol><li>Chọn hạng mục, ghi nội dung và số tiền.</li><li>Chỉ ghi chi phí vận hành, không ghi giá vốn hàng bán vào đây.</li></ol>"\n};
+ chiphi:"<b>Hướng dẫn chi phí</b><ol><li>Chọn hạng mục, ghi nội dung và số tiền.</li><li>Chỉ ghi chi phí vận hành, không ghi giá vốn hàng bán vào đây.</li></ol>"
+};
 function field(label,name,type="text",attrs="",hint=""){return`<div class="field"><label for="f-${name}">${label}</label><input id="f-${name}" name="${name}" type="${type}" ${attrs}>${hint?`<div class="hint">${hint}</div>`:""}</div>`}
 function selectField(label,name,options,attrs=""){return`<div class="field"><label for="f-${name}">${label}</label><select id="f-${name}" name="${name}" ${attrs}>${options.map(([v,t])=>`<option value="${v}">${t}</option>`).join("")}</select></div>`}
 function todayInput(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
@@ -1307,7 +1309,7 @@ function certHtml(){
 function renderXx(){$("#xxPreview").innerHTML=certHtml()}
 ["xxKh","xxSdt","xxSp","xxMa","xxSl","xxDon","xxDuAn","xxSpec1","xxSpec2","xxSpec3","xxSpec4","xxSpec5","xxSpec6","xxSpec7","xxNgay","xxStamp"].forEach(id=>$("#"+id).oninput=renderXx);
 $("#xxNgay").value=new Date().toISOString().slice(0,10);renderXx();
-(function(){const c=$("#sigPad"),x=c.getContext("2d");x.lineWidth=3;x.lineCap="round";x.strokeStyle="#17365d";let down=false;
+(function(){const c=$("#sigPad"),x=c.getContext("2d");if(!x)return;x.lineWidth=3;x.lineCap="round";x.strokeStyle="#17365d";let down=false;
 const saved=localStorage.getItem("crm_signature_png");if(saved){const im=new Image();im.onload=()=>x.drawImage(im,0,0,c.width,c.height);im.src=saved}
 const pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
 c.onpointerdown=e=>{down=true;c.setPointerCapture(e.pointerId);const[a,b]=pos(e);x.beginPath();x.moveTo(a,b)};
