@@ -320,10 +320,20 @@ function route_(action, data) {
     case 'saveBaoGia': {
       requireText_(data.khachHang, 'khách hàng');
       data.sdt = normPhone_(data.sdt);
-      data.timestamp = data.timestamp || new Date().toISOString();
-      append_('BaoGia', data);
+      var editKey = data._editKey; delete data._editKey;
+      if (editKey && editKey.timestamp) {
+        var rows = readAll_('BaoGia'), found = null;
+        rows.forEach(function(r){ if (String(r.timestamp) === String(editKey.timestamp)) found = r; });
+        if (found) { data.timestamp = found.timestamp; updateById_('BaoGia', found.timestamp, data, 'timestamp'); }
+        else { data.timestamp = new Date().toISOString(); append_('BaoGia', data); }
+      } else { data.timestamp = new Date().toISOString(); append_('BaoGia', data); }
       ghiNhatKy_('saveBaoGia', data.soHopDong || '', 'ok', '');
       return { status: 'ok', success: true, soHopDong: data.soHopDong || '' };
+    }
+    case 'deleteBaoGia': {
+      updateById_('BaoGia', data.timestamp, { deleted_at: new Date().toISOString() }, 'timestamp');
+      ghiNhatKy_('deleteBaoGia', data.soHopDong || '', 'ok', '');
+      return { status: 'ok', success: true };
     }
     case 'saveXuatXuong': {
       requireText_(data.tenSP, 'tên sản phẩm');
@@ -457,7 +467,7 @@ function api(action, data) {
     if (pinDaDat && action !== 'ping' && action !== 'login' && !kiemTraPhien_(data.session)) {
       throw new Error('Phiên đăng nhập đã hết hạn. Đăng nhập lại bằng PIN.');
     }
-    var writeActions = ['setup','add','update','delete','thuTien','traNCC','undoPayment','markDone','saveBaoGia','saveXuatXuong','deleteXuatXuong','saveChamSoc','saveBaoHanh','saveGiaoHang'];
+    var writeActions = ['setup','add','update','delete','thuTien','traNCC','undoPayment','markDone','saveBaoGia','deleteBaoGia','saveXuatXuong','deleteXuatXuong','saveChamSoc','saveBaoHanh','saveGiaoHang'];
     if (writeActions.indexOf(action) >= 0) {
       lock = LockService.getScriptLock();
       if (!lock.tryLock(30000)) throw new Error('Hệ đang ghi dữ liệu khác. Thử lại sau ít giây.');
