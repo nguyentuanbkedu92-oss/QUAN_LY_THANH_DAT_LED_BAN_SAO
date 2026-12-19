@@ -337,12 +337,84 @@ function route_(action, data) {
       return { status: 'ok', success: true, id: data.id };
     }
     case 'listGiaoHang': return { status: 'ok', success: true, rows: readAll_('GiaoHang').reverse() };
+    case 'searchPriceCatalog': return searchPriceCatalog_(data);
+    case 'priceCatalogHealth': return priceCatalogHealth_();
     case 'deleteXuatXuong':
       updateById_('XuatXuong', data.id, { deleted_at: new Date().toISOString() });
       return { status: 'ok', success: true, id: data.id };
     default: throw new Error('Không rõ action: ' + action);
   }
 }
+
+/* ===== Bảng giá nhân bản trong Drive Hệ thống CRM 2027 =====
+ * Script Property PRICE_SHEET_ID trỏ tới Sheet bảng giá nhân bản.
+ * Chỉ đọc; không ghi vào Sheet bảng giá gốc. */
+var PRICE_TABS = ['ĐÈN PHA LED','ĐÈN ĐƯỜNG','ĐÈN XƯỞNG','ĐÈN CHỐNG NỔ','NGUỒN','CHIP','Đèn sân vườn'];
+function priceSs_() {
+  var id = props_().getProperty('PRICE_SHEET_ID');
+  if (!id) throw new Error('Chưa nối bảng giá CRM 2027.');
+  return SpreadsheetApp.openById(id);
+}
+function boDau_(str) {
+  return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+}
+function priceRows_() {
+  var ss = priceSs_(), out = [];
+  PRICE_TABS.forEach(function (tab) {
+    var sh = ss.getSheetByName(tab);
+    if (!sh || sh.getLastRow() < 5) return;
+    var vals = sh.getRange(5, 2, sh.getLastRow() - 4, 16).getValues(); // B..Q
+    var linkTheoMa = {};
+    vals.forEach(function (r) {
+      var ma = String(r[2] || '').trim(), link = String(r[0] || '').trim();
+      if (ma && link.indexOf('http') === 0) linkTheoMa[ma] = link;
+    });
+    vals.forEach(function (r) {
+      var ma = String(r[2] || '').trim();
+      if (!ma) return;
+      out.push({
+        nguon: tab, anh: linkTheoMa[ma] || String(r[0] || ''), maSP: ma,
+        tenSP: String(r[3] || ''), congSuat: Number(r[4]) || 0, cauHinh: String(r[5] || ''),
+        giaNhap: Number(r[6]) || 0, giaSan: Number(r[7]) || 0, giaWeb: Number(r[8]) || 0,
+        giaBanLe: Number(r[9]) || 0, sl59: Number(r[10]) || 0, sl1019: Number(r[11]) || 0,
+        sl2049: Number(r[12]) || 0, sl50: Number(r[13]) || 0,
+        linkAnhPhoto: String(r[14] || ''), nhomGia: String(r[15] || '')
+      });
+    });
+  });
+  return out;
+}
+function searchPriceCatalog_(data) {
+  var q = String(data.q || '').trim(), rows = priceRows_();
+  var m = q.match(/^(\d+)\s*w$/i), watt = m ? Number(m[1]) : null;
+  var key = watt === null ? boDau_(q) : '';
+  var found = rows.filter(function (r) {
+    if (data.loai && r.nguon !== data.loai) return false;
+    if (data.nhom && r.nhomGia !== data.nhom) return false;
+    if (watt !== null) return r.congSuat === watt;
+    if (!key) return true;
+    return boDau_(r.maSP).indexOf(key) >= 0 || boDau_(r.tenSP).indexOf(key) >= 0;
+  }).slice(0, 200);
+  var groups = {};
+  rows.forEach(function (r) { if (r.nhomGia) groups[r.nhomGia] = true; });
+  return { status: 'ok', success: true, rows: found, total: rows.length,
+    tabs: PRICE_TABS, groups: Object.keys(groups).sort() };
+}
+function priceCatalogHealth_() {
+  var rows = priceRows_(), seen = {}, dup = 0, noImage = 0, noGroup = 0, noCost = 0, noPrice = 0;
+  rows.forEach(function (r) {
+    var k = r.nguon + '|' + r.maSP + '|' + r.congSuat + '|' + r.cauHinh;
+    if (seen[k]) dup++; seen[k] = true;
+    if (!r.anh && !r.linkAnhPhoto) noImage++;
+    if (!r.nhomGia) noGroup++;
+    if (!r.giaNhap) noCost++;
+    if (!r.giaBanLe) noPrice++;
+  });
+  return { status: 'ok', success: true, total: rows.length, duplicate: dup,
+    noImage: noImage, noGroup: noGroup, noCost: noCost, noPrice: noPrice };
+}
+
 function doGet() {
   try {
     return HtmlService.createHtmlOutputFromFile('Index')

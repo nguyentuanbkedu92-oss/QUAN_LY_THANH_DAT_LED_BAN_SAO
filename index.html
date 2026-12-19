@@ -310,7 +310,11 @@ details p{color:var(--muted);line-height:1.55}
 
   <!-- TRA CỨU GIÁ -->
   <div class="view" id="view-price">
-    <div class="head"><div><h1>Tra cứu giá</h1><div class="sub">Giá bán và giá nhập gần nhất lấy từ chính dữ liệu đơn hàng trên Sheet CRM 2027.</div></div></div>
+    <div class="head"><div><h1>Tra cứu giá</h1><div class="sub">Tìm trong bảng giá nhân bản CRM 2027 theo mã, tên hoặc công suất (gõ 50w để tìm đúng 50W). Bên dưới là giá lịch sử từ đơn hàng.</div></div></div>
+    <article class="card"><h2>Bảng giá CRM 2027</h2><div class="secsub">Gõ mã/tên/công suất rồi bấm Tìm. Chọn sản phẩm để đưa sang Báo giá. Giá nhập chỉ hiện nội bộ.</div>
+    <div class="toolbar"><input type="search" id="catalogSearch" placeholder="Vd: 50w, TDLF, đèn pha…"><button class="btn primary" id="catalogBtn">Tìm bảng giá</button><button class="btn" id="catalogHealthBtn">Kiểm tra bảng giá</button><span class="muted small" id="catalogStatus"></span></div>
+    <div class="rows" id="catalogList"><div class="empty"><b>Chưa tìm</b>Gõ từ khoá để tra bảng giá nhân bản trên Drive CRM 2027.</div></div></article>
+    <div style="height:14px"></div>
     <div class="toolbar"><input type="search" id="priceSearch" placeholder="Tìm tên sản phẩm hoặc mã…"><span class="muted small" id="priceCount"></span></div>
     <div class="tablewrap"><table><thead><tr><th>Sản phẩm</th><th class="num">Giá bán gần nhất</th><th class="num">Giá nhập gần nhất</th><th class="num">Số lần bán</th><th>Bán gần nhất</th></tr></thead><tbody id="priceBody"></tbody></table></div>
     <p class="small muted">Ghi chú: đây là giá lịch sử trong đơn hàng, không phải bảng giá niêm yết. Báo giá chính thức vẫn cần Tuấn xác nhận theo số lượng và thời điểm.</p>
@@ -1189,6 +1193,35 @@ const qs=$("#quickStart");
 if(qs){if(localStorage.getItem("crm_hide_quick")==="1")qs.style.display="none";
 $("#hideQuick").onclick=()=>{qs.style.display="none";localStorage.setItem("crm_hide_quick","1")}}
 $$("[data-open-help]").forEach(b=>b.onclick=()=>$("#helpModal").classList.add("open"));
+
+
+/* ===== Tra cứu bảng giá CRM 2027 + đưa sang báo giá ===== */
+let catalogRows=[];
+async function searchCatalog(){
+  const q=$("#catalogSearch").value.trim();
+  $("#catalogStatus").textContent="Đang tìm…";
+  try{
+    const d=await callCopy("searchPriceCatalog",{q});
+    catalogRows=d.rows||[];
+    $("#catalogStatus").textContent=`${catalogRows.length} kết quả · tổng ${d.total} dòng bảng giá`;
+    $("#catalogList").innerHTML=catalogRows.map((r,i)=>`<div class="row"><span><b>${esc(r.tenSP||r.maSP)}</b><br>${esc(r.maSP)} · ${esc(r.nguon)}${r.congSuat?" · "+r.congSuat+"W":""} · ${esc(r.cauHinh||"")}<br>Sàn ${fmtVND(r.giaSan)} · Web ${fmtVND(r.giaWeb)} · Lẻ ${fmtVND(r.giaBanLe)} · SL50+ ${fmtVND(r.sl50)}</span><button class="btn" data-catalog-quote="${i}">Đưa sang báo giá</button></div>`).join("")||'<div class="empty"><b>Không tìm thấy</b>Thử mã ngắn hơn hoặc gõ công suất dạng 50w.</div>';
+    $$("[data-catalog-quote]").forEach(b=>b.onclick=()=>{
+      const r=catalogRows[Number(b.dataset.catalogQuote)];
+      const line=`${r.tenSP||r.maSP} (${r.maSP}) | 1 | ${r.giaBanLe||r.giaWeb}`;
+      $("#bgItems").value=($("#bgItems").value.trim()?$("#bgItems").value.trim()+"\n":"")+line;
+      renderBg();showView("quotes");toast("Đã đưa sản phẩm sang Báo giá. Tuấn sửa số lượng và mức giá nếu cần.");
+    });
+  }catch(e){$("#catalogStatus").textContent="Chưa nối được bảng giá: "+e.message}
+}
+$("#catalogBtn").onclick=searchCatalog;
+$("#catalogSearch").addEventListener("keydown",e=>{if(e.key==="Enter")searchCatalog()});
+$("#catalogHealthBtn").onclick=async()=>{
+  $("#catalogStatus").textContent="Đang kiểm tra bảng giá…";
+  try{
+    const d=await callCopy("priceCatalogHealth",{});
+    $("#catalogStatus").textContent=`Tổng ${d.total} dòng · trùng ${d.duplicate} · thiếu ảnh ${d.noImage} · thiếu nhóm giá ${d.noGroup} · thiếu giá nhập ${d.noCost} · thiếu giá bán ${d.noPrice}`;
+  }catch(e){$("#catalogStatus").textContent="Chưa kiểm tra được: "+e.message}
+};
 
 mergeLocalOrders();
 {
