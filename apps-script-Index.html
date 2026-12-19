@@ -127,7 +127,8 @@ summary{cursor:pointer;font-weight:800;min-height:28px}
 details p{color:var(--muted);line-height:1.55}
 .factory-layout{display:grid;grid-template-columns:360px minmax(0,1fr);gap:14px;align-items:start}.factory-form{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto}.factory-form .formgrid{grid-template-columns:1fr}.sigpad{width:100%;height:130px;background:#fff;border:1px dashed #888;border-radius:10px;touch-action:none}
 @media(max-width:900px){.factory-layout{grid-template-columns:1fr}.factory-form{position:static;max-height:none}}
-.navgroup{font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin:16px 10px 6px}.quote-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.quote-tab{flex:1;min-width:105px;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:700;cursor:pointer}.quote-tab.active{background:#e87722;color:#fff;border-color:#e87722}
+.navgroup{pointer-events:none;font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin:16px 10px 6px}.quote-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.quote-tab{flex:1;min-width:105px;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:700;cursor:pointer}.quote-tab.active{background:#e87722;color:#fff;border-color:#e87722}
+.tabs{position:relative;z-index:5}.actions{pointer-events:none}.actions button{pointer-events:auto}
 </style>
 </head>
 <body class="dark">
@@ -1278,7 +1279,7 @@ $("#bgBackForm").onclick=()=>setQuoteTab("form");
 $("#bgPrint").onclick=()=>printSlip("BÁO GIÁ & HỢP ĐỒNG",$("#bgPreview").innerHTML);
 $("#bgCopyZalo").onclick=async()=>{renderBg();await navigator.clipboard.writeText($("#bgZalo").textContent);toast("Đã copy nội dung Zalo.")};
 (function(){const d=new Date(),code=String(d.getDate()).padStart(2,"0")+String(d.getMonth()+1).padStart(2,"0")+String(d.getFullYear()).slice(-2);$("#bgSo").value="HDTDL-"+code;$("#bgSoPhieuXuat").value="PXK-"+code;$("#bgNgayKy").value=d.toISOString().slice(0,10);$("#bgNgayXuat").value=d.toISOString().slice(0,10)})();
-["bgKh","bgMst","bgSdt","bgDiaChi","bgLienHe","bgNhanVien","bgDaiDien","bgChucVu","bgStk","bgNganHang","bgSo","bgNgayKy","bgGiaoNgay","bgBaoHanh","bgItems","bgVat","bgDiscount","bgTamUngPct","bgSoPhieuXuat","bgNgayXuat","bgKho","bgDiaDiemGiao","bgNguoiGiao","bgPhuongTien","bgNguoiNhan","bgThuKho","bgGhiChuXuat"].forEach(id=>$("#"+id).oninput=renderBg);renderBg();
+["bgKh","bgMst","bgSdt","bgDiaChi","bgLienHe","bgNhanVien","bgDaiDien","bgChucVu","bgStk","bgNganHang","bgSo","bgNgayKy","bgGiaoNgay","bgBaoHanh","bgItems","bgVat","bgDiscount","bgTamUngPct","bgSoPhieuXuat","bgNgayXuat","bgKho","bgDiaDiemGiao","bgNguoiGiao","bgPhuongTien","bgNguoiNhan","bgThuKho","bgGhiChuXuat"].forEach(id=>{const el=$("#"+id);if(el)el.oninput=renderBg});try{renderBg()}catch(e){console.error(e)}
 
 function certHtml(){
   const specs=[["Công suất tiêu thụ","xxSpec1"],["Điện áp hoạt động","xxSpec2"],["Quang thông (Lumen)","xxSpec3"],["Nhiệt độ màu (CCT)","xxSpec4"],["Chỉ số hoàn màu (CRI)","xxSpec5"],["Cấp bảo vệ (IP/IK)","xxSpec6"],["Nguồn / Chip LED","xxSpec7"]];
