@@ -338,15 +338,15 @@ details p{color:var(--muted);line-height:1.55}
       <div class="field"><label for="bgStk">Số tài khoản khách</label><input type="text" id="bgStk" placeholder="123456789" value=""></div>
       <div class="field"><label for="bgNganHang">Ngân hàng khách</label><input type="text" id="bgNganHang" placeholder="Vietcombank" value=""></div>
       </div>
-      <h2 style="margin-top:20px">📋 Thông tin hợp đồng</h2><div class="formgrid">
+      <h2 style="margin-top:20px;color:#e87722;font-size:13px;text-transform:uppercase">📋 Thông tin hợp đồng</h2><div class="formgrid">
       <div class="field"><label for="bgSo">Số hợp đồng</label><input type="text" id="bgSo" placeholder="HDTDL-191226" value=""></div>
       <div class="field"><label for="bgNgayKy">Ngày ký *</label><input type="date" id="bgNgayKy" placeholder="" value=""></div>
       <div class="field"><label for="bgGiaoNgay">Thời gian giao hàng (ngày)</label><input type="number" id="bgGiaoNgay" placeholder="15" value="15"></div>
       <div class="field"><label for="bgBaoHanh">Bảo hành (tháng)</label><input type="number" id="bgBaoHanh" placeholder="24" value="24"></div>
       </div>
-      <h2 style="margin-top:20px">📦 Sản phẩm</h2>
-      <div class="field"><label for="bgItems">Danh sách hàng * — mỗi dòng: Mô tả | Ghi chú | Số lượng | Đơn giá</label><textarea id="bgItems" rows="6" style="width:100%;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:11px;padding:10px" placeholder="Đèn pha LED 200W | Done/Bridgelux | 10 | 1800000"></textarea><div class="hint">Từ Tra cứu giá bấm Báo giá, hàng sẽ tự thêm vào đây.</div></div>
-      <h2 style="margin-top:20px">🧾 Thuế &amp; Chiết khấu</h2><div class="formgrid">
+      <h2 style="margin-top:20px;color:#e87722;font-size:13px;text-transform:uppercase">📦 Sản phẩm</h2>
+      <div id="bgProductCards"></div><button type="button" id="bgAddProduct" style="width:100%;padding:13px;border:1px dashed #e87722;border-radius:10px;background:rgba(232,119,34,.08);color:#e87722;font-weight:800;cursor:pointer">＋ Thêm sản phẩm</button><textarea id="bgItems" hidden></textarea>
+      <h2 style="margin-top:20px;color:#e87722;font-size:13px;text-transform:uppercase">🧾 Thuế &amp; Chiết khấu</h2><div class="formgrid">
       <div class="field"><label for="bgVat">VAT (%)</label><select id="bgVat"><option value="0">0% — Không VAT</option><option value="8" selected>8%</option><option value="10">10%</option></select></div>
       <div class="field"><label for="bgDiscount">Chiết khấu (%)</label><input type="number" id="bgDiscount" placeholder="0" value="0"></div>
       <div class="field"><label for="bgTamUngPct">% Tạm ứng (đặt cọc)</label><input type="number" id="bgTamUngPct" placeholder="30" value="30"></div>
@@ -1401,6 +1401,10 @@ function renderBh(){
 ["bhKh","bhSdt","bhSp","bhSl","bhThang","bhNgay"].forEach(id=>$("#"+id).oninput=renderBh);renderBh();
 
 let quoteTab="form",depositDot=1;
+function syncQuoteItemsFromCards(){const rows=$$("#bgProductCards .bg-product").map(c=>{const v=k=>c.querySelector(`[data-k="${k}"]`).value.trim();return[v("ten"),v("ghiChu"),v("sl")||1,v("gia")||0].join(" | ")});$("#bgItems").value=rows.join("\n")}
+function renderQuoteProductCards(){const items=quoteItems();const list=items.length?items:[{ten:"",ghiChu:"",sl:1,gia:0}];$("#bgProductCards").innerHTML=list.map((x,i)=>`<section class="bg-product" style="border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:rgba(255,255,255,.02)"><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#e87722;font-size:12px">SẢN PHẨM #${i+1}</b>${list.length>1?`<button type="button" class="btn" data-remove-product="${i}">🗑 Xoá</button>`:""}</div><div class="field"><label>Mô tả sản phẩm *</label><textarea data-k="ten" rows="2" placeholder="Tên SP, thông số kỹ thuật...">${esc(x.ten)}</textarea></div><div class="field"><label>Ghi chú</label><input data-k="ghiChu" value="${esc(x.ghiChu||"")}" placeholder="VD: Done / Bridgelux"></div><div class="formgrid"><div class="field"><label>Đơn giá (VNĐ) *</label><input data-k="gia" type="number" value="${x.gia||0}"></div><div class="field"><label>Số lượng *</label><input data-k="sl" type="number" value="${x.sl||1}"></div></div><div style="text-align:right;color:#22c55e;font-weight:800">Thành tiền: ${fmtVND((x.sl||1)*(x.gia||0))}</div></section>`).join("");
+$$("#bgProductCards input,#bgProductCards textarea").forEach(el=>el.oninput=()=>{syncQuoteItemsFromCards();const c=el.closest(".bg-product");const sl=num(c.querySelector('[data-k="sl"]').value)||1,gia=num(c.querySelector('[data-k="gia"]').value);c.lastElementChild.textContent="Thành tiền: "+fmtVND(sl*gia);renderBg()});
+$$("[data-remove-product]").forEach(b=>b.onclick=()=>{b.closest(".bg-product").remove();syncQuoteItemsFromCards();renderQuoteProductCards();renderBg()})}
 function quoteItems(){return $("#bgItems").value.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{const a=l.split("|").map(x=>x.trim());if(a.length>=4)return{ten:a[0],ghiChu:a[1],sl:num(a[2])||1,gia:num(a[3])};return{ten:a[0]||"",ghiChu:"",sl:num(a[1])||1,gia:num(a[2])}})}
 function quoteTotals(){const items=quoteItems(),sub=items.reduce((s,i)=>s+i.sl*i.gia,0),discPct=num($("#bgDiscount").value),vatPct=num($("#bgVat").value),disc=sub*discPct/100,base=sub-disc,vat=base*vatPct/100,total=base+vat,depPct=num($("#bgTamUngPct").value),deposit=Math.round(total*depPct/100);return{items,sub,discPct,disc,vatPct,vat,base,total,depPct,deposit,remain:total-deposit}}
 function quoteData(){const v=id=>$("#"+id).value.trim();return{kh:v("bgKh"),mst:v("bgMst"),sdt:v("bgSdt"),diaChi:v("bgDiaChi"),lienHe:v("bgLienHe"),nhanVien:v("bgNhanVien"),daiDien:v("bgDaiDien"),chucVu:v("bgChucVu"),stk:v("bgStk"),nganhang:v("bgNganHang"),so:v("bgSo"),ngayKy:v("bgNgayKy"),giaoNgay:v("bgGiaoNgay"),baoHanh:v("bgBaoHanh"),soPhieuXuat:v("bgSoPhieuXuat"),ngayXuat:v("bgNgayXuat"),kho:v("bgKho"),diaDiemGiao:v("bgDiaDiemGiao"),nguoiGiao:v("bgNguoiGiao"),phuongTien:v("bgPhuongTien"),nguoiNhan:v("bgNguoiNhan"),thuKho:v("bgThuKho"),ghiChuXuat:v("bgGhiChuXuat")}}
@@ -1514,7 +1518,7 @@ items=(Array.isArray(items)?items:[]).map(x=>({ten:String(x.ten||x.mo_ta||x.name
 items=items.reduce((out,x)=>{const prev=out[out.length-1];if(prev&&prev.ten&&!prev.gia&&!x.ten&&x.gia){prev.sl=x.sl;prev.gia=x.gia;if(x.ghiChu)prev.ghiChu=x.ghiChu}else if(x.ten)out.push(x);return out},[]);
 let restoredTotal=false;
 if(!items.length&&num(r.tongTien)>0){const vat=num(r.vatRate),disc=num(r.discount),sub=Math.round(num(r.tongTien)/Math.max(.01,(1-disc/100)*(1+vat/100)));items=[{ten:"Hàng hóa theo báo giá "+(r.soHopDong||"cũ")+" (dòng hàng cũ chưa lưu chi tiết)",ghiChu:"Cần sửa tên hàng trước khi in",sl:1,gia:sub}];restoredTotal=true}
-window._quoteEditKey=mode==="edit"?{timestamp:r.timestamp,soHopDong:r.soHopDong}:null;if(mode==="copy"){const d=new Date(),code=String(d.getDate()).padStart(2,"0")+String(d.getMonth()+1).padStart(2,"0")+String(d.getFullYear()).slice(-2);$("#bgSo").value="HDTDL-"+code+"-"+String(Date.now()).slice(-4);$("#bgNgayKy").value=d.toISOString().slice(0,10)}$("#bgItems").value=items.map(x=>[x.ten,x.ghiChu||"",x.sl,x.gia].join(" | ")).join("\n");setQuoteTab("form");toast(restoredTotal?"Báo giá cũ thiếu dòng hàng: hệ đã khôi phục tổng tiền, Tuấn sửa tên hàng/số lượng/đơn giá trước khi in hoặc lưu.":(mode==="copy"?"Đã nhân bản báo giá với số HĐ mới.":"Đang sửa báo giá, lưu sẽ cập nhật bản cũ."))}
+window._quoteEditKey=mode==="edit"?{timestamp:r.timestamp,soHopDong:r.soHopDong}:null;if(mode==="copy"){const d=new Date(),code=String(d.getDate()).padStart(2,"0")+String(d.getMonth()+1).padStart(2,"0")+String(d.getFullYear()).slice(-2);$("#bgSo").value="HDTDL-"+code+"-"+String(Date.now()).slice(-4);$("#bgNgayKy").value=d.toISOString().slice(0,10)}$("#bgItems").value=items.map(x=>[x.ten,x.ghiChu||"",x.sl,x.gia].join(" | ")).join("\n");renderQuoteProductCards();setQuoteTab("form");toast(restoredTotal?"Báo giá cũ thiếu dòng hàng: hệ đã khôi phục tổng tiền, Tuấn sửa tên hàng/số lượng/đơn giá trước khi in hoặc lưu.":(mode==="copy"?"Đã nhân bản báo giá với số HĐ mới.":"Đang sửa báo giá, lưu sẽ cập nhật bản cũ."))}
 function setQuoteTab(tab){quoteTab=tab;$$("#quoteTabs .quote-tab").forEach(b=>b.classList.toggle("active",b.dataset.qtab===tab));$("#quoteFormCard").style.display=tab==="form"?"":"none";$("#quotePreviewCard").style.display=["quote","xk","contract","deposit"].includes(tab)?"":"none";$("#quoteHistoryCard").style.display=tab==="history"?"":"none";$("#deposit1").style.display=tab==="deposit"?"":"none";$("#deposit2").style.display=tab==="deposit"?"":"none";if(tab==="history"){moduleLoaded.quotes=false;loadModule("quotes")}renderBg()}
 $$("#quoteTabs .quote-tab").forEach(b=>b.onclick=()=>setQuoteTab(b.dataset.qtab));
 $("#quoteSearch").oninput=renderQuoteHistory;
@@ -1528,7 +1532,7 @@ $("#bgWord").onclick=()=>downloadBlob(new Blob(["\ufeff"+paperStandaloneHtml()],
 $("#bgHtml").onclick=()=>downloadBlob(new Blob([paperStandaloneHtml()],{type:"text/html;charset=utf-8"}),quoteFileName("html"));
 $("#bgCopyZalo").onclick=async()=>{renderBg();await navigator.clipboard.writeText($("#bgZalo").textContent);toast("Đã copy nội dung Zalo.")};
 (function(){const d=new Date(),code=String(d.getDate()).padStart(2,"0")+String(d.getMonth()+1).padStart(2,"0")+String(d.getFullYear()).slice(-2);$("#bgSo").value="HDTDL-"+code;$("#bgSoPhieuXuat").value="PXK-"+code;$("#bgNgayKy").value=d.toISOString().slice(0,10);$("#bgNgayXuat").value=d.toISOString().slice(0,10)})();
-["bgKh","bgMst","bgSdt","bgDiaChi","bgLienHe","bgNhanVien","bgDaiDien","bgChucVu","bgStk","bgNganHang","bgSo","bgNgayKy","bgGiaoNgay","bgBaoHanh","bgItems","bgVat","bgDiscount","bgTamUngPct","bgSoPhieuXuat","bgNgayXuat","bgKho","bgDiaDiemGiao","bgNguoiGiao","bgPhuongTien","bgNguoiNhan","bgThuKho","bgGhiChuXuat"].forEach(id=>{const el=$("#"+id);if(el)el.oninput=renderBg});try{renderBg()}catch(e){console.error(e)}
+["bgKh","bgMst","bgSdt","bgDiaChi","bgLienHe","bgNhanVien","bgDaiDien","bgChucVu","bgStk","bgNganHang","bgSo","bgNgayKy","bgGiaoNgay","bgBaoHanh","bgItems","bgVat","bgDiscount","bgTamUngPct","bgSoPhieuXuat","bgNgayXuat","bgKho","bgDiaDiemGiao","bgNguoiGiao","bgPhuongTien","bgNguoiNhan","bgThuKho","bgGhiChuXuat"].forEach(id=>{const el=$("#"+id);if(el)el.oninput=renderBg});$("#bgAddProduct").onclick=()=>{syncQuoteItemsFromCards();$("#bgItems").value=($("#bgItems").value.trim()?$("#bgItems").value.trim()+"\n":"")+" |  | 1 | 0";renderQuoteProductCards();renderBg()};renderQuoteProductCards();try{renderBg()}catch(e){console.error(e)}
 
 
 function fitPaper(container){
@@ -1673,7 +1677,7 @@ async function searchCatalog(){
     $$("[data-catalog-quote]").forEach(b=>b.onclick=()=>{
       const r=catalogRows[Number(b.dataset.catalogQuote)];
       const line=`${r.tenSP||r.maSP} (${r.maSP}) | 1 | ${r.giaBanLe||r.giaWeb}`;
-      $("#bgItems").value=($("#bgItems").value.trim()?$("#bgItems").value.trim()+"\n":"")+line;
+      $("#bgItems").value=($("#bgItems").value.trim()?$("#bgItems").value.trim()+"\n":"")+line;renderQuoteProductCards();
       renderBg();showView("quotes");toast("Đã đưa sản phẩm sang Báo giá. Tuấn sửa số lượng và mức giá nếu cần.");
     });
   }catch(e){$("#catalogStatus").textContent="Chưa nối được bảng giá: "+e.message}
