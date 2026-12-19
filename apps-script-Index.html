@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Thành Đạt LED — CRM chuẩn hoá (bản sao)</title>
+<title>Thành Đạt LED — CRM chuẩn hoá (CRM 2027)</title>
 <style>
 :root{--bg:#f4f6fb;--card:#fff;--text:#172033;--muted:#667085;--line:#e2e8f0;--blue:#2563eb;--green:#059669;--red:#dc2626;--amber:#d97706;--violet:#7c3aed;--soft:#eff6ff;--radius:16px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -129,7 +129,7 @@ details p{color:var(--muted);line-height:1.55}
 </head>
 <body class="dark">
 <header class="top"><div class="topin">
-  <div class="brand"><div class="logo">TĐ</div><div><b>OrderPro</b><small id="sourceLabel">Bản sao chuẩn hoá · dữ liệu mẫu</small></div></div>
+  <div class="brand"><div class="logo">TĐ</div><div><b>OrderPro</b><small id="sourceLabel">CRM 2027 chuẩn hoá · dữ liệu mẫu</small></div></div>
   <div class="actions">
     <span class="pill" id="modePill">BẢN SAO · lưu thử trên máy này</span>
     <button class="btn ghost" id="fontBtn" title="Chữ to/nhỏ">A+</button>
@@ -206,7 +206,7 @@ details p{color:var(--muted);line-height:1.55}
       <article class="card">
         <h2>Kiểm tra dữ liệu theo tháng</h2><div class="secsub">Mỗi dòng là một tháng có dữ liệu. Lợi nhuận tách khỏi dòng tiền: lãi cao nhưng chưa thu tiền thì dòng tiền vẫn có thể âm. Dòng thiếu ngày đơn được đếm ở cột cuối.</div>
         <div class="tablewrap"><table><thead><tr><th>Tháng</th><th class="num">Đơn bán</th><th class="num">Doanh thu</th><th class="num">Lợi nhuận</th><th class="num">Biên</th><th class="num">Đã thu</th><th class="num">Đã trả NCC</th><th class="num">Dòng tiền</th><th class="num">Thiếu ngày</th></tr></thead><tbody id="monthlyAuditBody"></tbody></table></div>
-        <p class="small muted">Ghi chú: tháng nào thiếu ngày nhiều thì số tháng đó chỉ là tạm tính theo ngày tạo đơn. Bổ sung ngày thật trong Sheet sao rồi tải lại trang.</p>
+        <p class="small muted">Ghi chú: tháng nào thiếu ngày nhiều thì số tháng đó chỉ là tạm tính theo ngày tạo đơn. Bổ sung ngày thật trong Sheet CRM 2027 rồi tải lại trang.</p>
       </article>
     </section>
 
@@ -234,42 +234,42 @@ details p{color:var(--muted);line-height:1.55}
 
   <!-- TẤT CẢ ĐƠN -->
   <div class="view" id="view-all">
-    <div class="head"><div><h1>Tất cả đơn</h1><div class="sub">Bán, nhập, trả hàng và chi phí trong một danh sách. Xoá là xoá mềm, có nhật ký, khôi phục được từ Sheet sao.</div></div></div>
+    <div class="head"><div><h1>Tất cả đơn</h1><div class="sub">Bán, nhập, trả hàng và chi phí trong một danh sách. Xoá là xoá mềm, có nhật ký, khôi phục được từ Sheet CRM 2027.</div></div></div>
     <div class="toolbar"><input type="search" id="allSearch" placeholder="Tìm mã đơn, khách, NCC, sản phẩm, loại đơn…"><span class="muted small" id="allCount"></span></div>
     <div class="tablewrap"><table><thead><tr><th>Ngày</th><th>Loại</th><th>Mã / Nội dung</th><th>Khách / NCC</th><th class="num">Số tiền</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="allBody"></tbody></table></div>
   </div>
 
   <!-- KHÁCH HÀNG -->
   <div class="view" id="view-customers">
-    <div class="head"><div><h1>Khách hàng</h1><div class="sub">Tổng hợp từ đơn bán trên Sheet sao: số đơn, doanh thu, đã thu và còn nợ theo từng khách.</div></div></div>
+    <div class="head"><div><h1>Khách hàng</h1><div class="sub">Tổng hợp từ đơn bán trên Sheet CRM 2027: số đơn, doanh thu, đã thu và còn nợ theo từng khách.</div></div></div>
     <div class="toolbar"><input type="search" id="custSearch" placeholder="Tìm tên khách hoặc số điện thoại…"><span class="muted small" id="custCount"></span></div>
     <div class="tablewrap"><table><thead><tr><th>Khách hàng</th><th>SĐT</th><th class="num">Số đơn</th><th class="num">Doanh thu</th><th class="num">Đã thu</th><th class="num">Còn nợ</th><th>Mua gần nhất</th></tr></thead><tbody id="custBody"></tbody></table></div>
   </div>
 
   <!-- CHĂM SÓC -->
   <div class="view" id="view-care">
-    <div class="head"><div><h1>Chăm sóc khách hàng</h1><div class="sub">Việc chăm sóc đọc từ tab ChamSoc của Sheet sao. Bấm “Đã xử lý” để đóng việc, có ghi nhật ký.</div></div></div>
+    <div class="head"><div><h1>Chăm sóc khách hàng</h1><div class="sub">Việc chăm sóc đọc từ tab ChamSoc của Sheet CRM 2027. Bấm “Đã xử lý” để đóng việc, có ghi nhật ký.</div></div></div>
     <article class="card"><h2>Thêm việc chăm sóc</h2><div class="secsub">Ghi việc cần gọi lại, gửi báo giá hoặc kiểm tra công trình.</div><div class="formgrid"><div class="field"><label for="csTen">Khách hàng *</label><input type="text" id="csTen" placeholder="Tên khách" value=""></div><div class="field"><label for="csSdt">Số điện thoại</label><input type="text" id="csSdt" placeholder="09…" value=""></div><div class="field"><label for="csNgay">Ngày cần làm</label><input type="date" id="csNgay" placeholder="" value=""></div><div class="field"><label for="csViec">Loại việc</label><input type="text" id="csViec" placeholder="Gọi lại / gửi báo giá" value=""></div><div class="field"><label for="csNote">Ghi chú</label><input type="text" id="csNote" placeholder="Nội dung cần chăm sóc" value=""></div></div><div style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn primary" id="csSave">Lưu việc chăm sóc</button></div></article><div style="height:14px"></div><div class="tablewrap"><table><thead><tr><th>Ngày cần làm</th><th>Khách</th><th>SĐT</th><th>Loại việc</th><th>Ghi chú</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="careBody"><tr><td colspan="7"><div class="empty"><b>Đang tải…</b></div></td></tr></tbody></table></div>
   </div>
 
   <!-- BÁO GIÁ -->
   <div class="view" id="view-quotes">
-    <div class="head"><div><h1>Báo giá</h1><div class="sub">Danh sách báo giá/hợp đồng đọc từ tab BaoGia của Sheet sao.</div></div></div>
+    <div class="head"><div><h1>Báo giá</h1><div class="sub">Danh sách báo giá/hợp đồng đọc từ tab BaoGia của Sheet CRM 2027.</div></div></div>
     <article class="card"><h2>Tạo báo giá</h2><div class="secsub">Mỗi dòng hàng ghi dạng: Tên hàng | Số lượng | Đơn giá. Hệ tự tính tổng và lưu vào tab BaoGia.</div><div class="formgrid"><div class="field"><label for="bgKh">Khách hàng *</label><input type="text" id="bgKh" placeholder="Tên khách / công trình" value=""></div><div class="field"><label for="bgSdt">Số điện thoại</label><input type="text" id="bgSdt" placeholder="09…" value=""></div><div class="field"><label for="bgSo">Số báo giá / hợp đồng</label><input type="text" id="bgSo" placeholder="BG-2026-…" value=""></div></div><div class="field"><label for="bgItems">Danh sách hàng *</label><textarea id="bgItems" rows="5" style="width:100%;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:11px;padding:10px" placeholder="Đèn pha LED 200W | 10 | 1800000"></textarea><div class="hint">Mỗi dòng một mặt hàng, ngăn cách bằng dấu |</div></div><div style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn primary" id="bgSave">Lưu &amp; in báo giá</button></div></article><div style="height:14px"></div><article class="card"><h2>Xem trước báo giá</h2><div class="secsub">Sửa thông số bên trên, mẫu dưới cập nhật ngay.</div><div id="bgPreview"></div></article><div style="height:14px"></div><div class="tablewrap"><table><thead><tr><th>Ngày</th><th>Số hợp đồng</th><th>Khách hàng</th><th>SĐT</th><th class="num">Tổng tiền</th><th>Ghi chú</th></tr></thead><tbody id="quoteBody"><tr><td colspan="6"><div class="empty"><b>Đang tải…</b></div></td></tr></tbody></table></div>
   </div>
 
   <!-- XUẤT XƯỞNG -->
   <div class="view" id="view-factory">
-    <div class="head"><div><h1>Xuất xưởng</h1><div class="sub">Phiếu chứng nhận chất lượng xuất xưởng đọc từ tab XuatXuong của Sheet sao.</div></div></div>
-    <article class="card"><h2>Tạo phiếu xuất xưởng</h2><div class="secsub">Đúng mẫu giấy chứng nhận cũ: dự án, khách hàng, sản phẩm, mã, số lượng và 7 thông số kỹ thuật. Lưu vào Sheet sao và in chứng nhận.</div><div class="formgrid"><div class="field"><label for="xxKh">Khách hàng *</label><input type="text" id="xxKh" placeholder="Tên khách / dự án" value=""></div><div class="field"><label for="xxSdt">Số điện thoại</label><input type="text" id="xxSdt" placeholder="09…" value=""></div><div class="field"><label for="xxSp">Sản phẩm *</label><input type="text" id="xxSp" placeholder="Tên đèn" value=""></div><div class="field"><label for="xxMa">Mã sản phẩm</label><input type="text" id="xxMa" placeholder="TDL-…" value=""></div><div class="field"><label for="xxSl">Số lượng</label><input type="text" id="xxSl" placeholder="20 bộ" value=""></div><div class="field"><label for="xxDon">Mã đơn hàng</label><input type="text" id="xxDon" placeholder="VD: DH1234567" value=""></div><div class="field"><label for="xxDuAn">Dự án</label><input type="text" id="xxDuAn" placeholder="DỰ ÁN CHIẾU SÁNG…" value=""></div><div class="field"><label for="xxSpec1">1. Công suất</label><input type="text" id="xxSpec1" placeholder="200W" value="200W"></div><div class="field"><label for="xxSpec2">2. Điện áp hoạt động</label><input type="text" id="xxSpec2" placeholder="220V/50-60Hz" value="220V/50-60Hz"></div><div class="field"><label for="xxSpec3">3. Quang thông (Lumen)</label><input type="text" id="xxSpec3" placeholder="24.000 lm" value="24.000 lm"></div><div class="field"><label for="xxSpec4">4. Nhiệt độ màu (CCT)</label><input type="text" id="xxSpec4" placeholder="4000K/6000K" value="4000K/6000K"></div><div class="field"><label for="xxSpec5">5. Chỉ số hoàn màu (CRI)</label><input type="text" id="xxSpec5" placeholder="> 85 Ra" value="> 85 Ra"></div><div class="field"><label for="xxSpec6">6. Cấp bảo vệ (IP/IK)</label><input type="text" id="xxSpec6" placeholder="IP66 / IK08" value="IP66 / IK08"></div><div class="field"><label for="xxSpec7">7. Nguồn / Chip LED</label><input type="text" id="xxSpec7" placeholder="Philips / Meanwell" value="Philips / Meanwell"></div></div><div style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn primary" id="xxSave">Lưu &amp; in phiếu xuất xưởng</button></div></article><div style="height:14px"></div><article class="card"><h2>Xem trước chứng nhận</h2><div class="secsub">Mọi thông số đều sửa được, mẫu cập nhật ngay khi Tuấn gõ.</div><div id="xxPreview"></div></article><div style="height:14px"></div><div class="tablewrap"><table><thead><tr><th>Ngày cấp</th><th>Khách hàng</th><th>Sản phẩm</th><th>Mã SP</th><th>Số lượng</th><th>Mã đơn</th></tr></thead><tbody id="factoryBody"><tr><td colspan="6"><div class="empty"><b>Đang tải…</b></div></td></tr></tbody></table></div>
+    <div class="head"><div><h1>Xuất xưởng</h1><div class="sub">Phiếu chứng nhận chất lượng xuất xưởng đọc từ tab XuatXuong của Sheet CRM 2027.</div></div></div>
+    <article class="card"><h2>Tạo phiếu xuất xưởng</h2><div class="secsub">Đúng mẫu giấy chứng nhận cũ: dự án, khách hàng, sản phẩm, mã, số lượng và 7 thông số kỹ thuật. Lưu vào Sheet CRM 2027 và in chứng nhận.</div><div class="formgrid"><div class="field"><label for="xxKh">Khách hàng *</label><input type="text" id="xxKh" placeholder="Tên khách / dự án" value=""></div><div class="field"><label for="xxSdt">Số điện thoại</label><input type="text" id="xxSdt" placeholder="09…" value=""></div><div class="field"><label for="xxSp">Sản phẩm *</label><input type="text" id="xxSp" placeholder="Tên đèn" value=""></div><div class="field"><label for="xxMa">Mã sản phẩm</label><input type="text" id="xxMa" placeholder="TDL-…" value=""></div><div class="field"><label for="xxSl">Số lượng</label><input type="text" id="xxSl" placeholder="20 bộ" value=""></div><div class="field"><label for="xxDon">Mã đơn hàng</label><input type="text" id="xxDon" placeholder="VD: DH1234567" value=""></div><div class="field"><label for="xxDuAn">Dự án</label><input type="text" id="xxDuAn" placeholder="DỰ ÁN CHIẾU SÁNG…" value=""></div><div class="field"><label for="xxSpec1">1. Công suất</label><input type="text" id="xxSpec1" placeholder="200W" value="200W"></div><div class="field"><label for="xxSpec2">2. Điện áp hoạt động</label><input type="text" id="xxSpec2" placeholder="220V/50-60Hz" value="220V/50-60Hz"></div><div class="field"><label for="xxSpec3">3. Quang thông (Lumen)</label><input type="text" id="xxSpec3" placeholder="24.000 lm" value="24.000 lm"></div><div class="field"><label for="xxSpec4">4. Nhiệt độ màu (CCT)</label><input type="text" id="xxSpec4" placeholder="4000K/6000K" value="4000K/6000K"></div><div class="field"><label for="xxSpec5">5. Chỉ số hoàn màu (CRI)</label><input type="text" id="xxSpec5" placeholder="> 85 Ra" value="> 85 Ra"></div><div class="field"><label for="xxSpec6">6. Cấp bảo vệ (IP/IK)</label><input type="text" id="xxSpec6" placeholder="IP66 / IK08" value="IP66 / IK08"></div><div class="field"><label for="xxSpec7">7. Nguồn / Chip LED</label><input type="text" id="xxSpec7" placeholder="Philips / Meanwell" value="Philips / Meanwell"></div></div><div style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn primary" id="xxSave">Lưu &amp; in phiếu xuất xưởng</button></div></article><div style="height:14px"></div><article class="card"><h2>Xem trước chứng nhận</h2><div class="secsub">Mọi thông số đều sửa được, mẫu cập nhật ngay khi Tuấn gõ.</div><div id="xxPreview"></div></article><div style="height:14px"></div><div class="tablewrap"><table><thead><tr><th>Ngày cấp</th><th>Khách hàng</th><th>Sản phẩm</th><th>Mã SP</th><th>Số lượng</th><th>Mã đơn</th></tr></thead><tbody id="factoryBody"><tr><td colspan="6"><div class="empty"><b>Đang tải…</b></div></td></tr></tbody></table></div>
   </div>
 
 
   <!-- BẢO HÀNH -->
   <div class="view" id="view-warranty">
-    <div class="head"><div><h1>Bảo hành</h1><div class="sub">Tạo phiếu bảo hành, lưu vào Sheet sao và in phiếu cho khách. Hệ tự tính ngày hết hạn.</div></div></div>
+    <div class="head"><div><h1>Bảo hành</h1><div class="sub">Tạo phiếu bảo hành, lưu vào Sheet CRM 2027 và in phiếu cho khách. Hệ tự tính ngày hết hạn.</div></div></div>
     <section class="grid2e">
-      <article class="card"><h2>Tạo phiếu bảo hành</h2><div class="secsub">Điền khách, sản phẩm và thời hạn. Bấm lưu là ghi vào tab BaoHanh của Sheet sao.</div><div class="formgrid"><div class="field"><label for="bhKh">Khách hàng *</label><input type="text" id="bhKh" placeholder="Tên khách / công trình" value=""></div><div class="field"><label for="bhSdt">Số điện thoại</label><input type="text" id="bhSdt" placeholder="09…" value=""></div><div class="field"><label for="bhSp">Sản phẩm *</label><input type="text" id="bhSp" placeholder="Tên đèn / mã sản phẩm" value=""></div><div class="field"><label for="bhSl">Số lượng</label><input type="number" id="bhSl" placeholder="" value="1"></div><div class="field"><label for="bhThang">Thời hạn bảo hành (tháng)</label><input type="number" id="bhThang" placeholder="" value="24"></div><div class="field"><label for="bhNgay">Ngày cấp</label><input type="date" id="bhNgay" placeholder="" value=""></div></div><div style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn primary" id="bhSave">Lưu &amp; in phiếu bảo hành</button></div></article>
+      <article class="card"><h2>Tạo phiếu bảo hành</h2><div class="secsub">Điền khách, sản phẩm và thời hạn. Bấm lưu là ghi vào tab BaoHanh của Sheet CRM 2027.</div><div class="formgrid"><div class="field"><label for="bhKh">Khách hàng *</label><input type="text" id="bhKh" placeholder="Tên khách / công trình" value=""></div><div class="field"><label for="bhSdt">Số điện thoại</label><input type="text" id="bhSdt" placeholder="09…" value=""></div><div class="field"><label for="bhSp">Sản phẩm *</label><input type="text" id="bhSp" placeholder="Tên đèn / mã sản phẩm" value=""></div><div class="field"><label for="bhSl">Số lượng</label><input type="number" id="bhSl" placeholder="" value="1"></div><div class="field"><label for="bhThang">Thời hạn bảo hành (tháng)</label><input type="number" id="bhThang" placeholder="" value="24"></div><div class="field"><label for="bhNgay">Ngày cấp</label><input type="date" id="bhNgay" placeholder="" value=""></div></div><div style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn primary" id="bhSave">Lưu &amp; in phiếu bảo hành</button></div></article>
       <article class="card"><h2>Phiếu bảo hành đã lưu</h2><div class="secsub">Mới nhất lên đầu.</div><div id="bhPreview"></div><div style="height:14px"></div><div class="rows" id="bhList"><div class="empty"><b>Đang tải…</b></div></div></article>
     </section>
   </div>
@@ -294,7 +294,7 @@ details p{color:var(--muted);line-height:1.55}
 
   <!-- PHIẾU GIAO HÀNG -->
   <div class="view" id="view-delivery">
-    <div class="head"><div><h1>Phiếu giao hàng</h1><div class="sub">Tạo phiếu giao, lưu vào Sheet sao và in cho khách ký nhận.</div></div></div>
+    <div class="head"><div><h1>Phiếu giao hàng</h1><div class="sub">Tạo phiếu giao, lưu vào Sheet CRM 2027 và in cho khách ký nhận.</div></div></div>
     <section class="grid2e">
       <article class="card"><h2>Tạo phiếu giao hàng</h2><div class="secsub">Đúng mẫu phiếu A5 cũ: người nhận, địa chỉ, điện thoại, ghi chú shipper, tên hàng và ghi chú phiếu. Danh sách hàng ghi dạng Tên | Số lượng | Đơn giá để hệ tính tổng.</div><div class="formgrid"><div class="field"><label for="ghKh">Khách hàng *</label><input type="text" id="ghKh" placeholder="Tên khách / công trình" value=""></div><div class="field"><label for="ghSdt">Số điện thoại</label><input type="text" id="ghSdt" placeholder="09…" value=""></div><div class="field"><label for="ghDiaChi">Địa chỉ giao</label><input type="text" id="ghDiaChi" placeholder="Địa chỉ nhận hàng" value=""></div><div class="field"><label for="ghNguoi">Người giao</label><input type="text" id="ghNguoi" placeholder="Tên nhân viên giao" value=""></div><div class="field"><label for="ghShipper">Ghi chú / hướng dẫn shipper</label><input type="text" id="ghShipper" placeholder="Xe tải cầu nhưng… Xe ở…" value=""></div><div class="field"><label for="ghNote">Ghi chú trên phiếu</label><input type="text" id="ghNote" placeholder="CẨN THẬN, HÀNG DỄ VỠ" value="CẨN THẬN, HÀNG DỄ VỠ"></div></div><div class="field"><label for="ghNoiDung">Danh sách hàng *</label><textarea id="ghNoiDung" rows="5" style="width:100%;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:11px;padding:10px" placeholder="Đèn pha LED 200W | 10 | 1800000"></textarea><div class="hint">Mỗi dòng một mặt hàng, ngăn cách bằng dấu |</div></div><div style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn primary" id="ghSave">Lưu &amp; in phiếu giao</button></div></article>
       <article class="card"><h2>Phiếu giao đã lưu</h2><div class="secsub">Mới nhất lên đầu.</div><div id="ghPreview"></div><div style="margin-top:12px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn" id="ghPng">⬇ Xuất ảnh A5</button><span class="muted small">Ảnh xuất đúng tỷ lệ khổ A5 · 148 × 210 mm</span></div><div style="height:14px"></div><div class="rows" id="ghList"><div class="empty"><b>Đang tải…</b></div></div></article>
@@ -310,7 +310,7 @@ details p{color:var(--muted);line-height:1.55}
 
   <!-- TRA CỨU GIÁ -->
   <div class="view" id="view-price">
-    <div class="head"><div><h1>Tra cứu giá</h1><div class="sub">Giá bán và giá nhập gần nhất lấy từ chính dữ liệu đơn hàng trên Sheet sao.</div></div></div>
+    <div class="head"><div><h1>Tra cứu giá</h1><div class="sub">Giá bán và giá nhập gần nhất lấy từ chính dữ liệu đơn hàng trên Sheet CRM 2027.</div></div></div>
     <div class="toolbar"><input type="search" id="priceSearch" placeholder="Tìm tên sản phẩm hoặc mã…"><span class="muted small" id="priceCount"></span></div>
     <div class="tablewrap"><table><thead><tr><th>Sản phẩm</th><th class="num">Giá bán gần nhất</th><th class="num">Giá nhập gần nhất</th><th class="num">Số lần bán</th><th>Bán gần nhất</th></tr></thead><tbody id="priceBody"></tbody></table></div>
     <p class="small muted">Ghi chú: đây là giá lịch sử trong đơn hàng, không phải bảng giá niêm yết. Báo giá chính thức vẫn cần Tuấn xác nhận theo số lượng và thời điểm.</p>
@@ -328,7 +328,7 @@ details p{color:var(--muted);line-height:1.55}
 
   <!-- CHẤT LƯỢNG DỮ LIỆU -->
   <div class="view" id="view-quality">
-    <div class="head"><div><h1>Dữ liệu cần bổ sung</h1><div class="sub">Bản sao chỉ chỉ ra chỗ thiếu. Không tự sửa Sheet gốc.</div></div></div>
+    <div class="head"><div><h1>Dữ liệu cần bổ sung</h1><div class="sub">CRM 2027 chỉ chỉ ra chỗ thiếu. Không tự sửa Sheet gốc.</div></div></div>
     <div class="note warn" style="margin-bottom:14px"><b>Cách xử lý:</b> xem số dòng thiếu ở dưới, bổ sung trong hệ gốc khi Tuấn duyệt, rồi bấm “Nối dữ liệu” để tải lại. Ưu tiên ngày đơn, đã thu và trạng thái trả NCC vì ba trường này quyết định dòng tiền.</div>
     <div class="check" id="qualityList"></div>
   </div>
@@ -379,7 +379,7 @@ details p{color:var(--muted);line-height:1.55}
 
   <!-- CÔNG CỤ -->
   <div class="view" id="view-tools">
-    <div class="head"><div><h1>Công cụ</h1><div class="sub">Toàn bộ công cụ nằm ngay trong hệ mới này, đồng bộ một giao diện, một dữ liệu Sheet sao.</div></div></div>
+    <div class="head"><div><h1>Công cụ</h1><div class="sub">Toàn bộ công cụ nằm ngay trong hệ mới này, đồng bộ một giao diện, một dữ liệu CRM 2027 trên Drive.</div></div></div>
     <div class="tools" id="toolGrid"></div>
     <p class="small muted">Ghi chú bảo mật: không đưa số tài khoản thanh toán lên trang chủ. Khi dùng chính thức nên bật PIN phía máy chủ.</p>
   </div>
@@ -391,13 +391,13 @@ details p{color:var(--muted);line-height:1.55}
     <button class="btn ghost close" data-close>✕</button>
     <h2>Hướng dẫn cho người mới</h2><p class="muted">Không biết gì cũng dùng được: cứ làm theo từng bước. Ô có dấu * là bắt buộc. Sửa thông số là mẫu xem trước đổi ngay.</p>
     <details open><summary>1. Xem tình hình kinh doanh</summary><p>Ở Dashboard chọn Hôm nay / Tháng này / Tháng trước. Nhìn Doanh thu, Lợi nhuận, Tiền thu về, Dòng tiền. Kéo xuống “Cần xử lý trước” để biết khách nào còn nợ, NCC nào chưa trả.</p></details>
-    <details><summary>2. Thêm đơn hàng</summary><p>Bấm “+ Thêm đơn” → chọn Nhập hàng / Bán hàng / Trả hàng / Chi phí → điền ô có dấu * → Lưu. Đơn ghi vào Sheet sao. Thu tiền khách thì vào Đơn bán bấm “Thu tiền”; trả NCC thì vào Nhập hàng bấm “Trả NCC”.</p></details>
+    <details><summary>2. Thêm đơn hàng</summary><p>Bấm “+ Thêm đơn” → chọn Nhập hàng / Bán hàng / Trả hàng / Chi phí → điền ô có dấu * → Lưu. Đơn ghi vào Sheet CRM 2027. Thu tiền khách thì vào Đơn bán bấm “Thu tiền”; trả NCC thì vào Nhập hàng bấm “Trả NCC”.</p></details>
     <details><summary>3. Báo giá, Chăm sóc KH</summary><p>Báo giá: điền khách và hàng dạng “Tên | Số lượng | Đơn giá”, xem trước rồi Lưu &amp; in. Chăm sóc KH: ghi việc cần gọi lại/gửi báo giá, làm xong bấm “Đã xử lý”.</p></details>
     <details><summary>4. Xuất xưởng, Bảo hành</summary><p>Xuất xưởng: điền dự án, khách, sản phẩm và 7 thông số, xem trước chứng nhận rồi Lưu &amp; in. Bảo hành: điền khách, sản phẩm, số tháng bảo hành; hệ tự tính ngày hết hạn.</p></details>
     <details><summary>5. Tem bạc, Phiếu giao hàng</summary><p>Tem bạc: sửa thông số, xem trước tem, Xuất ảnh PNG hoặc in nhiều tem. Phiếu giao hàng: điền người nhận, địa chỉ, ghi chú shipper, tên hàng; xem trước phiếu A5, Xuất ảnh A5 hoặc Lưu &amp; in.</p></details>
     <details><summary>6. Tính đèn, Tra cứu, Tra cứu giá</summary><p>Tính đèn: nhập dài × rộng, lux cần, lumen mỗi đèn rồi bấm Tính. Tra cứu: gõ từ khoá kỹ thuật/quy trình. Tra cứu giá: gõ tên sản phẩm để xem giá bán và giá nhập gần nhất.</p></details>
     <details><summary>7. Khi số liệu có cảnh báo</summary><p>Vào “Dữ liệu cần bổ sung” xem thiếu ngày/thiếu đã thu/chưa rõ trả NCC ở đâu. Bổ sung đúng dữ liệu rồi tải lại trang. Đơn hoàn thành không tự coi là đã thu đủ.</p></details>
-    <details><summary>8. An toàn</summary><p>Đây là bản sao thử, chưa bật PIN, chỉ gửi link cho người được giao việc. Không sửa hệ gốc khi chưa được Tuấn duyệt.</p></details>
+    <details><summary>8. An toàn</summary><p>Đây là CRM 2027 thử, chưa bật PIN, chỉ gửi link cho người được giao việc. Không sửa hệ gốc khi chưa được Tuấn duyệt.</p></details>
   </div>
 </div>
 
@@ -406,7 +406,7 @@ details p{color:var(--muted);line-height:1.55}
   <div class="dialog">
     <button class="btn ghost close" data-close>✕</button>
     <h2>Nối dữ liệu chỉ đọc</h2>
-    <p class="muted">Mặc định đơn mới chỉ lưu thử trên trình duyệt này. Chỉ ghi khi Tuấn bật chế độ ghi vào Apps Script bản sao ở dưới.</p>
+    <p class="muted">Mặc định đơn mới chỉ lưu thử trên trình duyệt này. Chỉ ghi khi Tuấn bật chế độ ghi vào Apps Script CRM 2027 ở dưới.</p>
     <div class="field"><label for="apiUrl">Địa chỉ Apps Script hiện tại</label>
       <input type="password" id="apiUrl" autocomplete="off" placeholder="Dán địa chỉ kết nối tại đây">
       <div class="hint">Địa chỉ chỉ lưu trên trình duyệt này. Không gửi địa chỉ này qua chat.</div></div>
@@ -418,14 +418,14 @@ details p{color:var(--muted);line-height:1.55}
     </div>
     <p class="small muted" id="loadStatus">Đang dùng dữ liệu mẫu để Tuấn xem giao diện và công thức.</p>
     <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
-    <h3>Ghi đơn vào bản sao Apps Script</h3>
-    <p class="muted small">Chỉ bật khi địa chỉ dưới đây là Apps Script của Sheet sao. Không dùng địa chỉ hệ gốc trong giai đoạn thử.</p>
-    <div class="field"><label for="writeUrl">Địa chỉ Apps Script bản sao</label><input type="password" id="writeUrl" autocomplete="off" placeholder="Dán địa chỉ bản sao tại đây"></div>
-    <div class="field"><label for="writePin">PIN đăng nhập bản sao</label><input type="password" id="writePin" autocomplete="off" placeholder="PIN do Tuấn đặt trong Apps Script bản sao"><div class="hint">PIN chỉ gửi tới địa chỉ bản sao để lấy phiên đăng nhập, không lưu vào file giao diện.</div></div>
-    <label class="small" style="display:flex;gap:9px;align-items:flex-start"><input type="checkbox" id="confirmCopy" style="margin-top:3px"> Tôi xác nhận đây là địa chỉ bản sao, không phải hệ gốc.</label>
-    <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:13px"><button class="btn" id="enableWriteBtn">Bật ghi vào bản sao</button><button class="btn" id="clearLocalBtn">Xoá đơn lưu thử</button></div>
+    <h3>Ghi đơn vào CRM 2027 Apps Script</h3>
+    <p class="muted small">Chỉ bật khi địa chỉ dưới đây là Apps Script của Sheet CRM 2027. Không dùng địa chỉ hệ gốc trong giai đoạn thử.</p>
+    <div class="field"><label for="writeUrl">Địa chỉ Apps Script CRM 2027</label><input type="password" id="writeUrl" autocomplete="off" placeholder="Dán địa chỉ CRM 2027 tại đây"></div>
+    <div class="field"><label for="writePin">PIN đăng nhập CRM 2027</label><input type="password" id="writePin" autocomplete="off" placeholder="PIN do Tuấn đặt trong Apps Script CRM 2027"><div class="hint">PIN chỉ gửi tới địa chỉ CRM 2027 để lấy phiên đăng nhập, không lưu vào file giao diện.</div></div>
+    <label class="small" style="display:flex;gap:9px;align-items:flex-start"><input type="checkbox" id="confirmCopy" style="margin-top:3px"> Tôi xác nhận đây là địa chỉ CRM 2027, không phải hệ gốc.</label>
+    <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:13px"><button class="btn" id="enableWriteBtn">Bật ghi vào CRM 2027</button><button class="btn" id="clearLocalBtn">Xoá đơn lưu thử</button></div>
     <p class="small muted" id="writeStatus">Chưa bật ghi. Đơn mới sẽ lưu thử trên máy này.</p>
-    <div class="note"><b>Ghi chú:</b> khi đưa bản nâng cấp vào sử dụng thật, cần tạo bản sao Sheet/Apps Script riêng, đặt PIN phía máy chủ và kiểm thử trên dữ liệu sao trước khi thay hệ gốc.</div>
+    <div class="note"><b>Ghi chú:</b> khi đưa bản nâng cấp vào sử dụng thật, cần tạo CRM 2027 Sheet/Apps Script riêng, đặt PIN phía máy chủ và kiểm thử trên dữ liệu sao trước khi thay hệ gốc.</div>
   </div>
 </div>
 
@@ -550,7 +550,7 @@ function kpiCard(label,value,exact,hint,color,help){
 }
 function render(){
   const range=rangeFor(),s=calcStats(orders,range),q=qualityOf(orders);
-  $("#sourceLabel").textContent=`Bản sao chuẩn hoá · ${sourceName} · ${orders.length} dòng`;
+  $("#sourceLabel").textContent=`CRM 2027 chuẩn hoá · ${sourceName} · ${orders.length} dòng`;
   $("#rangeLabel").textContent=period==="all"&&!customRange?"Toàn bộ dữ liệu đã tải":`${fmtDate(range.start)} – ${fmtDate(range.end)}`;
   $("#periodTitle").textContent=customRange?"Tổng quan khoảng đã chọn":({today:"Tổng quan hôm nay",month:"Tổng quan tháng này",lastmonth:"Tổng quan tháng trước",year:"Tổng quan năm nay",all:"Tổng quan toàn bộ"}[period]||"Tổng quan");
   $("#kpis").innerHTML=
@@ -587,19 +587,19 @@ function render(){
   $$("[data-goto]").forEach(a=>a.onclick=e=>{e.preventDefault();showView(a.dataset.goto)});
 }
 const inAppsScript=!!(window.google&&google.script&&google.script.run);
-/* Giao diện chạy trên GitHub Pages cho nhanh; Apps Script sao chỉ làm API đọc/ghi Sheet sao. */
+/* Giao diện chạy trên GitHub Pages cho nhanh; Apps Script sao chỉ làm API đọc/ghi Sheet CRM 2027. */
 const COPY_API="https://script.google.com/macros/s/AKfycbxYjFm4pQpFewodjoqdivhQzhqF7_Q3M8XbWmcN-nSdIDXo67A5NTG8RugHwbHF01sYLA/exec";
 async function callCopy(action,data){
   if(inAppsScript){
     return new Promise((resolve,reject)=>{
-      google.script.run.withSuccessHandler(out=>{if(!out||out.status!=="ok")reject(new Error((out&&out.msg)||"Apps Script bản sao trả lỗi."));else resolve(out)})
+      google.script.run.withSuccessHandler(out=>{if(!out||out.status!=="ok")reject(new Error((out&&out.msg)||"Apps Script CRM 2027 trả lỗi."));else resolve(out)})
         .withFailureHandler(err=>reject(new Error(err&&err.message||String(err)))).api(action,data||{});
     });
   }
   const resp=await fetch(COPY_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,data:data||{}})});
   if(!resp.ok)throw new Error("HTTP "+resp.status);
   const out=await resp.json();
-  if(!out||out.status!=="ok")throw new Error((out&&out.msg)||"Apps Script bản sao trả lỗi.");
+  if(!out||out.status!=="ok")throw new Error((out&&out.msg)||"Apps Script CRM 2027 trả lỗi.");
   return out;
 }
 function renderMonthlyAudit(){
@@ -610,7 +610,7 @@ function renderMonthlyAudit(){
     const st=calcStats(orders,{start:new Date(y,m-1,1),end:new Date(y,m,0,23,59,59,999)});
     const missing=act.filter(o=>o._missingDate&&o._date.getFullYear()===y&&o._date.getMonth()===m-1).length;
     return`<tr><td><b>${String(m).padStart(2,"0")}/${y}</b></td><td class="num">${st.sales.length}</td><td class="num">${fmtVND(st.revenue)}</td><td class="num">${fmtVND(st.profit)}</td><td class="num">${st.margin.toLocaleString("vi-VN",{maximumFractionDigits:1})}%</td><td class="num">${fmtVND(st.collectedInRange)}</td><td class="num">${fmtVND(st.supplierPaid)}</td><td class="num"><b style="color:${st.cashflow>=0?"var(--green)":"var(--red)"}">${fmtVND(st.cashflow)}</b></td><td class="num">${missing?`<span class="badge b-amber">${missing}</span>`:"0"}</td></tr>`;
-  }).join("")||'<tr><td colspan="9"><div class="empty"><b>Chưa có dữ liệu theo tháng</b>Tải dữ liệu bản sao để kiểm tra.</div></td></tr>';
+  }).join("")||'<tr><td colspan="9"><div class="empty"><b>Chưa có dữ liệu theo tháng</b>Tải dữ liệu CRM 2027 để kiểm tra.</div></td></tr>';
 }
 function renderMonthly(){
   const now=new Date(),months=[];
@@ -684,16 +684,16 @@ document.addEventListener("click",async e=>{
   const act=b.dataset.act,id=b.dataset.id,o=orders.find(x=>String(x.id)===String(id));
   try{
     if(act==="del"){
-      if(!confirm("Xoá mềm đơn "+id+" trên Sheet sao? Dòng vẫn còn trong Sheet để khôi phục."))return;
-      await postCopy("delete",{id});if(o)o.tt="cancel";render();toast("Đã xoá mềm đơn "+id+" trên bản sao.");
+      if(!confirm("Xoá mềm đơn "+id+" trên Sheet CRM 2027? Dòng vẫn còn trong Sheet để khôi phục."))return;
+      await postCopy("delete",{id});if(o)o.tt="cancel";render();toast("Đã xoá mềm đơn "+id+" trên CRM 2027.");
     }else if(act==="thu"){
       const v=prompt("Số tiền khách trả thêm cho đơn "+id+" (đồng):");if(!v)return;
       const amt=num(v);if(amt<=0)return toast("Số tiền chưa đúng.");
-      await postCopy("thuTien",{id,soTien:amt});if(o){o.daThu=num(o.daThu)+amt;o.conlai=Math.max(0,num(o.dt)-o.daThu);o.ttThanhToan=o.conlai<=0?"da_thu_du":"mot_phan"}render();toast("Đã ghi thu tiền vào Sheet sao.");
+      await postCopy("thuTien",{id,soTien:amt});if(o){o.daThu=num(o.daThu)+amt;o.conlai=Math.max(0,num(o.dt)-o.daThu);o.ttThanhToan=o.conlai<=0?"da_thu_du":"mot_phan"}render();toast("Đã ghi thu tiền vào Sheet CRM 2027.");
     }else if(act==="tra"){
       const v=prompt("Số tiền trả nhà cung cấp cho đơn "+id+" (đồng):",o?String(num(o.total)):"");if(!v)return;
       const amt=num(v);if(amt<=0)return toast("Số tiền chưa đúng.");
-      await postCopy("traNCC",{id,soTien:amt});if(o){o.tt_ncc="daThanh";o.ngay_tt_ncc=new Date().toISOString().slice(0,10)}render();toast("Đã ghi trả NCC vào Sheet sao.");
+      await postCopy("traNCC",{id,soTien:amt});if(o){o.tt_ncc="daThanh";o.ngay_tt_ncc=new Date().toISOString().slice(0,10)}render();toast("Đã ghi trả NCC vào Sheet CRM 2027.");
     }else if(act==="careDone"){
       await postCopy("markDone",{id});moduleLoaded.care=false;loadModule("care");toast("Đã đóng việc chăm sóc.");
     }
@@ -726,8 +726,8 @@ $("#loadApiBtn").onclick=async()=>{
     else{const resp=await fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"getAll",data:{}})});if(!resp.ok)throw new Error("HTTP "+resp.status);data=await resp.json()}
     const list=data.orders||data.data||[];
     if(!Array.isArray(list))throw new Error("Dữ liệu trả về không đúng định dạng danh sách đơn.");
-    orders=list;mergeLocalOrders();sourceName="dữ liệu Sheet sao";try{localStorage.setItem("crm_copy_cache_v1",JSON.stringify({at:Date.now(),orders:list}))}catch(e){}if(url)localStorage.setItem("crm_copy_api_url",url);
-    $("#loadStatus").textContent=`Đã tải ${orders.length} dòng. Bản sao không ghi ngược hệ gốc.`;
+    orders=list;mergeLocalOrders();sourceName="dữ liệu CRM 2027 trên Drive";try{localStorage.setItem("crm_copy_cache_v1",JSON.stringify({at:Date.now(),orders:list}))}catch(e){}if(url)localStorage.setItem("crm_copy_api_url",url);
+    $("#loadStatus").textContent=`Đã tải ${orders.length} dòng. CRM 2027 không ghi ngược hệ gốc.`;
     render();toast(`Đã tải ${orders.length} dòng dữ liệu chỉ đọc.`);
   }catch(e){$("#loadStatus").textContent="Chưa tải được: "+e.message+" Kiểm tra lại địa chỉ kết nối hoặc quyền truy cập Apps Script."}
 };
@@ -743,7 +743,7 @@ $("#exportBtn").onclick=()=>{
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="bao-cao-crm-thanh-dat-led.csv";a.click();URL.revokeObjectURL(a.href);
 };
 
-/* ===== Nhập đơn trên bản sao ===== */
+/* ===== Nhập đơn trên CRM 2027 ===== */
 let orderType="nhap",writeEnabled=false,writeSession="";
 const localKey="crm_copy_local_orders_v1";
 function loadLocalOrders(){try{return JSON.parse(localStorage.getItem(localKey)||"[]")}catch(e){return[]}}
@@ -858,7 +858,7 @@ async function postCopy(action,data){
   if(inAppsScript||!url||url===COPY_API)return callCopy(action,{...data,session:writeSession});
   const resp=await fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,data:{...data,session:writeSession}})});
   if(!resp.ok)throw new Error("HTTP "+resp.status);
-  const out=await resp.json();if(out.status!=="ok")throw new Error(out.msg||"Apps Script bản sao trả lỗi.");return out;
+  const out=await resp.json();if(out.status!=="ok")throw new Error(out.msg||"Apps Script CRM 2027 trả lỗi.");return out;
 }
 $("#addOrderBtn").onclick=()=>{renderOrderForm();$("#orderError").textContent="";$("#orderModal").classList.add("open")};
 $$("#orderTypeBar .typebtn").forEach(b=>b.onclick=()=>{orderType=b.dataset.otype;renderOrderForm()});
@@ -876,30 +876,30 @@ $("#orderForm").addEventListener("submit",async e=>{
       if(o.used_by){const imp=orders.find(x=>String(x.id)===String(o.used_by));if(imp){imp.used=true;imp.used_by=o.id}}
     }
     orders.unshift(o);render();$("#orderModal").classList.remove("open");
-    toast(writeEnabled?"Đã ghi đơn vào Apps Script bản sao.":"Đã lưu đơn thử trên máy này, chưa ghi hệ gốc.");
+    toast(writeEnabled?"Đã ghi đơn vào Apps Script CRM 2027.":"Đã lưu đơn thử trên máy này, chưa ghi hệ gốc.");
   }catch(ex){$("#orderError").textContent="Chưa lưu được: "+ex.message}
   $("#saveOrderBtn").disabled=false;
 });
 $("#enableWriteBtn").onclick=async()=>{
   const url=$("#writeUrl").value.trim(),pin=$("#writePin").value;
   if(inAppsScript||(!url&&!pin)){
-    writeEnabled=true;$("#writeStatus").textContent="Đã bật ghi vào Sheet sao. Giai đoạn thử chưa dùng PIN, không chia sẻ link rộng rãi.";
-    $("#modePill").textContent="BẢN SAO · đang ghi Sheet sao";$("#orderModeNote").textContent="Đơn mới sẽ ghi vào Sheet sao, không ghi hệ gốc.";
-    $("#saveOrderBtn").textContent="Lưu vào bản sao";toast("Đã bật ghi vào bản sao.");return;
+    writeEnabled=true;$("#writeStatus").textContent="Đã bật ghi vào Sheet CRM 2027. Giai đoạn thử chưa dùng PIN, không chia sẻ link rộng rãi.";
+    $("#modePill").textContent="BẢN SAO · đang ghi Sheet CRM 2027";$("#orderModeNote").textContent="Đơn mới sẽ ghi vào Sheet CRM 2027, không ghi hệ gốc.";
+    $("#saveOrderBtn").textContent="Lưu vào CRM 2027";toast("Đã bật ghi vào CRM 2027.");return;
   }
-  if(!url||!pin)return toast("Tuấn nhập địa chỉ Apps Script bản sao và PIN trước nhé.");
-  if(!$("#confirmCopy").checked)return toast("Tuấn xác nhận đây là địa chỉ bản sao trước nhé.");
-  $("#writeStatus").textContent="Đang đăng nhập bản sao…";
+  if(!url||!pin)return toast("Tuấn nhập địa chỉ Apps Script CRM 2027 và PIN trước nhé.");
+  if(!$("#confirmCopy").checked)return toast("Tuấn xác nhận đây là địa chỉ CRM 2027 trước nhé.");
+  $("#writeStatus").textContent="Đang đăng nhập CRM 2027…";
   try{
     const resp=await fetch(url,{method:"POST",body:JSON.stringify({action:"login",data:{pin}})});
     const out=await resp.json();if(out.status!=="ok"||!out.session)throw new Error(out.msg||"PIN chưa đúng.");
     writeSession=out.session;writeEnabled=true;
     localStorage.setItem("crm_copy_write_url",url);
-    $("#writeStatus").textContent="Đã bật ghi vào Apps Script bản sao trong phiên này.";
+    $("#writeStatus").textContent="Đã bật ghi vào Apps Script CRM 2027 trong phiên này.";
     $("#modePill").textContent="BẢN SAO · đang ghi Apps Script sao";
-    $("#orderModeNote").textContent="Đơn mới sẽ ghi vào Apps Script bản sao đã xác nhận.";
-    $("#saveOrderBtn").textContent="Lưu vào bản sao";
-    toast("Đã bật ghi vào bản sao.");
+    $("#orderModeNote").textContent="Đơn mới sẽ ghi vào Apps Script CRM 2027 đã xác nhận.";
+    $("#saveOrderBtn").textContent="Lưu vào CRM 2027";
+    toast("Đã bật ghi vào CRM 2027.");
   }catch(ex){$("#writeStatus").textContent="Chưa bật được ghi: "+ex.message}
 };
 $("#clearLocalBtn").onclick=()=>{const local=loadLocalOrders();saveLocalOrders([]);orders=orders.filter(o=>!o._local);render();toast(`Đã xoá ${local.length} đơn lưu thử trên máy này.`)};
@@ -941,7 +941,7 @@ $("#bhSave").onclick=async()=>{
   try{
     const out=await postCopy("saveBaoHanh",data);refreshModuleList("warranty");
     printSlip("PHIẾU BẢO HÀNH",`<table><tbody><tr><th>Khách hàng</th><td>${esc(kh)}</td><th>Số điện thoại</th><td>${esc(data.sdt)}</td></tr><tr><th>Sản phẩm</th><td>${esc(sp)}</td><th>Số lượng</th><td>${data.soLuong}</td></tr><tr><th>Ngày cấp</th><td>${ngay}</td><th>Hết hạn</th><td>${data.ngayHetHan}</td></tr><tr><th>Mã phiếu</th><td colspan="3">${esc(out.id||"")}</td></tr></tbody></table><p>Bảo hành theo điều kiện của Thành Đạt LED. Vui lòng giữ phiếu này khi yêu cầu bảo hành.</p><div class="sign"><div>Khách hàng<br><br><br>……………</div><div>Thành Đạt LED<br><br><br>……………</div></div>`);
-    toast("Đã lưu phiếu bảo hành vào Sheet sao.");
+    toast("Đã lưu phiếu bảo hành vào Sheet CRM 2027.");
   }catch(e){toast("Chưa lưu được bảo hành: "+e.message)}
 };
 function renderTem(){
@@ -971,7 +971,7 @@ $("#ghSave").onclick=async()=>{
   try{
     const out=await postCopy("saveGiaoHang",data);refreshModuleList("delivery");
     printSlip("PHIẾU GIAO HÀNG",`<table><tbody><tr><th>Khách hàng</th><td>${esc(kh)}</td><th>Số điện thoại</th><td>${esc(data.sdt)}</td></tr><tr><th>Địa chỉ giao</th><td colspan="3">${esc(data.diaChi)}</td></tr><tr><th>Ngày giao</th><td>${ngay}</td><th>Mã phiếu</th><td>${esc(out.id||"")}</td></tr></tbody></table>${t.html}<div class="sign"><div>Người nhận hàng<br><br><br>……………</div><div>Người giao hàng<br><br><br>${esc(data.nguoiGiao||"……………")}</div></div>`);
-    toast("Đã lưu phiếu giao hàng vào Sheet sao.");
+    toast("Đã lưu phiếu giao hàng vào Sheet CRM 2027.");
   }catch(e){toast("Chưa lưu được phiếu giao: "+e.message)}
 };
 $("#bgSave").onclick=async()=>{
@@ -982,7 +982,7 @@ $("#bgSave").onclick=async()=>{
   try{
     await postCopy("saveBaoGia",data);moduleLoaded.quotes=false;loadModule("quotes");
     printSlip("BÁO GIÁ",`<table><tbody><tr><th>Khách hàng</th><td>${esc(kh)}</td><th>Số điện thoại</th><td>${esc(data.sdt)}</td></tr><tr><th>Số báo giá</th><td>${esc(data.soHopDong)}</td><th>Ngày</th><td>${ngay}</td></tr></tbody></table>${t.html}<p>Giá chưa gồm thuế và chi phí vận chuyển nếu không ghi khác. Báo giá có giá trị 07 ngày.</p><div class="sign"><div>Khách hàng<br><br><br>……………</div><div>Thành Đạt LED<br><br><br>……………</div></div>`);
-    toast("Đã lưu báo giá vào Sheet sao.");
+    toast("Đã lưu báo giá vào Sheet CRM 2027.");
   }catch(e){toast("Chưa lưu được báo giá: "+e.message)}
 };
 $("#xxSave").onclick=async()=>{
@@ -993,14 +993,14 @@ $("#xxSave").onclick=async()=>{
   try{
     const out=await postCopy("saveXuatXuong",data);moduleLoaded.factory=false;loadModule("factory");
     printSlip("GIẤY CHỨNG NHẬN CHẤT LƯỢNG XUẤT XƯỞNG",`<table><tbody><tr><th>Khách hàng</th><td>${esc(kh)}</td><th>Số điện thoại</th><td>${esc(data.sdt)}</td></tr><tr><th>Sản phẩm</th><td>${esc(sp)}</td><th>Mã sản phẩm</th><td>${esc(data.maSP)}</td></tr><tr><th>Số lượng</th><td>${esc(data.soLuong)}</td><th>Mã đơn hàng</th><td>${esc(data.maDonHang)}</td></tr><tr><th>Ngày cấp</th><td>${ngay}</td><th>Mã phiếu</th><td>${esc(out.id||"")}</td></tr></tbody></table><p>Sản phẩm đã được kiểm tra chất lượng trước khi xuất xưởng theo quy trình của Thành Đạt LED.</p><div class="sign"><div>Người nhận<br><br><br>……………</div><div>Thành Đạt LED<br><br><br>……………</div></div>`);
-    toast("Đã lưu phiếu xuất xưởng vào Sheet sao.");
+    toast("Đã lưu phiếu xuất xưởng vào Sheet CRM 2027.");
   }catch(e){toast("Chưa lưu được xuất xưởng: "+e.message)}
 };
 $("#csSave").onclick=async()=>{
   const ten=$("#csTen").value.trim();if(!ten)return toast("Tuấn điền tên khách hàng trước nhé.");
   try{
     await postCopy("saveChamSoc",{ten,sdt:$("#csSdt").value.trim(),ngayCanLam:$("#csNgay").value,loaiViec:$("#csViec").value.trim(),ghiChu:$("#csNote").value.trim()});
-    moduleLoaded.care=false;loadModule("care");toast("Đã lưu việc chăm sóc vào Sheet sao.");
+    moduleLoaded.care=false;loadModule("care");toast("Đã lưu việc chăm sóc vào Sheet CRM 2027.");
   }catch(e){toast("Chưa lưu được việc chăm sóc: "+e.message)}
 };
 const faq=[
@@ -1094,7 +1094,7 @@ $("#ghSave").onclick=async()=>{
     await postCopy("saveGiaoHang",{khachHang:d.kh,sdt:d.sdt,diaChi:d.dc,nguoiGiao:$("#ghNguoi").value.trim(),noiDung:$("#ghNoiDung").value.trim()+"\n"+d.ship+"\n"+d.note,tongTien:t.total,ngayGiao:ngay});
     refreshModuleList("delivery");
     printSlip("PHIẾU GIAO HÀNG",ghHtml(d)+t.html);
-    toast("Đã lưu phiếu giao hàng vào Sheet sao.");
+    toast("Đã lưu phiếu giao hàng vào Sheet CRM 2027.");
   }catch(e){toast("Chưa lưu được phiếu giao: "+e.message)}
 };
 const _xxSave=$("#xxSave").onclick;
@@ -1119,7 +1119,7 @@ $("#xxSave").onclick=async()=>{
     <p><i>* Chứng nhận sản phẩm đáp ứng các tiêu chuẩn kỹ thuật hiện hành của Thành Đạt LED.</i></p>
     <div class="sign"><div>QUẢN LÝ CHẤT LƯỢNG<br><br><br>……………</div><div>Hà Nội, ngày ${ngay}<br><b>ĐẠI DIỆN THÀNH ĐẠT LED</b><br><br>……………</div></div>
     <p style="text-align:right;color:#666">Mã phiếu: ${esc(out.id||"")}</p></div>`);
-    toast("Đã lưu phiếu xuất xưởng vào Sheet sao.");
+    toast("Đã lưu phiếu xuất xưởng vào Sheet CRM 2027.");
   }catch(e){toast("Chưa lưu được xuất xưởng: "+e.message)}
 };
 
@@ -1196,17 +1196,17 @@ mergeLocalOrders();
   let coDem=false;
   try{
     const dem=JSON.parse(localStorage.getItem("crm_copy_cache_v1")||"null");
-    if(dem&&Array.isArray(dem.orders)&&dem.orders.length){orders=dem.orders;coDem=true;sourceName="dữ liệu Sheet sao · đang làm mới"}
+    if(dem&&Array.isArray(dem.orders)&&dem.orders.length){orders=dem.orders;coDem=true;sourceName="dữ liệu CRM 2027 trên Drive · đang làm mới"}
   }catch(e){}
-  if(!coDem)sourceName="đang tải dữ liệu Sheet sao";
-  const mp=$("#modePill");if(mp)mp.textContent=inAppsScript?"BẢN SAO · ghi vào Sheet sao":"BẢN SAO · GitHub + Sheet sao";
-  const on=$("#orderModeNote");if(on)on.textContent="Đơn mới sẽ ghi vào Sheet sao, không ghi hệ gốc.";
-  const sb=$("#saveOrderBtn");if(sb)sb.textContent="Lưu vào bản sao";
+  if(!coDem)sourceName="đang tải dữ liệu CRM 2027 trên Drive";
+  const mp=$("#modePill");if(mp)mp.textContent=inAppsScript?"CRM 2027 · ghi vào Drive":"CRM 2027 · Drive";
+  const on=$("#orderModeNote");if(on)on.textContent="Đơn mới sẽ ghi vào Sheet CRM 2027, không ghi hệ gốc.";
+  const sb=$("#saveOrderBtn");if(sb)sb.textContent="Lưu vào CRM 2027";
   callCopy("getAll",{}).then(data=>{
-    orders=Array.isArray(data.orders)?data.orders:[];sourceName="dữ liệu Sheet sao";
+    orders=Array.isArray(data.orders)?data.orders:[];sourceName="dữ liệu CRM 2027 trên Drive";
     try{localStorage.setItem("crm_copy_cache_v1",JSON.stringify({at:Date.now(),orders}))}catch(e){}
-    render();if(!coDem)toast(`Đã tải ${orders.length} dòng từ Sheet sao.`);
-  }).catch(e=>{if(!coDem){sourceName="chưa tải được Sheet sao";render()}toast("Chưa làm mới được dữ liệu bản sao: "+e.message)});
+    render();if(!coDem)toast(`Đã tải ${orders.length} dòng từ Sheet CRM 2027.`);
+  }).catch(e=>{if(!coDem){sourceName="chưa tải được Sheet CRM 2027";render()}toast("Chưa làm mới được dữ liệu CRM 2027: "+e.message)});
 }
 $("#toolGrid").innerHTML=tools.map(([ic,name,sub,view])=>`<a class="tool" href="#" data-tool="${view}"><span>${ic}</span>${name}<small>${sub}</small></a>`).join("");
 $$("[data-tool]").forEach(a=>a.onclick=e=>{e.preventDefault();showView(a.dataset.tool)});
