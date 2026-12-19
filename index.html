@@ -125,6 +125,8 @@ body.dark{--bg:#0a101d;--card:#111a2b;--text:#e8edf7;--muted:#93a2ba;--line:#223
 details{border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:9px 0;background:var(--card)}
 summary{cursor:pointer;font-weight:800;min-height:28px}
 details p{color:var(--muted);line-height:1.55}
+.factory-layout{display:grid;grid-template-columns:360px minmax(0,1fr);gap:14px;align-items:start}.factory-form{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto}.factory-form .formgrid{grid-template-columns:1fr}.sigpad{width:100%;height:130px;background:#fff;border:1px dashed #888;border-radius:10px;touch-action:none}
+@media(max-width:900px){.factory-layout{grid-template-columns:1fr}.factory-form{position:static;max-height:none}}
 </style>
 </head>
 <body class="dark">
@@ -261,7 +263,12 @@ details p{color:var(--muted);line-height:1.55}
   <!-- XUẤT XƯỞNG -->
   <div class="view" id="view-factory">
     <div class="head"><div><h1>Xuất xưởng</h1><div class="sub">Phiếu chứng nhận chất lượng xuất xưởng đọc từ tab XuatXuong của Sheet CRM 2027.</div></div></div>
-    <article class="card"><h2>Tạo phiếu xuất xưởng</h2><div class="secsub">Đúng mẫu giấy chứng nhận cũ: dự án, khách hàng, sản phẩm, mã, số lượng và 7 thông số kỹ thuật. Lưu vào Sheet CRM 2027 và in chứng nhận.</div><div class="formgrid"><div class="field"><label for="xxKh">Khách hàng *</label><input type="text" id="xxKh" placeholder="Tên khách / dự án" value=""></div><div class="field"><label for="xxSdt">Số điện thoại</label><input type="text" id="xxSdt" placeholder="09…" value=""></div><div class="field"><label for="xxSp">Sản phẩm *</label><input type="text" id="xxSp" placeholder="Tên đèn" value=""></div><div class="field"><label for="xxMa">Mã sản phẩm</label><input type="text" id="xxMa" placeholder="TDL-…" value=""></div><div class="field"><label for="xxSl">Số lượng</label><input type="text" id="xxSl" placeholder="20 bộ" value=""></div><div class="field"><label for="xxDon">Mã đơn hàng</label><input type="text" id="xxDon" placeholder="VD: DH1234567" value=""></div><div class="field"><label for="xxDuAn">Dự án</label><input type="text" id="xxDuAn" placeholder="DỰ ÁN CHIẾU SÁNG…" value=""></div><div class="field"><label for="xxSpec1">1. Công suất</label><input type="text" id="xxSpec1" placeholder="200W" value="200W"></div><div class="field"><label for="xxSpec2">2. Điện áp hoạt động</label><input type="text" id="xxSpec2" placeholder="220V/50-60Hz" value="220V/50-60Hz"></div><div class="field"><label for="xxSpec3">3. Quang thông (Lumen)</label><input type="text" id="xxSpec3" placeholder="24.000 lm" value="24.000 lm"></div><div class="field"><label for="xxSpec4">4. Nhiệt độ màu (CCT)</label><input type="text" id="xxSpec4" placeholder="4000K/6000K" value="4000K/6000K"></div><div class="field"><label for="xxSpec5">5. Chỉ số hoàn màu (CRI)</label><input type="text" id="xxSpec5" placeholder="> 85 Ra" value="> 85 Ra"></div><div class="field"><label for="xxSpec6">6. Cấp bảo vệ (IP/IK)</label><input type="text" id="xxSpec6" placeholder="IP66 / IK08" value="IP66 / IK08"></div><div class="field"><label for="xxSpec7">7. Nguồn / Chip LED</label><input type="text" id="xxSpec7" placeholder="Philips / Meanwell" value="Philips / Meanwell"></div></div><div style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn primary" id="xxSave">Lưu &amp; in phiếu xuất xưởng</button></div></article><div style="height:14px"></div><article class="card"><h2>Xem trước chứng nhận</h2><div class="secsub">Mọi thông số đều sửa được, mẫu cập nhật ngay khi Tuấn gõ.</div><div id="xxPreview"></div></article><div style="height:14px"></div><div class="tablewrap"><table><thead><tr><th>Ngày cấp</th><th>Khách hàng</th><th>Sản phẩm</th><th>Mã SP</th><th>Số lượng</th><th>Mã đơn</th></tr></thead><tbody id="factoryBody"><tr><td colspan="6"><div class="empty"><b>Đang tải…</b></div></td></tr></tbody></table></div>
+    <section class="factory-layout"><article class="card factory-form"><h2>Cấu hình chứng nhận TDL</h2><div class="secsub">Đúng mẫu giấy chứng nhận cũ: dự án, khách hàng, sản phẩm, mã, số lượng và 7 thông số kỹ thuật. Lưu vào Sheet CRM 2027 và in chứng nhận.</div><div class="formgrid"><div class="field"><label for="xxKh">Khách hàng *</label><input type="text" id="xxKh" placeholder="Tên khách / dự án" value=""></div><div class="field"><label for="xxSdt">Số điện thoại</label><input type="text" id="xxSdt" placeholder="09…" value=""></div><div class="field"><label for="xxSp">Sản phẩm *</label><input type="text" id="xxSp" placeholder="Tên đèn" value=""></div><div class="field"><label for="xxMa">Mã sản phẩm</label><input type="text" id="xxMa" placeholder="TDL-…" value=""></div><div class="field"><label for="xxSl">Số lượng</label><input type="text" id="xxSl" placeholder="20 bộ" value=""></div><div class="field"><label for="xxDon">Mã đơn hàng</label><input type="text" id="xxDon" placeholder="VD: DH1234567" value=""></div><div class="field"><label for="xxDuAn">Dự án</label><input type="text" id="xxDuAn" placeholder="DỰ ÁN CHIẾU SÁNG…" value=""></div><div class="field"><label for="xxSpec1">1. Công suất</label><input type="text" id="xxSpec1" placeholder="200W" value="200W"></div><div class="field"><label for="xxSpec2">2. Điện áp hoạt động</label><input type="text" id="xxSpec2" placeholder="220V/50-60Hz" value="220V/50-60Hz"></div><div class="field"><label for="xxSpec3">3. Quang thông (Lumen)</label><input type="text" id="xxSpec3" placeholder="24.000 lm" value="24.000 lm"></div><div class="field"><label for="xxSpec4">4. Nhiệt độ màu (CCT)</label><input type="text" id="xxSpec4" placeholder="4000K/6000K" value="4000K/6000K"></div><div class="field"><label for="xxSpec5">5. Chỉ số hoàn màu (CRI)</label><input type="text" id="xxSpec5" placeholder="> 85 Ra" value="> 85 Ra"></div><div class="field"><label for="xxSpec6">6. Cấp bảo vệ (IP/IK)</label><input type="text" id="xxSpec6" placeholder="IP66 / IK08" value="IP66 / IK08"></div><div class="field"><label for="xxSpec7">7. Nguồn / Chip LED</label><input type="text" id="xxSpec7" placeholder="Philips / Meanwell" value="Philips / Meanwell"></div></div><div class="field" style="margin-top:12px"><label for="xxNgay">Ngày cấp phiếu</label><input type="date" id="xxNgay"></div>
+<label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="xxStamp" checked> Đóng dấu công ty sẵn trên phiếu</label>
+<div style="margin-top:14px"><b>Chữ ký đại diện</b><div class="secsub">Ký trực tiếp bằng chuột/ngón tay, hoặc tải ảnh chữ ký. Hệ lưu sẵn trên máy này cho lần sau.</div>
+<canvas id="sigPad" class="sigpad" width="640" height="260"></canvas>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn" id="sigClear">Xoá ký lại</button><label class="btn" style="cursor:pointer">Tải ảnh chữ ký<input type="file" id="sigUpload" accept="image/*" hidden></label></div></div>
+<div style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn primary" id="xxSave">Lưu &amp; in phiếu xuất xưởng</button></div></article><article class="card"><h2>Xem trước chứng nhận</h2><div class="secsub">Mọi thông số đều sửa được, mẫu cập nhật ngay khi Tuấn gõ.</div><div id="xxPreview"></div></article></section><div style="height:14px"></div><div class="tablewrap"><table><thead><tr><th>Ngày cấp</th><th>Khách hàng</th><th>Sản phẩm</th><th>Mã SP</th><th>Số lượng</th><th>Mã đơn</th></tr></thead><tbody id="factoryBody"><tr><td colspan="6"><div class="empty"><b>Đang tải…</b></div></td></tr></tbody></table></div>
   </div>
 
 
@@ -1182,18 +1189,7 @@ $("#xxSave").onclick=async()=>{
   try{
     const out=await postCopy("saveXuatXuong",data);moduleLoaded.factory=false;loadModule("factory");
     const info=(a,b)=>`<tr><td style="border:none;width:150px"><b style="color:#17365d">${a}</b></td><td style="border:none;border-bottom:1px dotted #888">${esc(b)}</td></tr>`;
-    printSlip("GIẤY CHỨNG NHẬN CHẤT LƯỢNG XUẤT XƯỞNG",`
-    <div style="border:2px solid #17365d;outline:1px solid #b91c1c;outline-offset:4px;padding:28px">
-    <div style="display:flex;justify-content:space-between"><div style="font-family:Georgia,serif;font-size:44px;font-weight:900;color:#17365d">TDL</div>
-    <div style="text-align:right"><b style="color:#b91c1c;font-size:19px">CÔNG TY TNHH TM &amp; DV THÀNH ĐẠT LED</b><div>Website: www.thanhdatled.com | Hotline: 0986.474.671</div><div>Địa chỉ: Số 938 đường Quang Trung, P.Yên Nghĩa, TP Hà Nội</div></div></div>
-    <div style="text-align:center;margin:26px 0"><div style="font-family:Georgia,serif;font-size:34px;font-weight:900;color:#17365d;letter-spacing:3px">GIẤY CHỨNG NHẬN</div><b style="color:#b91c1c;font-size:20px">CHẤT LƯỢNG XUẤT XƯỞNG</b></div>
-    <table>${info("Dự án:",$("#xxDuAn").value.trim())}${info("Khách hàng:",kh)}${info("Sản phẩm:",sp)}${info("Mã sản phẩm:",data.maSP)}${info("Số lượng:",data.soLuong)}</table>
-    <table><thead><tr><th>STT</th><th>Chỉ Tiêu Kỹ Thuật</th><th>Thông Số Chi Tiết</th></tr></thead><tbody>
-    ${specs.map(([a,id],i)=>`<tr><td>${i+1}</td><td>${a}</td><td style="text-align:center"><b style="color:#17365d">${esc($("#"+id).value.trim())}</b></td></tr>`).join("")}
-    </tbody></table>
-    <p><i>* Chứng nhận sản phẩm đáp ứng các tiêu chuẩn kỹ thuật hiện hành của Thành Đạt LED.</i></p>
-    <div class="sign"><div>QUẢN LÝ CHẤT LƯỢNG<br><br><br>……………</div><div>Hà Nội, ngày ${ngay}<br><b>ĐẠI DIỆN THÀNH ĐẠT LED</b><br><br>……………</div></div>
-    <p style="text-align:right;color:#666">Mã phiếu: ${esc(out.id||"")}</p></div>`);
+    printSlip("GIẤY CHỨNG NHẬN CHẤT LƯỢNG XUẤT XƯỞNG",certHtml()+`<p style="text-align:right;color:#666">Mã phiếu: ${esc(out.id||"")}</p>`);
     toast("Đã lưu phiếu xuất xưởng vào Sheet CRM 2027.");
   }catch(e){toast("Chưa lưu được xuất xưởng: "+e.message)}
 };
@@ -1216,13 +1212,41 @@ function renderBg(){
   $("#bgPreview").innerHTML=slipPreview("BÁO GIÁ",[["Khách hàng",$("#bgKh").value],["Số điện thoại",$("#bgSdt").value],["Số báo giá",$("#bgSo").value],["Hàng hoá",items.map(i=>`${i.ten} × ${i.sl}`).join(", ")],["Tổng cộng",fmtVND(t.total)]]);
 }
 ["bgKh","bgSdt","bgSo","bgItems"].forEach(id=>$("#"+id).oninput=renderBg);renderBg();
-function renderXx(){
-  const specs=[["Công suất","xxSpec1"],["Điện áp","xxSpec2"],["Quang thông","xxSpec3"],["Nhiệt độ màu","xxSpec4"],["CRI","xxSpec5"],["IP/IK","xxSpec6"],["Nguồn/Chip","xxSpec7"]];
-  $("#xxPreview").innerHTML=slipPreview("GIẤY CHỨNG NHẬN CHẤT LƯỢNG XUẤT XƯỞNG",
-    [["Dự án",$("#xxDuAn").value],["Khách hàng",$("#xxKh").value],["Sản phẩm",$("#xxSp").value],["Mã sản phẩm",$("#xxMa").value],["Số lượng",$("#xxSl").value]]
-    .concat(specs.map(([a,id])=>[a,$("#"+id).value])));
+
+function certHtml(){
+  const specs=[["Công suất tiêu thụ","xxSpec1"],["Điện áp hoạt động","xxSpec2"],["Quang thông (Lumen)","xxSpec3"],["Nhiệt độ màu (CCT)","xxSpec4"],["Chỉ số hoàn màu (CRI)","xxSpec5"],["Cấp bảo vệ (IP/IK)","xxSpec6"],["Nguồn / Chip LED","xxSpec7"]];
+  const ngay=$("#xxNgay").value||new Date().toISOString().slice(0,10),d=new Date(ngay+"T00:00:00");
+  const ngayText=`Hà Nội, ngày ${d.getDate()} tháng ${d.getMonth()+1} năm ${d.getFullYear()}`;
+  const info=(a,b)=>`<tr><td style="border:none;width:150px;padding:6px"><b style="color:#17365d">${a}</b></td><td style="border:none;border-bottom:1px dotted #888;padding:6px">${esc(b||"—")}</td></tr>`;
+  const sig=localStorage.getItem("crm_signature_png")||"";
+  const stamp=$("#xxStamp").checked?`<img src="https://quan-ly-thanh-dat-led-ban-sao.pages.dev/dau-cong-ty.png" alt="Dấu công ty" style="position:absolute;right:18%;bottom:8px;width:150px;opacity:.92;transform:rotate(-4deg)">`:"";
+  const sigImg=sig?`<img src="${sig}" alt="Chữ ký" style="position:absolute;right:22%;bottom:74px;width:170px;max-height:90px;object-fit:contain">`:"";
+  return `<div style="background:#fff;color:#111;border:2px solid #17365d;outline:1px solid #b91c1c;outline-offset:4px;padding:28px;min-width:640px">
+  <div style="display:flex;justify-content:space-between;gap:20px"><div style="font-family:Georgia,serif;font-size:44px;font-weight:900;color:#17365d">TDL</div>
+  <div style="text-align:right"><b style="color:#b91c1c;font-size:18px">CÔNG TY TNHH TM &amp; DV THÀNH ĐẠT LED</b><div>Website: www.thanhdatled.com | Hotline: 0986.474.671</div><div>Địa chỉ: Số 938 đường Quang Trung, P.Yên Nghĩa, TP Hà Nội</div></div></div>
+  <div style="text-align:center;margin:24px 0"><div style="font-family:Georgia,serif;font-size:34px;font-weight:900;color:#17365d;letter-spacing:3px">GIẤY CHỨNG NHẬN</div><b style="color:#b91c1c;font-size:20px">CHẤT LƯỢNG XUẤT XƯỞNG</b></div>
+  <table style="width:100%;border-collapse:collapse">${info("Dự án:",$("#xxDuAn").value)}${info("Khách hàng:",$("#xxKh").value)}${info("Sản phẩm:",$("#xxSp").value)}${info("Mã sản phẩm:",$("#xxMa").value)}${info("Số lượng:",$("#xxSl").value)}</table>
+  <table style="width:100%;border-collapse:collapse;margin-top:16px"><thead><tr><th style="border:1px solid #17365d;padding:8px">STT</th><th style="border:1px solid #17365d;padding:8px;text-align:left">Chỉ Tiêu Kỹ Thuật</th><th style="border:1px solid #17365d;padding:8px">Thông Số Chi Tiết</th></tr></thead><tbody>
+  ${specs.map(([a,id],i)=>`<tr><td style="border:1px solid #17365d;padding:8px;text-align:center">${i+1}</td><td style="border:1px solid #17365d;padding:8px">${a}</td><td style="border:1px solid #17365d;padding:8px;text-align:center"><b style="color:#17365d">${esc($("#"+id).value||"—")}</b></td></tr>`).join("")}
+  </tbody></table>
+  <p><i>* Chứng nhận sản phẩm đáp ứng các tiêu chuẩn kỹ thuật hiện hành của Thành Đạt LED.</i></p>
+  <div style="position:relative;display:flex;justify-content:space-between;min-height:190px;margin-top:18px;text-align:center">
+    <div style="width:42%"><i>Ngày ..... tháng ..... năm ${d.getFullYear()}</i><br><b>QUẢN LÝ CHẤT LƯỢNG</b></div>
+    <div style="width:42%"><i>${ngayText}</i><br><b>ĐẠI DIỆN THÀNH ĐẠT LED</b></div>${sigImg}${stamp}
+  </div></div>`;
 }
-["xxKh","xxSdt","xxSp","xxMa","xxSl","xxDon","xxDuAn","xxSpec1","xxSpec2","xxSpec3","xxSpec4","xxSpec5","xxSpec6","xxSpec7"].forEach(id=>$("#"+id).oninput=renderXx);renderXx();
+function renderXx(){$("#xxPreview").innerHTML=certHtml()}
+["xxKh","xxSdt","xxSp","xxMa","xxSl","xxDon","xxDuAn","xxSpec1","xxSpec2","xxSpec3","xxSpec4","xxSpec5","xxSpec6","xxSpec7","xxNgay","xxStamp"].forEach(id=>$("#"+id).oninput=renderXx);
+$("#xxNgay").value=new Date().toISOString().slice(0,10);renderXx();
+(function(){const c=$("#sigPad"),x=c.getContext("2d");x.lineWidth=3;x.lineCap="round";x.strokeStyle="#17365d";let down=false;
+const saved=localStorage.getItem("crm_signature_png");if(saved){const im=new Image();im.onload=()=>x.drawImage(im,0,0,c.width,c.height);im.src=saved}
+const pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+c.onpointerdown=e=>{down=true;c.setPointerCapture(e.pointerId);const[a,b]=pos(e);x.beginPath();x.moveTo(a,b)};
+c.onpointermove=e=>{if(!down)return;const[a,b]=pos(e);x.lineTo(a,b);x.stroke()};
+c.onpointerup=()=>{down=false;localStorage.setItem("crm_signature_png",c.toDataURL("image/png"));renderXx();toast("Đã lưu chữ ký sẵn trên máy này.")};
+$("#sigClear").onclick=()=>{x.clearRect(0,0,c.width,c.height);localStorage.removeItem("crm_signature_png");renderXx()};
+$("#sigUpload").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{localStorage.setItem("crm_signature_png",r.result);const im=new Image();im.onload=()=>{x.clearRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height)};im.src=r.result;renderXx();toast("Đã lưu ảnh chữ ký sẵn.")};r.readAsDataURL(f)};
+})();
 $("#ghPng").onclick=()=>{
   const d=ghData(),c=document.createElement("canvas");c.width=1240;c.height=1754;const x=c.getContext("2d");
   x.fillStyle="#fff";x.fillRect(0,0,1240,1754);
