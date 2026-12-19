@@ -180,8 +180,20 @@ details p{color:var(--muted);line-height:1.55}
   .brand b{font-size:16px}.actions #addOrderBtn{font-size:13px;padding:8px 10px}
   .kpi .value{font-size:18px}.kpi .hint{display:none}.kpi{min-height:92px}
 }
+
+/* Báo giá điện thoại: nút rõ như hệ cũ, giấy tự co vừa màn hình không xê dịch */
+.quote-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.quote-actions .btn{white-space:nowrap}
+#bgPreview,#xxPreview,#bhPreview,#ghPreview{overflow:hidden}
+.paper-fit{transform-origin:top left}
+@media(max-width:700px){
+  .quote-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .quote-actions .btn{width:100%;min-height:44px;padding:9px 6px;font-size:13.5px}
+  .quote-actions #bgPdf{grid-column:1/-1;font-size:15px}
+  #quotePreviewCard{padding:10px;overflow:hidden}
+}
 </style>
-</head>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script></head>
 <body class="dark">
 <header class="top"><div class="topin">
   <div class="brand"><div class="logo">TĐ</div><div><b>OrderPro</b><small id="sourceLabel">CRM 2027 chuẩn hoá · dữ liệu mẫu</small></div></div>
@@ -354,7 +366,7 @@ details p{color:var(--muted);line-height:1.55}
       <div style="margin-top:16px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn primary" id="bgSave">☁ Lưu lên CRM 2027</button><button class="btn" id="bgCopyZalo">📋 Copy Zalo</button><button class="btn" id="bgToOrder">Khách chốt → Tạo đơn bán</button></div>
       <div class="preview" id="bgZalo" style="margin-top:14px;white-space:pre-wrap"></div>
     </article>
-    <article class="card" id="quotePreviewCard" style="display:none"><div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px"><button class="btn primary" id="bgPrint">🖨 In / Lưu PDF</button><button class="btn" id="bgBackForm">✏ Sửa nhập liệu</button><button class="btn" id="deposit1" style="display:none">Đợt 1 — Tạm ứng</button><button class="btn" id="deposit2" style="display:none">Đợt 2 — Thanh toán nốt</button></div><div id="bgPreview"></div></article>
+    <article class="card" id="quotePreviewCard" style="display:none"><div class="quote-actions"><button class="btn primary" id="bgPdf">⬇ Lưu dưới dạng PDF</button><button class="btn" id="bgPrint">🖨 In</button><button class="btn" id="bgWord">📄 Xuất Word</button><button class="btn" id="bgHtml">⬇ Tải HTML</button><button class="btn" id="bgBackForm">✏ Sửa</button><button class="btn" id="deposit1" style="display:none">Đợt 1 — Tạm ứng</button><button class="btn" id="deposit2" style="display:none">Đợt 2 — Thanh toán nốt</button></div><div id="bgPreview"></div></article>
     <div id="quoteHistoryCard" style="display:none">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px"><button class="btn primary" onclick="setQuoteTab('form')">⚙ Nhập liệu mới</button><button class="btn" style="background:#16a34a;color:#fff" onclick="moduleLoaded.quotes=false;loadModule('quotes')">🔄 Tải lịch sử</button></div>
       <input id="quoteSearch" type="text" placeholder="🔍 Tìm theo tên khách hoặc số điện thoại..." style="width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);margin-bottom:12px">
@@ -1134,10 +1146,10 @@ function printExact(title,bodyHtml,pageSize){
   const w=window.open("","_blank");if(!w)return toast("Trình duyệt đang chặn cửa sổ in, Tuấn cho phép mở cửa sổ mới nhé.");
   const size=pageSize||"A4";
   w.document.write(`<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>${esc(title)}</title><style>
-  @page{size:${size};margin:8mm}
+  @page{size:${size};margin:0}
   *{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
-  body{font-family:"Be Vietnam Pro",Arial,sans-serif;color:#111;margin:0;background:#fff}
-  .printdoc{width:100%}.printdoc>div{width:100%!important;max-width:none!important;min-width:0!important;box-shadow:none!important}
+  html,body{height:auto}body{font-family:"Be Vietnam Pro",Arial,sans-serif;color:#111;margin:0;background:#fff}
+  .printdoc{width:100%;page-break-after:avoid;break-after:avoid}.printdoc>div{width:100%!important;max-width:none!important;min-width:0!important;box-shadow:none!important}
   button{display:none!important}table{page-break-inside:auto}tr{page-break-inside:avoid}
   </style></head><body><div class="printdoc">${bodyHtml}</div><script>window.onload=()=>setTimeout(()=>window.print(),250)<\/script></body></html>`);
   w.document.close();
@@ -1311,7 +1323,7 @@ function ghHtml(d){
   <div style="text-align:center;padding:18px"><b style="font-size:21px">ĐÈN LED – <span style="color:#d92323">${esc(d.note)}</span></b><div><b>XIN TRÂN TRỌNG CẢM ƠN !!!</b></div></div>
   <div style="background:#d92323;color:#fff;text-align:center;font-weight:800;padding:8px">THANHDATLED.COM — 0986.474.671</div></div>`;
 }
-function renderGh(){$("#ghPreview").innerHTML=ghHtml(ghData())}
+function renderGh(){$("#ghPreview").innerHTML=ghHtml(ghData());requestAnimationFrame(()=>fitPaper($("#ghPreview")))}
 ["ghKh","ghSdt","ghDiaChi","ghShipper","ghNote","ghNoiDung"].forEach(id=>$("#"+id).oninput=renderGh);
 renderGh();
 const _ghSave=$("#ghSave").onclick;
@@ -1362,7 +1374,7 @@ function bhHtml(d){
 function renderBh(){
   const ngay=$("#bhNgay").value||new Date().toISOString().slice(0,10),thang=num($("#bhThang").value)||24;
   const het=new Date(ngay);het.setMonth(het.getMonth()+thang);
-  $("#bhPreview").innerHTML=bhHtml();
+  $("#bhPreview").innerHTML=bhHtml();requestAnimationFrame(()=>fitPaper($("#bhPreview")));
 }
 ["bhKh","bhSdt","bhSp","bhSl","bhThang","bhNgay"].forEach(id=>$("#"+id).oninput=renderBh);renderBh();
 
@@ -1468,7 +1480,7 @@ ${t.items.map((i,x)=>`${x+1}. ${i.ten}
   if(quoteTab==="xk")html=xkHtml(d,t);
   if(quoteTab==="contract")html=contractHtml(d,t);
   if(quoteTab==="deposit")html=depositHtml(d,t);
-  $("#bgPreview").innerHTML=html;
+  $("#bgPreview").innerHTML=html;requestAnimationFrame(()=>fitPaper($("#bgPreview")));
 }
 function renderQuoteHistory(){const q=($("#quoteSearch")?.value||"").toLowerCase(),rows=(window._quoteRows||[]).filter(r=>!q||String(r.khachHang||"").toLowerCase().includes(q)||String(r.sdt||"").includes(q));
 $("#quoteCards").innerHTML=rows.map(r=>{const i=window._quoteRows.indexOf(r);return `<article class="card" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;gap:12px"><b>📋 ${esc(r.khachHang||"—")}</b><span>${esc(String(r.ngayKy||r.timestamp||"").slice(0,10))}</span></div><div style="color:var(--muted);margin:6px 0">HĐ: ${esc(r.soHopDong||"—")} | SĐT: ${esc(r.sdt||"—")}</div><b style="color:#22c55e">💰 ${fmtVND(num(r.tongTien))}</b><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px"><button class="btn" onclick="openQuoteHistory(${i},'edit')">✏ Sửa</button><button class="btn" onclick="openQuoteHistory(${i},'copy')">📋 Nhân bản</button><button class="btn" style="color:#f87171" onclick="deleteQuoteHistory(${i})">🗑 Xoá</button></div></article>`}).join("")||'<div class="empty"><b>Chưa có báo giá</b></div>'}
@@ -1487,10 +1499,58 @@ $("#quoteSearch").oninput=renderQuoteHistory;
 $("#bgBackForm").onclick=()=>setQuoteTab("form");
 $("#deposit1").onclick=()=>{depositDot=1;renderBg()};$("#deposit2").onclick=()=>{depositDot=2;renderBg()};
 $("#bgPrint").onclick=()=>printExact({quote:"BÁO GIÁ SẢN PHẨM",xk:"PHIẾU XUẤT KHO",contract:"HỢP ĐỒNG MUA BÁN",deposit:depositDot===1?"PHIẾU TẠM ỨNG ĐỢT 1":"PHIẾU THANH TOÁN ĐỢT 2"}[quoteTab]||"BÁO GIÁ",$("#bgPreview").innerHTML);
+$("#bgPdf").onclick=saveQuotePdf;
+$("#bgWord").onclick=()=>downloadBlob(new Blob(["\ufeff"+paperStandaloneHtml()],{type:"application/msword"}),quoteFileName("doc"));
+$("#bgHtml").onclick=()=>downloadBlob(new Blob([paperStandaloneHtml()],{type:"text/html;charset=utf-8"}),quoteFileName("html"));
 $("#bgCopyZalo").onclick=async()=>{renderBg();await navigator.clipboard.writeText($("#bgZalo").textContent);toast("Đã copy nội dung Zalo.")};
 (function(){const d=new Date(),code=String(d.getDate()).padStart(2,"0")+String(d.getMonth()+1).padStart(2,"0")+String(d.getFullYear()).slice(-2);$("#bgSo").value="HDTDL-"+code;$("#bgSoPhieuXuat").value="PXK-"+code;$("#bgNgayKy").value=d.toISOString().slice(0,10);$("#bgNgayXuat").value=d.toISOString().slice(0,10)})();
 ["bgKh","bgMst","bgSdt","bgDiaChi","bgLienHe","bgNhanVien","bgDaiDien","bgChucVu","bgStk","bgNganHang","bgSo","bgNgayKy","bgGiaoNgay","bgBaoHanh","bgItems","bgVat","bgDiscount","bgTamUngPct","bgSoPhieuXuat","bgNgayXuat","bgKho","bgDiaDiemGiao","bgNguoiGiao","bgPhuongTien","bgNguoiNhan","bgThuKho","bgGhiChuXuat"].forEach(id=>{const el=$("#"+id);if(el)el.oninput=renderBg});try{renderBg()}catch(e){console.error(e)}
 
+
+function fitPaper(container){
+  const paper=container&&container.firstElementChild;if(!paper)return;
+  paper.classList.add("paper-fit");paper.style.transform="none";container.style.height="auto";
+  const natural=Math.max(paper.scrollWidth,paper.offsetWidth,680),avail=container.clientWidth||natural;
+  const scale=Math.min(1,avail/natural);
+  paper.style.width=natural+"px";paper.style.transform=`scale(${scale})`;
+  container.style.height=(paper.offsetHeight*scale)+"px";
+}
+function fitAllPapers(){["bgPreview","xxPreview","bhPreview","ghPreview"].forEach(id=>fitPaper(document.getElementById(id)))}
+window.addEventListener("resize",()=>setTimeout(fitAllPapers,80));
+function quoteFileName(ext){const d=quoteData(),name={quote:"BaoGia",xk:"PhieuXuatKho",contract:"HopDong",deposit:depositDot===1?"TamUngDot1":"ThanhToanDot2"}[quoteTab]||"BaoGia";return `${name}_${(d.so||"TDL").replace(/[^\w-]+/g,"-")}.${ext}`}
+function downloadBlob(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function paperStandaloneHtml(){
+  return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>${esc(quoteFileName("html"))}</title><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0;background:#fff;font-family:"Be Vietnam Pro",Arial,sans-serif}.paper{width:794px;margin:auto}.paper>div{width:100%!important;min-width:0!important;box-shadow:none!important}@page{size:A4;margin:8mm}</style></head><body><div class="paper">${$("#bgPreview").innerHTML}</div></body></html>`;
+}
+async function saveQuotePdf(){
+  const btn=$("#bgPdf");btn.disabled=true;const old=btn.textContent;btn.textContent="⏳ Đang tạo PDF…";
+  try{
+    if(!window.html2canvas||!window.jspdf)throw new Error("Chưa tải được thư viện PDF, Tuấn kiểm tra mạng rồi bấm lại.");
+    const clone=$("#bgPreview").firstElementChild.cloneNode(true);
+    clone.style.cssText+=";width:794px;min-width:794px;max-width:794px;transform:none;margin:0";
+    const holder=document.createElement("div");holder.style.cssText="position:fixed;left:-10000px;top:0;width:794px;background:#fff;z-index:-1";holder.appendChild(clone);document.body.appendChild(holder);
+    await document.fonts.ready;await new Promise(r=>setTimeout(r,250));
+    const canvas=await html2canvas(clone,{scale:2,useCORS:true,backgroundColor:"#ffffff",logging:false});
+    holder.remove();
+    const pdf=new window.jspdf.jsPDF({unit:"mm",format:"a4",orientation:"portrait"});
+    const pageW=210,pageH=297,margin=8,imgW=pageW-margin*2,imgH=canvas.height*imgW/canvas.width;
+    if(imgH<=pageH-margin*2){
+      pdf.addImage(canvas.toDataURL("image/jpeg",.96),"JPEG",margin,margin,imgW,imgH);
+    }else{
+      let rendered=0,page=0;
+      while(rendered<canvas.height){
+        const sliceH=Math.min(canvas.height-rendered,Math.floor(canvas.width*(pageH-margin*2)/imgW));
+        const part=document.createElement("canvas");part.width=canvas.width;part.height=sliceH;
+        part.getContext("2d").drawImage(canvas,0,rendered,canvas.width,sliceH,0,0,canvas.width,sliceH);
+        if(page)pdf.addPage();
+        pdf.addImage(part.toDataURL("image/jpeg",.96),"JPEG",margin,margin,imgW,sliceH*imgW/canvas.width);
+        rendered+=sliceH;page++;
+      }
+    }
+    pdf.save(quoteFileName("pdf"));toast("Đã lưu PDF, Tuấn kiểm tra thư mục Tải xuống nhé.");
+  }catch(e){toast("Chưa tạo được PDF: "+e.message)}
+  btn.disabled=false;btn.textContent=old;
+}
 function certHtml(){
   const specs=[["Công suất tiêu thụ","xxSpec1"],["Điện áp hoạt động","xxSpec2"],["Quang thông (Lumen)","xxSpec3"],["Nhiệt độ màu (CCT)","xxSpec4"],["Chỉ số hoàn màu (CRI)","xxSpec5"],["Cấp bảo vệ (IP/IK)","xxSpec6"],["Nguồn / Chip LED","xxSpec7"]];
   const ngay=$("#xxNgay").value||new Date().toISOString().slice(0,10),d=new Date(ngay+"T00:00:00");
@@ -1513,7 +1573,7 @@ function certHtml(){
     <div style="width:42%"><i>${ngayText}</i><br><b>ĐẠI DIỆN THÀNH ĐẠT LED</b></div>${sigImg}${stamp}
   </div></div>`;
 }
-function renderXx(){$("#xxPreview").innerHTML=certHtml()}
+function renderXx(){$("#xxPreview").innerHTML=certHtml();requestAnimationFrame(()=>fitPaper($("#xxPreview")))}
 ["xxKh","xxSdt","xxSp","xxMa","xxSl","xxDon","xxDuAn","xxSpec1","xxSpec2","xxSpec3","xxSpec4","xxSpec5","xxSpec6","xxSpec7","xxNgay","xxStamp"].forEach(id=>$("#"+id).oninput=renderXx);
 $("#xxNgay").value=new Date().toISOString().slice(0,10);renderXx();
 (function(){const c=$("#sigPad"),x=c.getContext("2d");if(!x)return;x.lineWidth=3;x.lineCap="round";x.strokeStyle="#17365d";let down=false;
