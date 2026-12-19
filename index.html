@@ -62,7 +62,7 @@ body.dark{--bg:#090f1d;--card:#101827;--text:#eef2ff;--muted:#94a3b8;--line:#1f2
   .actions{flex-direction:column;align-items:stretch;justify-content:flex-start}
   .actions .btn{text-align:left}.pill{justify-content:center}
   .wrap{max-width:none;margin-left:218px;padding:22px 26px 80px}
-  .tabs{position:fixed;left:0;top:252px;width:218px;flex-direction:column;overflow:visible;padding:0 14px;z-index:31}
+  .tabs{position:fixed;left:0;top:238px;bottom:0;width:218px;flex-direction:column;overflow:auto;padding:0 14px 18px;z-index:31}
   .tab{border:0;background:transparent;text-align:left;border-radius:10px;padding:11px 12px}
   .tab.active{background:#1d2b4d;color:#fff}
 }
@@ -86,6 +86,17 @@ body.dark{--bg:#090f1d;--card:#101827;--text:#eef2ff;--muted:#94a3b8;--line:#1f2
     <button class="tab active" data-view="overview">📊 Dashboard</button>
     <button class="tab" data-view="sales">🧾 Bán hàng</button>
     <button class="tab" data-view="imports">📦 Nhập hàng</button>
+    <button class="tab" data-view="all">🗂️ Tất cả đơn</button>
+    <button class="tab" data-view="customers">👥 Khách hàng</button>
+    <button class="tab" data-view="care">🔔 Chăm sóc KH</button>
+    <button class="tab" data-view="quotes">🧾 Báo giá</button>
+    <button class="tab" data-view="factory">🏭 Xuất xưởng</button>
+    <button class="tab" data-view="warranty">🛡️ Bảo hành</button>
+    <button class="tab" data-view="labels">🏷️ Tem bạc</button>
+    <button class="tab" data-view="lighting">🧮 Tính đèn</button>
+    <button class="tab" data-view="delivery">🚚 Phiếu giao hàng</button>
+    <button class="tab" data-view="lookup">🔍 Tra cứu</button>
+    <button class="tab" data-view="price">💲 Tra cứu giá</button>
     <button class="tab" data-view="debt">💳 Công nợ</button>
     <button class="tab" data-view="quality">⚠️ Dữ liệu cần bổ sung</button>
     <button class="tab" data-view="standard">📘 Chuẩn CRM &amp; hướng dẫn</button>
@@ -149,7 +160,7 @@ body.dark{--bg:#090f1d;--card:#101827;--text:#eef2ff;--muted:#94a3b8;--line:#1f2
   <div class="view" id="view-sales">
     <div class="head"><div><h1>Đơn bán</h1><div class="sub">Chuẩn: “Hoàn thành” là xong việc giao hàng, không tự hiểu là khách đã trả đủ.</div></div></div>
     <div class="toolbar"><input type="search" id="salesSearch" placeholder="Tìm mã đơn, khách, sản phẩm, trạng thái…"><span class="muted small" id="salesCount"></span></div>
-    <div class="tablewrap"><table><thead><tr><th>Ngày</th><th>Mã / Sản phẩm</th><th>Khách</th><th class="num">Doanh thu</th><th class="num">Đã thu</th><th class="num">Còn nợ</th><th>Thanh toán</th></tr></thead><tbody id="salesBody"></tbody></table></div>
+    <div class="tablewrap"><table><thead><tr><th>Ngày</th><th>Mã / Sản phẩm</th><th>Khách</th><th class="num">Doanh thu</th><th class="num">Đã thu</th><th class="num">Còn nợ</th><th>Thanh toán</th><th>Thao tác</th></tr></thead><tbody id="salesBody"></tbody></table></div>
     <p class="small muted">Ghi chú: cột “Đã thu” lấy từ trường đã thu thực tế; nếu chưa ghi, hệ tạm lấy tiền cọc và đánh dấu cần bổ sung.</p>
   </div>
 
@@ -157,8 +168,92 @@ body.dark{--bg:#090f1d;--card:#101827;--text:#eef2ff;--muted:#94a3b8;--line:#1f2
   <div class="view" id="view-imports">
     <div class="head"><div><h1>Nhập hàng</h1><div class="sub">Chuẩn: phải ghi rõ đã trả hay chưa trả NCC; ô trống được coi là “chưa rõ”, không tự tính thành nợ.</div></div></div>
     <div class="toolbar"><input type="search" id="importsSearch" placeholder="Tìm mã đơn, hàng hoá, nhà cung cấp, trạng thái…"><span class="muted small" id="importsCount"></span></div>
-    <div class="tablewrap"><table><thead><tr><th>Ngày nhập</th><th>Mã / Hàng hoá</th><th>Nhà cung cấp</th><th class="num">Tổng tiền</th><th>Đã bán?</th><th>Trả NCC</th><th>Ngày trả</th></tr></thead><tbody id="importsBody"></tbody></table></div>
+    <div class="tablewrap"><table><thead><tr><th>Ngày nhập</th><th>Mã / Hàng hoá</th><th>Nhà cung cấp</th><th class="num">Tổng tiền</th><th>Đã bán?</th><th>Trả NCC</th><th>Ngày trả</th><th>Thao tác</th></tr></thead><tbody id="importsBody"></tbody></table></div>
     <p class="small muted">Ghi chú: dòng tiền tính tiền trả NCC theo “Ngày trả”, kể cả khi đơn nhập thuộc tháng trước.</p>
+  </div>
+
+  <!-- TẤT CẢ ĐƠN -->
+  <div class="view" id="view-all">
+    <div class="head"><div><h1>Tất cả đơn</h1><div class="sub">Bán, nhập, trả hàng và chi phí trong một danh sách. Xoá là xoá mềm, có nhật ký, khôi phục được từ Sheet sao.</div></div></div>
+    <div class="toolbar"><input type="search" id="allSearch" placeholder="Tìm mã đơn, khách, NCC, sản phẩm, loại đơn…"><span class="muted small" id="allCount"></span></div>
+    <div class="tablewrap"><table><thead><tr><th>Ngày</th><th>Loại</th><th>Mã / Nội dung</th><th>Khách / NCC</th><th class="num">Số tiền</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="allBody"></tbody></table></div>
+  </div>
+
+  <!-- KHÁCH HÀNG -->
+  <div class="view" id="view-customers">
+    <div class="head"><div><h1>Khách hàng</h1><div class="sub">Tổng hợp từ đơn bán trên Sheet sao: số đơn, doanh thu, đã thu và còn nợ theo từng khách.</div></div></div>
+    <div class="toolbar"><input type="search" id="custSearch" placeholder="Tìm tên khách hoặc số điện thoại…"><span class="muted small" id="custCount"></span></div>
+    <div class="tablewrap"><table><thead><tr><th>Khách hàng</th><th>SĐT</th><th class="num">Số đơn</th><th class="num">Doanh thu</th><th class="num">Đã thu</th><th class="num">Còn nợ</th><th>Mua gần nhất</th></tr></thead><tbody id="custBody"></tbody></table></div>
+  </div>
+
+  <!-- CHĂM SÓC -->
+  <div class="view" id="view-care">
+    <div class="head"><div><h1>Chăm sóc khách hàng</h1><div class="sub">Việc chăm sóc đọc từ tab ChamSoc của Sheet sao. Bấm “Đã xử lý” để đóng việc, có ghi nhật ký.</div></div></div>
+    <article class="card"><h2>Thêm việc chăm sóc</h2><div class="secsub">Ghi việc cần gọi lại, gửi báo giá hoặc kiểm tra công trình.</div><div class="formgrid"><div class="field"><label for="csTen">Khách hàng *</label><input type="text" id="csTen" placeholder="Tên khách" value=""></div><div class="field"><label for="csSdt">Số điện thoại</label><input type="text" id="csSdt" placeholder="09…" value=""></div><div class="field"><label for="csNgay">Ngày cần làm</label><input type="date" id="csNgay" placeholder="" value=""></div><div class="field"><label for="csViec">Loại việc</label><input type="text" id="csViec" placeholder="Gọi lại / gửi báo giá" value=""></div><div class="field"><label for="csNote">Ghi chú</label><input type="text" id="csNote" placeholder="Nội dung cần chăm sóc" value=""></div></div><div style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn primary" id="csSave">Lưu việc chăm sóc</button></div></article><div style="height:14px"></div><div class="tablewrap"><table><thead><tr><th>Ngày cần làm</th><th>Khách</th><th>SĐT</th><th>Loại việc</th><th>Ghi chú</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="careBody"><tr><td colspan="7"><div class="empty"><b>Đang tải…</b></div></td></tr></tbody></table></div>
+  </div>
+
+  <!-- BÁO GIÁ -->
+  <div class="view" id="view-quotes">
+    <div class="head"><div><h1>Báo giá</h1><div class="sub">Danh sách báo giá/hợp đồng đọc từ tab BaoGia của Sheet sao.</div></div></div>
+    <article class="card"><h2>Tạo báo giá</h2><div class="secsub">Mỗi dòng hàng ghi dạng: Tên hàng | Số lượng | Đơn giá. Hệ tự tính tổng và lưu vào tab BaoGia.</div><div class="formgrid"><div class="field"><label for="bgKh">Khách hàng *</label><input type="text" id="bgKh" placeholder="Tên khách / công trình" value=""></div><div class="field"><label for="bgSdt">Số điện thoại</label><input type="text" id="bgSdt" placeholder="09…" value=""></div><div class="field"><label for="bgSo">Số báo giá / hợp đồng</label><input type="text" id="bgSo" placeholder="BG-2026-…" value=""></div></div><div class="field"><label for="bgItems">Danh sách hàng *</label><textarea id="bgItems" rows="5" style="width:100%;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:11px;padding:10px" placeholder="Đèn pha LED 200W | 10 | 1800000"></textarea><div class="hint">Mỗi dòng một mặt hàng, ngăn cách bằng dấu |</div></div><div style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn primary" id="bgSave">Lưu &amp; in báo giá</button></div></article><div style="height:14px"></div><div class="tablewrap"><table><thead><tr><th>Ngày</th><th>Số hợp đồng</th><th>Khách hàng</th><th>SĐT</th><th class="num">Tổng tiền</th><th>Ghi chú</th></tr></thead><tbody id="quoteBody"><tr><td colspan="6"><div class="empty"><b>Đang tải…</b></div></td></tr></tbody></table></div>
+  </div>
+
+  <!-- XUẤT XƯỞNG -->
+  <div class="view" id="view-factory">
+    <div class="head"><div><h1>Xuất xưởng</h1><div class="sub">Phiếu chứng nhận chất lượng xuất xưởng đọc từ tab XuatXuong của Sheet sao.</div></div></div>
+    <article class="card"><h2>Tạo phiếu xuất xưởng</h2><div class="secsub">Lưu chứng nhận chất lượng xuất xưởng vào tab XuatXuong của Sheet sao và in phiếu.</div><div class="formgrid"><div class="field"><label for="xxKh">Khách hàng *</label><input type="text" id="xxKh" placeholder="Tên khách / dự án" value=""></div><div class="field"><label for="xxSdt">Số điện thoại</label><input type="text" id="xxSdt" placeholder="09…" value=""></div><div class="field"><label for="xxSp">Sản phẩm *</label><input type="text" id="xxSp" placeholder="Tên đèn" value=""></div><div class="field"><label for="xxMa">Mã sản phẩm</label><input type="text" id="xxMa" placeholder="TDL-…" value=""></div><div class="field"><label for="xxSl">Số lượng</label><input type="text" id="xxSl" placeholder="20 bộ" value=""></div><div class="field"><label for="xxDon">Mã đơn hàng</label><input type="text" id="xxDon" placeholder="Mã đơn liên quan" value=""></div></div><div style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn primary" id="xxSave">Lưu &amp; in phiếu xuất xưởng</button></div></article><div style="height:14px"></div><div class="tablewrap"><table><thead><tr><th>Ngày cấp</th><th>Khách hàng</th><th>Sản phẩm</th><th>Mã SP</th><th>Số lượng</th><th>Mã đơn</th></tr></thead><tbody id="factoryBody"><tr><td colspan="6"><div class="empty"><b>Đang tải…</b></div></td></tr></tbody></table></div>
+  </div>
+
+
+  <!-- BẢO HÀNH -->
+  <div class="view" id="view-warranty">
+    <div class="head"><div><h1>Bảo hành</h1><div class="sub">Tạo phiếu bảo hành, lưu vào Sheet sao và in phiếu cho khách. Hệ tự tính ngày hết hạn.</div></div></div>
+    <section class="grid2e">
+      <article class="card"><h2>Tạo phiếu bảo hành</h2><div class="secsub">Điền khách, sản phẩm và thời hạn. Bấm lưu là ghi vào tab BaoHanh của Sheet sao.</div><div class="formgrid"><div class="field"><label for="bhKh">Khách hàng *</label><input type="text" id="bhKh" placeholder="Tên khách / công trình" value=""></div><div class="field"><label for="bhSdt">Số điện thoại</label><input type="text" id="bhSdt" placeholder="09…" value=""></div><div class="field"><label for="bhSp">Sản phẩm *</label><input type="text" id="bhSp" placeholder="Tên đèn / mã sản phẩm" value=""></div><div class="field"><label for="bhSl">Số lượng</label><input type="number" id="bhSl" placeholder="" value="1"></div><div class="field"><label for="bhThang">Thời hạn bảo hành (tháng)</label><input type="number" id="bhThang" placeholder="" value="24"></div><div class="field"><label for="bhNgay">Ngày cấp</label><input type="date" id="bhNgay" placeholder="" value=""></div></div><div style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn primary" id="bhSave">Lưu &amp; in phiếu bảo hành</button></div></article>
+      <article class="card"><h2>Phiếu bảo hành đã lưu</h2><div class="secsub">Mới nhất lên đầu.</div><div class="rows" id="bhList"><div class="empty"><b>Đang tải…</b></div></div></article>
+    </section>
+  </div>
+
+  <!-- TEM BẠC -->
+  <div class="view" id="view-labels">
+    <div class="head"><div><h1>Tem bạc</h1><div class="sub">Tạo tem sản phẩm đồng bộ thương hiệu Thành Đạt LED, in dán lên đèn/hộp.</div></div></div>
+    <section class="grid2e">
+      <article class="card"><h2>Nội dung tem</h2><div class="secsub">Điền tên, mã, thông số chính và số tem cần in.</div><div class="formgrid"><div class="field"><label for="temTen">Tên sản phẩm *</label><input type="text" id="temTen" placeholder="Đèn pha LED module" value=""></div><div class="field"><label for="temMa">Mã sản phẩm</label><input type="text" id="temMa" placeholder="TDL-…" value=""></div><div class="field"><label for="temThongSo">Thông số</label><input type="text" id="temThongSo" placeholder="200W · 6500K · IP66" value=""></div><div class="field"><label for="temSl">Số tem</label><input type="number" id="temSl" placeholder="" value="12"></div></div><div style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn primary" id="temMake">Tạo &amp; in tem</button></div></article>
+      <article class="card"><h2>Xem trước tem</h2><div class="secsub">Tem hiện đúng nội dung sẽ in.</div><div id="temPreview" class="tools" style="grid-template-columns:repeat(3,1fr)"></div></article>
+    </section>
+  </div>
+
+  <!-- TÍNH ĐÈN -->
+  <div class="view" id="view-lighting">
+    <div class="head"><div><h1>Tính đèn</h1><div class="sub">Ước tính số đèn theo diện tích và độ rọi mục tiêu. Kết quả để tư vấn nhanh, công trình lớn vẫn cần khảo sát thực tế.</div></div></div>
+    <section class="grid2e">
+      <article class="card"><h2>Thông số không gian</h2><div class="secsub">Ví dụ nhà xưởng 500 m², cần 300 lux, mỗi đèn 20.000 lumen.</div><div class="formgrid"><div class="field"><label for="luxDai">Chiều dài (m)</label><input type="number" id="luxDai" placeholder="" value="25"></div><div class="field"><label for="luxRong">Chiều rộng (m)</label><input type="number" id="luxRong" placeholder="" value="20"></div><div class="field"><label for="luxMucTieu">Độ rọi mục tiêu (lux)</label><input type="number" id="luxMucTieu" placeholder="" value="300"></div><div class="field"><label for="luxLumen">Quang thông mỗi đèn (lumen)</label><input type="number" id="luxLumen" placeholder="" value="20000"></div><div class="field"><label for="luxCongSuat">Công suất mỗi đèn (W)</label><input type="number" id="luxCongSuat" placeholder="" value="150"></div><div class="field"><label for="luxHeSo">Hệ số sử dụng &amp; bảo trì (0,5–0,8)</label><input type="number" id="luxHeSo" placeholder="" value="0.65"></div></div><div style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn primary" id="luxCalc">Tính số đèn</button></div></article>
+      <article class="card"><h2>Kết quả</h2><div class="secsub">Số đèn làm tròn lên để đạt độ rọi mục tiêu.</div><div class="rows" id="luxResult"><div class="empty"><b>Chưa tính</b>Điền thông số rồi bấm “Tính số đèn”.</div></div></article>
+    </section>
+  </div>
+
+  <!-- PHIẾU GIAO HÀNG -->
+  <div class="view" id="view-delivery">
+    <div class="head"><div><h1>Phiếu giao hàng</h1><div class="sub">Tạo phiếu giao, lưu vào Sheet sao và in cho khách ký nhận.</div></div></div>
+    <section class="grid2e">
+      <article class="card"><h2>Tạo phiếu giao hàng</h2><div class="secsub">Mỗi dòng hàng ghi dạng: Tên hàng | Số lượng | Đơn giá. Hệ tự tính tổng tiền.</div><div class="formgrid"><div class="field"><label for="ghKh">Khách hàng *</label><input type="text" id="ghKh" placeholder="Tên khách / công trình" value=""></div><div class="field"><label for="ghSdt">Số điện thoại</label><input type="text" id="ghSdt" placeholder="09…" value=""></div><div class="field"><label for="ghDiaChi">Địa chỉ giao</label><input type="text" id="ghDiaChi" placeholder="Địa chỉ nhận hàng" value=""></div><div class="field"><label for="ghNguoi">Người giao</label><input type="text" id="ghNguoi" placeholder="Tên nhân viên giao" value=""></div></div><div class="field"><label for="ghNoiDung">Danh sách hàng *</label><textarea id="ghNoiDung" rows="5" style="width:100%;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:11px;padding:10px" placeholder="Đèn pha LED 200W | 10 | 1800000"></textarea><div class="hint">Mỗi dòng một mặt hàng, ngăn cách bằng dấu |</div></div><div style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn primary" id="ghSave">Lưu &amp; in phiếu giao</button></div></article>
+      <article class="card"><h2>Phiếu giao đã lưu</h2><div class="secsub">Mới nhất lên đầu.</div><div class="rows" id="ghList"><div class="empty"><b>Đang tải…</b></div></div></article>
+    </section>
+  </div>
+
+  <!-- TRA CỨU -->
+  <div class="view" id="view-lookup">
+    <div class="head"><div><h1>Tra cứu</h1><div class="sub">Kiến thức bán hàng, kỹ thuật và quy trình chuẩn của Thành Đạt LED.</div></div></div>
+    <div class="toolbar"><input type="search" id="lookupSearch" placeholder="Gõ từ khoá: bảo hành, lux, driver, chống sét, công nợ…"></div>
+    <div class="check" id="lookupList"></div>
+  </div>
+
+  <!-- TRA CỨU GIÁ -->
+  <div class="view" id="view-price">
+    <div class="head"><div><h1>Tra cứu giá</h1><div class="sub">Giá bán và giá nhập gần nhất lấy từ chính dữ liệu đơn hàng trên Sheet sao.</div></div></div>
+    <div class="toolbar"><input type="search" id="priceSearch" placeholder="Tìm tên sản phẩm hoặc mã…"><span class="muted small" id="priceCount"></span></div>
+    <div class="tablewrap"><table><thead><tr><th>Sản phẩm</th><th class="num">Giá bán gần nhất</th><th class="num">Giá nhập gần nhất</th><th class="num">Số lần bán</th><th>Bán gần nhất</th></tr></thead><tbody id="priceBody"></tbody></table></div>
+    <p class="small muted">Ghi chú: đây là giá lịch sử trong đơn hàng, không phải bảng giá niêm yết. Báo giá chính thức vẫn cần Tuấn xác nhận theo số lượng và thời điểm.</p>
   </div>
 
   <!-- CÔNG NỢ -->
@@ -224,9 +319,9 @@ body.dark{--bg:#090f1d;--card:#101827;--text:#eef2ff;--muted:#94a3b8;--line:#1f2
 
   <!-- CÔNG CỤ -->
   <div class="view" id="view-tools">
-    <div class="head"><div><h1>Công cụ</h1><div class="sub">Các nút dưới mở hệ gốc trong tab mới. Bản sao này không thay đổi các công cụ đó.</div></div></div>
+    <div class="head"><div><h1>Công cụ</h1><div class="sub">Toàn bộ công cụ nằm ngay trong hệ mới này, đồng bộ một giao diện, một dữ liệu Sheet sao.</div></div></div>
     <div class="tools" id="toolGrid"></div>
-    <p class="small muted">Ghi chú bảo mật: không đưa số tài khoản thanh toán lên trang chủ bản nâng cấp. Khi đưa vào sử dụng thật cần đăng nhập/PIN phía máy chủ, không chỉ ẩn giao diện.</p>
+    <p class="small muted">Ghi chú bảo mật: không đưa số tài khoản thanh toán lên trang chủ. Khi dùng chính thức nên bật PIN phía máy chủ.</p>
   </div>
 </main>
 
@@ -371,7 +466,7 @@ function demoOrders(){
 
 let orders=demoOrders(),sourceName="dữ liệu mẫu",period="month",customRange=null;
 const hangLabel={van_chuyen:"Vận chuyển",bao_bi:"Bao bì",nhan_cong:"Nhân công",mat_bang:"Mặt bằng",marketing:"Marketing",khac:"Khác"};
-const tools=[["🧾","Báo giá","Tạo & gửi Zalo","tdl_bao_gia_hop_dong_xuat_kho_Zalo.html"],["📦","Quản lý đơn hàng","Hệ gốc","quan-ly-don-hang.html"],["🚚","Phiếu giao hàng","In phiếu giao","phieu-giao-hang.html"],["🏭","Xuất xưởng","Phiếu sản xuất","phieu-xuat-xuong.html"],["🔔","Chăm sóc KH","Nhắc chăm sóc","cham-soc.html"],["🛡️","Bảo hành","Phiếu bảo hành","bao-hanh.html"],["🏷️","Tem bạc","In tem","tem-bac.html"],["🧮","Tính đèn","Tính ánh sáng","tinh-toan-anh-sang.html"],["🔎","Tra cứu","Kiến thức & hướng dẫn","tra-cuu.html"],["💲","Tra cứu giá","Mở trang chủ hệ gốc",""]];
+const tools=[["📜","Xuất xưởng","Phiếu chứng nhận chất lượng","factory"],["🛡️","Bảo hành","Phiếu bảo hành cho khách","warranty"],["🏷️","Tem bạc","In tem sản phẩm","labels"],["🧮","Tính đèn","Tính số đèn theo lux","lighting"],["💼","Báo giá","Tạo & lưu báo giá","quotes"],["📦","Quản lý đơn hàng","Bán, nhập, trả, chi phí","all"],["🔔","Chăm sóc KH","Việc cần chăm sóc","care"],["🚚","Phiếu giao hàng","Tạo & in phiếu giao","delivery"],["🔍","Tra cứu","Kiến thức & quy trình","lookup"],["💲","Tra cứu giá","Giá bán/nhập gần nhất","price"]];
 
 function rangeFor(){
   if(customRange)return customRange;
@@ -426,7 +521,7 @@ function render(){
   $("#expenseRows").innerHTML=expList.length?`<div class="donut" style="background:conic-gradient(${expGrad})"></div>`+expList.map(([k,v],i)=>`<div class="row"><span><i class="dot" style="background:${expColors[i%expColors.length]}"></i>${esc(k)}</span><b>${fmtVND(v)}</b></div>`).join(""):'<div class="empty"><b>Chưa có chi phí trong kỳ</b>Đổi khoảng thời gian hoặc kiểm tra dữ liệu chi phí.</div>';
   const top={};s.sales.forEach(o=>{const items=productsOf(o)||[{ten:o.ten,sl:o.sl,gia:o.gia,von:o.von}];items.forEach(p=>{const k=(p.ten||o.ten||"Không tên").trim();top[k]=top[k]||{sl:0,dt:0};top[k].sl+=num(p.sl);top[k].dt+=num(p.sl)*num(p.gia)})});
   $("#topRows").innerHTML=Object.entries(top).sort((a,b)=>b[1].sl-a[1].sl).slice(0,6).map(([k,v],i)=>`<div class="row"><span>${i+1}. ${esc(k)}</span><b>${v.sl.toLocaleString("vi-VN")} · ${fmtTr(v.dt)}</b></div>`).join("")||'<div class="empty"><b>Chưa có đơn bán trong kỳ</b>Đổi khoảng thời gian để xem sản phẩm bán chạy.</div>';
-  renderMonthly(s);renderMonthlyAudit();renderSales();renderImports();renderDebt(s);renderQuality(q);
+  renderMonthly(s);renderMonthlyAudit();renderSales();renderImports();renderAllOrders();renderCustomers();renderDebt(s);renderQuality(q);
   $$("[data-help]").forEach(b=>b.onclick=()=>toast(b.dataset.help));
   $$("[data-goto]").forEach(a=>a.onclick=e=>{e.preventDefault();showView(a.dataset.goto)});
 }
@@ -466,12 +561,12 @@ function match(o,q){return !q||JSON.stringify(o).toLowerCase().includes(q.toLowe
 function renderSales(){
   const q=$("#salesSearch").value.trim(),rows=orders.map(normalize).filter(o=>o.type==="ban"&&match(o,q)).sort((a,b)=>(b._date||0)-(a._date||0));
   $("#salesCount").textContent=`${rows.length} đơn · doanh thu ${fmtTr(rows.reduce((s,o)=>s+num(o.dt),0))}`;
-  $("#salesBody").innerHTML=rows.slice(0,150).map(o=>{const c=collectedOf(o);return`<tr><td>${fmtDate(o._date)}${o._missingDate?' <span class="badge b-amber">thiếu ngày</span>':""}</td><td><b>${esc(o.ten||"—")}</b><br><span class="muted small">${esc(o.id||"")}</span></td><td>${esc(o.kh||"—")}</td><td class="num">${fmtVND(num(o.dt))}</td><td class="num">${fmtVND(c.amt)}${c.estimated?' <span class="badge b-amber">tạm tính</span>':""}</td><td class="num"><b>${fmtVND(Math.max(0,num(o.dt)-c.amt))}</b></td><td>${statusBadge(o)}</td></tr>`}).join("")||'<tr><td colspan="7"><div class="empty"><b>Không tìm thấy đơn bán</b>Thử xoá từ khoá tìm kiếm.</div></td></tr>';
+  $("#salesBody").innerHTML=rows.slice(0,150).map(o=>{const c=collectedOf(o);return`<tr><td>${fmtDate(o._date)}${o._missingDate?' <span class="badge b-amber">thiếu ngày</span>':""}</td><td><b>${esc(o.ten||"—")}</b><br><span class="muted small">${esc(o.id||"")}</span></td><td>${esc(o.kh||"—")}</td><td class="num">${fmtVND(num(o.dt))}</td><td class="num">${fmtVND(c.amt)}${c.estimated?' <span class="badge b-amber">tạm tính</span>':""}</td><td class="num"><b>${fmtVND(Math.max(0,num(o.dt)-c.amt))}</b></td><td>${statusBadge(o)}</td><td><button class="btn" data-act="thu" data-id="${esc(o.id)}">Thu tiền</button> <button class="btn" data-act="del" data-id="${esc(o.id)}">Xoá</button></td></tr>`}).join("")||'<tr><td colspan="8"><div class="empty"><b>Không tìm thấy đơn bán</b>Thử xoá từ khoá tìm kiếm.</div></td></tr>';
 }
 function renderImports(){
   const q=$("#importsSearch").value.trim(),rows=orders.map(normalize).filter(o=>o.type==="nhap"&&match(o,q)).sort((a,b)=>(b._date||0)-(a._date||0));
   $("#importsCount").textContent=`${rows.length} đơn · tổng nhập ${fmtTr(rows.reduce((s,o)=>s+num(o.total),0))}`;
-  $("#importsBody").innerHTML=rows.slice(0,150).map(o=>`<tr><td>${fmtDate(o._date)}${o._missingDate?' <span class="badge b-amber">thiếu ngày</span>':""}</td><td><b>${esc(o.ten||"—")}</b><br><span class="muted small">${esc(o.id||"")}</span></td><td>${esc(o.ncc||"—")}</td><td class="num">${fmtVND(num(o.total))}</td><td>${truthy(o.used)?'<span class="badge b-blue">Đã bán</span>':'<span class="badge b-amber">Chưa bán</span>'}</td><td>${statusBadge(o)}</td><td>${fmtDate(o._payDate)}</td></tr>`).join("")||'<tr><td colspan="7"><div class="empty"><b>Không tìm thấy đơn nhập</b>Thử xoá từ khoá tìm kiếm.</div></td></tr>';
+  $("#importsBody").innerHTML=rows.slice(0,150).map(o=>`<tr><td>${fmtDate(o._date)}${o._missingDate?' <span class="badge b-amber">thiếu ngày</span>':""}</td><td><b>${esc(o.ten||"—")}</b><br><span class="muted small">${esc(o.id||"")}</span></td><td>${esc(o.ncc||"—")}</td><td class="num">${fmtVND(num(o.total))}</td><td>${truthy(o.used)?'<span class="badge b-blue">Đã bán</span>':'<span class="badge b-amber">Chưa bán</span>'}</td><td>${statusBadge(o)}</td><td>${fmtDate(o._payDate)}</td><td><button class="btn" data-act="tra" data-id="${esc(o.id)}">Trả NCC</button> <button class="btn" data-act="del" data-id="${esc(o.id)}">Xoá</button></td></tr>`).join("")||'<tr><td colspan="8"><div class="empty"><b>Không tìm thấy đơn nhập</b>Thử xoá từ khoá tìm kiếm.</div></td></tr>';
 }
 function renderDebt(s){
   $("#debtCards").innerHTML=`
@@ -486,15 +581,74 @@ function renderDebt(s){
 function renderQuality(q){
   $("#qualityList").innerHTML=q.map(x=>`<article class="checkitem"><div class="n" style="color:${x.n?"var(--amber)":"var(--green)"}">${x.n}</div><div><b>${x.title}</b><p>${x.desc}</p><p><b>Cách sửa:</b> ${x.fix}</p></div></article>`).join("");
 }
+const typeLabel={ban:"Bán hàng",nhap:"Nhập hàng",tra:"Trả hàng",chiphi:"Chi phí"};
+function amountOf(o){return o.type==="ban"?num(o.dt):o.type==="nhap"?num(o.total):num(o.tien)}
+function renderAllOrders(){
+  const el=$("#allSearch");if(!el)return;const q=el.value.trim();
+  const rows=orders.map(normalize).filter(o=>o.tt!=="cancel"&&match(o,q)).sort((a,b)=>(b._date||0)-(a._date||0));
+  $("#allCount").textContent=`${rows.length} dòng`;
+  $("#allBody").innerHTML=rows.slice(0,200).map(o=>`<tr><td>${fmtDate(o._date)}${o._missingDate?' <span class="badge b-amber">thiếu ngày</span>':""}</td><td><span class="badge b-blue">${typeLabel[o.type]||esc(o.type||"—")}</span></td><td><b>${esc(o.ten||"—")}</b><br><span class="muted small">${esc(o.id||"")}</span></td><td>${esc(o.kh||o.ncc||"—")}</td><td class="num">${fmtVND(amountOf(o))}</td><td>${o.type==="ban"||o.type==="nhap"?statusBadge(o):esc(o.tt||"—")}</td><td><button class="btn" data-act="del" data-id="${esc(o.id)}">Xoá</button></td></tr>`).join("")||'<tr><td colspan="7"><div class="empty"><b>Không tìm thấy đơn</b>Thử xoá từ khoá tìm kiếm.</div></td></tr>';
+}
+function renderCustomers(){
+  const el=$("#custSearch");if(!el)return;const q=el.value.trim().toLowerCase(),map={};
+  orders.map(normalize).filter(o=>o.type==="ban"&&o.tt!=="cancel").forEach(o=>{
+    const k=(o.kh||"Chưa ghi khách")+"|"+(o.sdt||"");
+    map[k]=map[k]||{kh:o.kh||"Chưa ghi khách",sdt:o.sdt||"",n:0,dt:0,thu:0,last:null};
+    const c=map[k];c.n++;c.dt+=num(o.dt);c.thu+=collectedOf(o).amt;if(o._date&&(!c.last||o._date>c.last))c.last=o._date;
+  });
+  const rows=Object.values(map).filter(c=>!q||(c.kh+" "+c.sdt).toLowerCase().includes(q)).sort((a,b)=>(b.dt-b.thu)-(a.dt-a.thu));
+  $("#custCount").textContent=`${rows.length} khách · còn nợ ${fmtTr(rows.reduce((s,c)=>s+Math.max(0,c.dt-c.thu),0))}`;
+  $("#custBody").innerHTML=rows.slice(0,200).map(c=>`<tr><td><b>${esc(c.kh)}</b></td><td>${esc(c.sdt||"—")}</td><td class="num">${c.n}</td><td class="num">${fmtVND(c.dt)}</td><td class="num">${fmtVND(c.thu)}</td><td class="num"><b>${fmtVND(Math.max(0,c.dt-c.thu))}</b></td><td>${fmtDate(c.last)}</td></tr>`).join("")||'<tr><td colspan="7"><div class="empty"><b>Chưa có khách hàng</b>Đơn bán mới sẽ tự tổng hợp tại đây.</div></td></tr>';
+}
+const moduleLoaded={};
+async function loadModule(name){
+  if(moduleLoaded[name])return;moduleLoaded[name]=true;
+  try{
+    if(name==="care"){
+      const d=await callCopy("getChamSoc",{}),rows=(d.chamSoc||[]).slice().reverse();
+      $("#careBody").innerHTML=rows.map(r=>`<tr><td>${esc(String(r.ngayCanLam||"—").slice(0,10))}</td><td><b>${esc(r.ten||"—")}</b></td><td>${esc(r.sdt||"—")}</td><td>${esc(r.loaiViec||"—")}</td><td>${esc(r.ghiChu||"")}</td><td>${esc(r.trangThai||"—")}</td><td>${r.trangThai==="da_xu_ly"?"":`<button class="btn" data-act="careDone" data-id="${esc(r.id)}">Đã xử lý</button>`}</td></tr>`).join("")||'<tr><td colspan="7"><div class="empty"><b>Chưa có việc chăm sóc</b></div></td></tr>';
+    }
+    if(name==="quotes"){
+      const d=await callCopy("listBaoGia",{}),rows=(d.rows||[]).slice().reverse();
+      $("#quoteBody").innerHTML=rows.map(r=>`<tr><td>${esc(String(r.ngayKy||r.timestamp||"—").slice(0,10))}</td><td>${esc(r.soHopDong||"—")}</td><td><b>${esc(r.khachHang||"—")}</b></td><td>${esc(r.sdt||"—")}</td><td class="num">${fmtVND(num(r.tongTien))}</td><td>${esc(r.ghiChuXuat||"")}</td></tr>`).join("")||'<tr><td colspan="6"><div class="empty"><b>Chưa có báo giá</b></div></td></tr>';
+    }
+    if(name==="factory"){
+      const d=await callCopy("listXuatXuong",{}),rows=(d.rows||[]).filter(r=>!r.deleted_at);
+      $("#factoryBody").innerHTML=rows.map(r=>`<tr><td>${esc(String(r.ngayCap||"—").slice(0,10))}</td><td><b>${esc(r.khachHang||"—")}</b></td><td>${esc(r.tenSP||"—")}</td><td>${esc(r.maSP||"—")}</td><td>${esc(r.soLuong||"—")}</td><td>${esc(r.maDonHang||"—")}</td></tr>`).join("")||'<tr><td colspan="6"><div class="empty"><b>Chưa có phiếu xuất xưởng</b></div></td></tr>';
+    }
+  }catch(e){moduleLoaded[name]=false;toast("Chưa tải được mục này: "+e.message)}
+}
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;
+  const act=b.dataset.act,id=b.dataset.id,o=orders.find(x=>String(x.id)===String(id));
+  try{
+    if(act==="del"){
+      if(!confirm("Xoá mềm đơn "+id+" trên Sheet sao? Dòng vẫn còn trong Sheet để khôi phục."))return;
+      await postCopy("delete",{id});if(o)o.tt="cancel";render();toast("Đã xoá mềm đơn "+id+" trên bản sao.");
+    }else if(act==="thu"){
+      const v=prompt("Số tiền khách trả thêm cho đơn "+id+" (đồng):");if(!v)return;
+      const amt=num(v);if(amt<=0)return toast("Số tiền chưa đúng.");
+      await postCopy("thuTien",{id,soTien:amt});if(o){o.daThu=num(o.daThu)+amt;o.conlai=Math.max(0,num(o.dt)-o.daThu);o.ttThanhToan=o.conlai<=0?"da_thu_du":"mot_phan"}render();toast("Đã ghi thu tiền vào Sheet sao.");
+    }else if(act==="tra"){
+      const v=prompt("Số tiền trả nhà cung cấp cho đơn "+id+" (đồng):",o?String(num(o.total)):"");if(!v)return;
+      const amt=num(v);if(amt<=0)return toast("Số tiền chưa đúng.");
+      await postCopy("traNCC",{id,soTien:amt});if(o){o.tt_ncc="daThanh";o.ngay_tt_ncc=new Date().toISOString().slice(0,10)}render();toast("Đã ghi trả NCC vào Sheet sao.");
+    }else if(act==="careDone"){
+      await postCopy("markDone",{id});moduleLoaded.care=false;loadModule("care");toast("Đã đóng việc chăm sóc.");
+    }
+  }catch(ex){toast("Chưa xử lý được: "+ex.message)}
+});
 function showView(name){
   $$(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));
   $$(".tab").forEach(t=>t.classList.toggle("active",t.dataset.view===name));
+  if(["care","quotes","factory"].includes(name))loadModule(name);
+  if(["warranty","delivery"].includes(name))refreshModuleList(name);
   window.scrollTo({top:0,behavior:"smooth"});
 }
 $$(".tab").forEach(t=>t.onclick=()=>showView(t.dataset.view));
 $$("#periodFilters .chip").forEach(c=>c.onclick=()=>{period=c.dataset.period;customRange=null;$$("#periodFilters .chip").forEach(x=>x.classList.toggle("active",x===c));render()});
 $("#applyRange").onclick=()=>{const a=parseDate($("#fromDate").value),b=parseDate($("#toDate").value);if(!a||!b)return toast("Tuấn chọn đủ ngày bắt đầu và ngày kết thúc nhé.");b.setHours(23,59,59,999);customRange={start:a,end:b};$$("#periodFilters .chip").forEach(x=>x.classList.remove("active"));render()};
-$("#salesSearch").oninput=renderSales;$("#importsSearch").oninput=renderImports;
+$("#salesSearch").oninput=renderSales;$("#importsSearch").oninput=renderImports;$("#allSearch").oninput=renderAllOrders;$("#custSearch").oninput=renderCustomers;
 $("#fontBtn").onclick=()=>document.body.classList.toggle("large");
 $("#themeBtn").onclick=()=>document.body.classList.toggle("dark");
 $$("[data-open-help]").forEach(b=>b.onclick=()=>$("#helpModal").classList.add("open"));
@@ -688,6 +842,142 @@ $("#enableWriteBtn").onclick=async()=>{
   }catch(ex){$("#writeStatus").textContent="Chưa bật được ghi: "+ex.message}
 };
 $("#clearLocalBtn").onclick=()=>{const local=loadLocalOrders();saveLocalOrders([]);orders=orders.filter(o=>!o._local);render();toast(`Đã xoá ${local.length} đơn lưu thử trên máy này.`)};
+
+/* ===== Module chuyên nghiệp đồng bộ: bảo hành, tem, tính đèn, giao hàng, tra cứu ===== */
+function printSlip(title, bodyHtml){
+  const w=window.open("","_blank");if(!w)return toast("Trình duyệt đang chặn cửa sổ in, Tuấn cho phép mở cửa sổ mới nhé.");
+  w.document.write(`<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font-family:Arial,sans-serif;color:#111;margin:36px}h1{text-align:center;font-size:22px}.brand{text-align:center;font-weight:800;color:#b45309;letter-spacing:.04em}.sub{text-align:center;color:#555;margin-bottom:22px}table{width:100%;border-collapse:collapse;margin:16px 0}th,td{border:1px solid #bbb;padding:9px;text-align:left}th{background:#f3f4f6}.num{text-align:right}.sign{display:flex;justify-content:space-between;margin-top:44px;text-align:center}.sign div{width:42%}.labels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.label{border:1.5px solid #999;border-radius:10px;padding:12px;text-align:center}.label b{color:#b45309}</style></head><body><div class="brand">THÀNH ĐẠT LED · TDL</div><div class="sub">938 Quang Trung, Yên Nghĩa, Hà Nội · Hotline/Zalo: 0986474671</div><h1>${esc(title)}</h1>${bodyHtml}<script>window.onload=()=>window.print()<\/script></body></html>`);
+  w.document.close();
+}
+function parseItems(text){
+  return String(text||"").split("\n").map(x=>x.trim()).filter(Boolean).map(line=>{
+    const a=line.split("|").map(x=>x.trim());
+    return {ten:a[0]||"",sl:num(a[1])||1,gia:num(a[2])};
+  }).filter(x=>x.ten);
+}
+function itemsTable(items){
+  const total=items.reduce((s,x)=>s+x.sl*x.gia,0);
+  return {total,html:`<table><thead><tr><th>Sản phẩm</th><th class="num">Số lượng</th><th class="num">Đơn giá</th><th class="num">Thành tiền</th></tr></thead><tbody>${items.map(x=>`<tr><td>${esc(x.ten)}</td><td class="num">${x.sl}</td><td class="num">${fmtVND(x.gia)}</td><td class="num">${fmtVND(x.sl*x.gia)}</td></tr>`).join("")}<tr><td colspan="3"><b>Tổng cộng</b></td><td class="num"><b>${fmtVND(total)}</b></td></tr></tbody></table>`};
+}
+async function refreshModuleList(name){
+  try{
+    if(name==="warranty"){
+      const d=await callCopy("listBaoHanh",{}),rows=(d.rows||[]).filter(r=>!r.deleted_at).slice(0,30);
+      $("#bhList").innerHTML=rows.map(r=>`<div class="row"><span><b>${esc(r.khachHang||"—")}</b><br>${esc(r.tenSP||"")} · hết hạn ${esc(String(r.ngayHetHan||"—").slice(0,10))}</span><b>${esc(r.id||"")}</b></div>`).join("")||'<div class="empty"><b>Chưa có phiếu bảo hành</b>Tạo phiếu đầu tiên ở biểu mẫu bên cạnh.</div>';
+    }
+    if(name==="delivery"){
+      const d=await callCopy("listGiaoHang",{}),rows=(d.rows||[]).filter(r=>!r.deleted_at).slice(0,30);
+      $("#ghList").innerHTML=rows.map(r=>`<div class="row"><span><b>${esc(r.khachHang||"—")}</b><br>${esc(String(r.ngayGiao||"").slice(0,10))} · ${esc(r.diaChi||"")}</span><b>${fmtVND(num(r.tongTien))}</b></div>`).join("")||'<div class="empty"><b>Chưa có phiếu giao hàng</b>Tạo phiếu đầu tiên ở biểu mẫu bên cạnh.</div>';
+    }
+  }catch(e){toast("Chưa tải được danh sách: "+e.message)}
+}
+$("#bhSave").onclick=async()=>{
+  const kh=$("#bhKh").value.trim(),sp=$("#bhSp").value.trim();
+  if(!kh||!sp)return toast("Tuấn điền khách hàng và sản phẩm trước nhé.");
+  const ngay=$("#bhNgay").value||new Date().toISOString().slice(0,10),thang=num($("#bhThang").value)||24;
+  const het=new Date(ngay);het.setMonth(het.getMonth()+thang);
+  const data={khachHang:kh,sdt:$("#bhSdt").value.trim(),tenSP:sp,soLuong:num($("#bhSl").value)||1,thoiHanThang:thang,ngayCap:ngay,ngayHetHan:het.toISOString().slice(0,10)};
+  try{
+    const out=await postCopy("saveBaoHanh",data);refreshModuleList("warranty");
+    printSlip("PHIẾU BẢO HÀNH",`<table><tbody><tr><th>Khách hàng</th><td>${esc(kh)}</td><th>Số điện thoại</th><td>${esc(data.sdt)}</td></tr><tr><th>Sản phẩm</th><td>${esc(sp)}</td><th>Số lượng</th><td>${data.soLuong}</td></tr><tr><th>Ngày cấp</th><td>${ngay}</td><th>Hết hạn</th><td>${data.ngayHetHan}</td></tr><tr><th>Mã phiếu</th><td colspan="3">${esc(out.id||"")}</td></tr></tbody></table><p>Bảo hành theo điều kiện của Thành Đạt LED. Vui lòng giữ phiếu này khi yêu cầu bảo hành.</p><div class="sign"><div>Khách hàng<br><br><br>……………</div><div>Thành Đạt LED<br><br><br>……………</div></div>`);
+    toast("Đã lưu phiếu bảo hành vào Sheet sao.");
+  }catch(e){toast("Chưa lưu được bảo hành: "+e.message)}
+};
+function renderTem(){
+  const ten=$("#temTen").value.trim()||"Tên sản phẩm",ma=$("#temMa").value.trim(),ts=$("#temThongSo").value.trim();
+  const n=Math.min(60,Math.max(1,num($("#temSl").value)||12));
+  const one=`<div class="tool" style="cursor:default"><span style="font-size:15px;margin:0">THÀNH ĐẠT LED</span><b>${esc(ten)}</b><small>${esc(ma)}${ma&&ts?" · ":""}${esc(ts)}<br>Hotline/Zalo: 0986474671</small></div>`;
+  $("#temPreview").innerHTML=one.repeat(Math.min(6,n));return {ten,ma,ts,n};
+}
+["temTen","temMa","temThongSo","temSl"].forEach(id=>$("#"+id).oninput=renderTem);
+$("#temMake").onclick=()=>{
+  const t=renderTem();
+  if(!$("#temTen").value.trim())return toast("Tuấn điền tên sản phẩm trước nhé.");
+  const label=`<div class="label"><b>THÀNH ĐẠT LED · TDL</b><div>${esc(t.ten)}</div><div>${esc(t.ma)}${t.ma&&t.ts?" · ":""}${esc(t.ts)}</div><div>Hotline/Zalo: 0986474671</div></div>`;
+  printSlip("TEM SẢN PHẨM",`<div class="labels">${label.repeat(t.n)}</div>`);
+};
+$("#luxCalc").onclick=()=>{
+  const area=num($("#luxDai").value)*num($("#luxRong").value),lux=num($("#luxMucTieu").value),lm=num($("#luxLumen").value),w=num($("#luxCongSuat").value),k=num($("#luxHeSo").value)||0.65;
+  if(area<=0||lux<=0||lm<=0)return toast("Tuấn kiểm tra diện tích, độ rọi và quang thông nhé.");
+  const qty=Math.ceil(area*lux/(lm*k));
+  $("#luxResult").innerHTML=[["Diện tích",area.toLocaleString("vi-VN")+" m²"],["Độ rọi mục tiêu",lux.toLocaleString("vi-VN")+" lux"],["Số đèn cần lắp",qty+" đèn"],["Tổng công suất",(qty*w).toLocaleString("vi-VN")+" W"],["Mật độ công suất",(qty*w/area).toLocaleString("vi-VN",{maximumFractionDigits:1})+" W/m²"]].map(([a,b])=>`<div class="row"><span>${a}</span><b>${b}</b></div>`).join("")+'<p class="small muted">Ghi chú: hệ số 0,65 là mức tham khảo. Trần cao, bụi nhà xưởng hoặc yêu cầu chống chói cần khảo sát riêng.</p>';
+};
+$("#ghSave").onclick=async()=>{
+  const kh=$("#ghKh").value.trim(),items=parseItems($("#ghNoiDung").value);
+  if(!kh||!items.length)return toast("Tuấn điền khách hàng và danh sách hàng trước nhé.");
+  const t=itemsTable(items),ngay=new Date().toISOString().slice(0,10);
+  const data={khachHang:kh,sdt:$("#ghSdt").value.trim(),diaChi:$("#ghDiaChi").value.trim(),nguoiGiao:$("#ghNguoi").value.trim(),noiDung:$("#ghNoiDung").value.trim(),tongTien:t.total,ngayGiao:ngay};
+  try{
+    const out=await postCopy("saveGiaoHang",data);refreshModuleList("delivery");
+    printSlip("PHIẾU GIAO HÀNG",`<table><tbody><tr><th>Khách hàng</th><td>${esc(kh)}</td><th>Số điện thoại</th><td>${esc(data.sdt)}</td></tr><tr><th>Địa chỉ giao</th><td colspan="3">${esc(data.diaChi)}</td></tr><tr><th>Ngày giao</th><td>${ngay}</td><th>Mã phiếu</th><td>${esc(out.id||"")}</td></tr></tbody></table>${t.html}<div class="sign"><div>Người nhận hàng<br><br><br>……………</div><div>Người giao hàng<br><br><br>${esc(data.nguoiGiao||"……………")}</div></div>`);
+    toast("Đã lưu phiếu giao hàng vào Sheet sao.");
+  }catch(e){toast("Chưa lưu được phiếu giao: "+e.message)}
+};
+$("#bgSave").onclick=async()=>{
+  const kh=$("#bgKh").value.trim(),items=parseItems($("#bgItems").value);
+  if(!kh||!items.length)return toast("Tuấn điền khách hàng và danh sách hàng báo giá trước nhé.");
+  const t=itemsTable(items),ngay=new Date().toISOString().slice(0,10);
+  const data={khachHang:kh,sdt:$("#bgSdt").value.trim(),soHopDong:$("#bgSo").value.trim()||("BG"+Date.now().toString().slice(-8)),ngayKy:ngay,tongTien:t.total,products:items};
+  try{
+    await postCopy("saveBaoGia",data);moduleLoaded.quotes=false;loadModule("quotes");
+    printSlip("BÁO GIÁ",`<table><tbody><tr><th>Khách hàng</th><td>${esc(kh)}</td><th>Số điện thoại</th><td>${esc(data.sdt)}</td></tr><tr><th>Số báo giá</th><td>${esc(data.soHopDong)}</td><th>Ngày</th><td>${ngay}</td></tr></tbody></table>${t.html}<p>Giá chưa gồm thuế và chi phí vận chuyển nếu không ghi khác. Báo giá có giá trị 07 ngày.</p><div class="sign"><div>Khách hàng<br><br><br>……………</div><div>Thành Đạt LED<br><br><br>……………</div></div>`);
+    toast("Đã lưu báo giá vào Sheet sao.");
+  }catch(e){toast("Chưa lưu được báo giá: "+e.message)}
+};
+$("#xxSave").onclick=async()=>{
+  const kh=$("#xxKh").value.trim(),sp=$("#xxSp").value.trim();
+  if(!kh||!sp)return toast("Tuấn điền khách hàng và sản phẩm trước nhé.");
+  const ngay=new Date().toISOString().slice(0,10);
+  const data={khachHang:kh,sdt:$("#xxSdt").value.trim(),tenSP:sp,maSP:$("#xxMa").value.trim(),soLuong:$("#xxSl").value.trim(),maDonHang:$("#xxDon").value.trim(),ngayCap:ngay};
+  try{
+    const out=await postCopy("saveXuatXuong",data);moduleLoaded.factory=false;loadModule("factory");
+    printSlip("GIẤY CHỨNG NHẬN CHẤT LƯỢNG XUẤT XƯỞNG",`<table><tbody><tr><th>Khách hàng</th><td>${esc(kh)}</td><th>Số điện thoại</th><td>${esc(data.sdt)}</td></tr><tr><th>Sản phẩm</th><td>${esc(sp)}</td><th>Mã sản phẩm</th><td>${esc(data.maSP)}</td></tr><tr><th>Số lượng</th><td>${esc(data.soLuong)}</td><th>Mã đơn hàng</th><td>${esc(data.maDonHang)}</td></tr><tr><th>Ngày cấp</th><td>${ngay}</td><th>Mã phiếu</th><td>${esc(out.id||"")}</td></tr></tbody></table><p>Sản phẩm đã được kiểm tra chất lượng trước khi xuất xưởng theo quy trình của Thành Đạt LED.</p><div class="sign"><div>Người nhận<br><br><br>……………</div><div>Thành Đạt LED<br><br><br>……………</div></div>`);
+    toast("Đã lưu phiếu xuất xưởng vào Sheet sao.");
+  }catch(e){toast("Chưa lưu được xuất xưởng: "+e.message)}
+};
+$("#csSave").onclick=async()=>{
+  const ten=$("#csTen").value.trim();if(!ten)return toast("Tuấn điền tên khách hàng trước nhé.");
+  try{
+    await postCopy("saveChamSoc",{ten,sdt:$("#csSdt").value.trim(),ngayCanLam:$("#csNgay").value,loaiViec:$("#csViec").value.trim(),ghiChu:$("#csNote").value.trim()});
+    moduleLoaded.care=false;loadModule("care");toast("Đã lưu việc chăm sóc vào Sheet sao.");
+  }catch(e){toast("Chưa lưu được việc chăm sóc: "+e.message)}
+};
+const faq=[
+ ["Độ rọi lux tham khảo","Văn phòng 300–500 lux, nhà xưởng cơ khí 300–500 lux, kho 100–200 lux, sân thể thao 200–500 lux tuỳ cấp thi đấu. Dùng mục Tính đèn để ước tính số đèn."],
+ ["Chọn driver/nguồn LED","Kiểm tra điện áp, dòng ra, công suất dự phòng 20–30%, chuẩn chống nước và chống sét. Không dùng nguồn sát tải tối đa liên tục."],
+ ["Bảo hành","Ghi phiếu bảo hành ngay khi giao hàng, gồm khách, sản phẩm, số lượng, ngày cấp và thời hạn. Tra lại trong mục Bảo hành."],
+ ["Công nợ khách","Đơn hoàn thành không đồng nghĩa đã thu đủ. Luôn ghi số đã thu thực tế và ngày thu để báo cáo dòng tiền đúng."],
+ ["Công nợ nhà cung cấp","Đơn nhập phải ghi rõ đã trả hay chưa trả. Ô trống là chưa rõ, hệ không tự tính thành nợ."],
+ ["Chống sét đèn ngoài trời","Đèn đường, đèn pha sân bãi nên có chống sét lan truyền, tiếp địa tốt và dây dẫn đúng tiết diện."],
+ ["Báo giá chuẩn","Báo giá ghi rõ sản phẩm, số lượng, đơn giá, thuế, vận chuyển, thời gian giao và hiệu lực báo giá."],
+ ["Xuất xưởng","Mỗi lô hàng lớn nên có phiếu xuất xưởng kèm mã đơn, số lượng và ngày cấp để truy xuất bảo hành."]
+];
+function renderLookup(){
+  const q=$("#lookupSearch").value.trim().toLowerCase();
+  const rows=faq.filter(([a,b])=>!q||(a+" "+b).toLowerCase().includes(q));
+  $("#lookupList").innerHTML=rows.map(([a,b])=>`<article class="checkitem"><div><b>${esc(a)}</b><p>${esc(b)}</p></div></article>`).join("")||'<div class="empty"><b>Chưa có nội dung khớp</b>Thử từ khoá ngắn hơn.</div>';
+}
+$("#lookupSearch").oninput=renderLookup;renderLookup();
+function renderPrice(){
+  const q=$("#priceSearch").value.trim().toLowerCase(),map={};
+  orders.map(normalize).filter(o=>o.tt!=="cancel").forEach(o=>{
+    const items=productsOf(o)||[{ten:o.ten,sl:o.sl,gia:o.gia}];
+    items.forEach(it=>{
+      const ten=(it.ten||o.ten||"").trim();if(!ten)return;
+      map[ten]=map[ten]||{ten,ban:0,nhap:0,n:0,last:null};
+      const r=map[ten];
+      if(o.type==="ban"){r.n++;const gia=num(it.gia)||(num(o.sl)?num(o.dt)/num(o.sl):0);if(gia&&(!r.last||o._date>=r.last)){r.ban=gia;r.last=o._date}}
+      if(o.type==="nhap"){const gia=num(it.gia)||(num(o.sl)?num(o.total)/num(o.sl):0);if(gia)r.nhap=gia}
+    });
+  });
+  const rows=Object.values(map).filter(r=>!q||r.ten.toLowerCase().includes(q)).sort((a,b)=>b.n-a.n);
+  $("#priceCount").textContent=`${rows.length} sản phẩm`;
+  $("#priceBody").innerHTML=rows.slice(0,200).map(r=>`<tr><td><b>${esc(r.ten)}</b></td><td class="num">${r.ban?fmtVND(r.ban):"—"}</td><td class="num">${r.nhap?fmtVND(r.nhap):"—"}</td><td class="num">${r.n}</td><td>${fmtDate(r.last)}</td></tr>`).join("")||'<tr><td colspan="5"><div class="empty"><b>Chưa có giá khớp</b>Thử tên sản phẩm ngắn hơn.</div></td></tr>';
+}
+$("#priceSearch").oninput=renderPrice;
+const _renderBase=render;
+render=function(){_renderBase();renderPrice()};
+
 mergeLocalOrders();
 {
   writeEnabled=true;
@@ -706,7 +996,8 @@ mergeLocalOrders();
     render();if(!coDem)toast(`Đã tải ${orders.length} dòng từ Sheet sao.`);
   }).catch(e=>{if(!coDem){sourceName="chưa tải được Sheet sao";render()}toast("Chưa làm mới được dữ liệu bản sao: "+e.message)});
 }
-$("#toolGrid").innerHTML=tools.map(([ic,name,sub,path])=>`<a class="tool" target="_blank" rel="noopener" href="https://quanly.thanhdatled.com/${path}"><span>${ic}</span>${name}<small>${sub}</small></a>`).join("");
+$("#toolGrid").innerHTML=tools.map(([ic,name,sub,view])=>`<a class="tool" href="#" data-tool="${view}"><span>${ic}</span>${name}<small>${sub}</small></a>`).join("");
+$$("[data-tool]").forEach(a=>a.onclick=e=>{e.preventDefault();showView(a.dataset.tool)});
 render();
 </script>
 </body>

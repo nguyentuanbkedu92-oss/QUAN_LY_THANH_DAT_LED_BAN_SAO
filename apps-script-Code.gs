@@ -25,6 +25,8 @@ var SCHEMA = {
   KhachHang: ['sdt','ten','diachi','nguoiLienHe','loaiKhach','khuVuc','nhuCauChinh','soLuong','donGia','nhanVien','soDon','tongDoanhThu','tongLoiNhuan','ngayMuaGanNhat','ngayBaoGiaGanNhat','phanLoai','updatedAt'],
   ChamSoc: ['id','sdt','ten','loaiViec','ngayCanLam','ghiChu','trangThai','createdAt','uuTien','updated_at'],
   XuatXuong: ['id','ngayCap','duAn','khachHang','sdt','maDonHang','tenSP','maSP','soLuong','p1','p2','p3','p4','p5','p6','p7','extra_json','createdAt','updatedAt','deleted_at'],
+  BaoHanh: ['id','ngayCap','khachHang','sdt','diaChi','tenSP','maSP','soLuong','thoiHanThang','ngayHetHan','ghiChu','createdAt','updatedAt','deleted_at'],
+  GiaoHang: ['id','ngayGiao','khachHang','sdt','diaChi','noiDung','tongTien','nguoiGiao','ghiChu','createdAt','updatedAt','deleted_at'],
   ThanhToan: ['id','donHangId','loai','soTien','ngay','ghiChu','created_at'],
   NhatKy: ['thoiGian','action','doiTuongId','ketQua','ghiChu']
 };
@@ -311,6 +313,30 @@ function route_(action, data) {
       return { status: 'ok', success: true, id: data.id };
     }
     case 'listXuatXuong': return { status: 'ok', success: true, rows: readAll_('XuatXuong').reverse() };
+    case 'saveChamSoc': {
+      requireText_(data.ten, 'tên khách hàng');
+      data.id = data.id || ('CS' + String(Date.now()).slice(-10));
+      data.sdt = normPhone_(data.sdt); data.trangThai = data.trangThai || 'chua_xu_ly';
+      data.createdAt = new Date().toISOString(); append_('ChamSoc', data);
+      ghiNhatKy_('saveChamSoc', data.id, 'ok', '');
+      return { status: 'ok', success: true, id: data.id };
+    }
+    case 'saveBaoHanh': {
+      requireText_(data.khachHang, 'khách hàng'); requireText_(data.tenSP, 'tên sản phẩm');
+      data.id = data.id || ('BH' + String(Date.now()).slice(-10));
+      data.sdt = normPhone_(data.sdt); data.createdAt = new Date().toISOString(); data.updatedAt = data.createdAt;
+      append_('BaoHanh', data); ghiNhatKy_('saveBaoHanh', data.id, 'ok', '');
+      return { status: 'ok', success: true, id: data.id };
+    }
+    case 'listBaoHanh': return { status: 'ok', success: true, rows: readAll_('BaoHanh').reverse() };
+    case 'saveGiaoHang': {
+      requireText_(data.khachHang, 'khách hàng'); requireText_(data.noiDung, 'nội dung giao hàng');
+      data.id = data.id || ('GH' + String(Date.now()).slice(-10));
+      data.sdt = normPhone_(data.sdt); data.createdAt = new Date().toISOString(); data.updatedAt = data.createdAt;
+      append_('GiaoHang', data); ghiNhatKy_('saveGiaoHang', data.id, 'ok', '');
+      return { status: 'ok', success: true, id: data.id };
+    }
+    case 'listGiaoHang': return { status: 'ok', success: true, rows: readAll_('GiaoHang').reverse() };
     case 'deleteXuatXuong':
       updateById_('XuatXuong', data.id, { deleted_at: new Date().toISOString() });
       return { status: 'ok', success: true, id: data.id };
@@ -337,7 +363,7 @@ function api(action, data) {
     if (pinDaDat && action !== 'ping' && action !== 'login' && !kiemTraPhien_(data.session)) {
       throw new Error('Phiên đăng nhập đã hết hạn. Đăng nhập lại bằng PIN.');
     }
-    var writeActions = ['setup','add','update','delete','thuTien','traNCC','markDone','saveBaoGia','saveXuatXuong','deleteXuatXuong'];
+    var writeActions = ['setup','add','update','delete','thuTien','traNCC','markDone','saveBaoGia','saveXuatXuong','deleteXuatXuong','saveChamSoc','saveBaoHanh','saveGiaoHang'];
     if (writeActions.indexOf(action) >= 0) {
       lock = LockService.getScriptLock();
       if (!lock.tryLock(30000)) throw new Error('Hệ đang ghi dữ liệu khác. Thử lại sau ít giây.');
