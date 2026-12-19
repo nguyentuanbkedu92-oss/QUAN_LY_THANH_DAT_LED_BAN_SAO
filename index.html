@@ -216,7 +216,7 @@ body.dark{--bg:#0a101d;--card:#111a2b;--text:#e8edf7;--muted:#93a2ba;--line:#223
   <!-- XUẤT XƯỞNG -->
   <div class="view" id="view-factory">
     <div class="head"><div><h1>Xuất xưởng</h1><div class="sub">Phiếu chứng nhận chất lượng xuất xưởng đọc từ tab XuatXuong của Sheet sao.</div></div></div>
-    <article class="card"><h2>Tạo phiếu xuất xưởng</h2><div class="secsub">Lưu chứng nhận chất lượng xuất xưởng vào tab XuatXuong của Sheet sao và in phiếu.</div><div class="formgrid"><div class="field"><label for="xxKh">Khách hàng *</label><input type="text" id="xxKh" placeholder="Tên khách / dự án" value=""></div><div class="field"><label for="xxSdt">Số điện thoại</label><input type="text" id="xxSdt" placeholder="09…" value=""></div><div class="field"><label for="xxSp">Sản phẩm *</label><input type="text" id="xxSp" placeholder="Tên đèn" value=""></div><div class="field"><label for="xxMa">Mã sản phẩm</label><input type="text" id="xxMa" placeholder="TDL-…" value=""></div><div class="field"><label for="xxSl">Số lượng</label><input type="text" id="xxSl" placeholder="20 bộ" value=""></div><div class="field"><label for="xxDon">Mã đơn hàng</label><input type="text" id="xxDon" placeholder="Mã đơn liên quan" value=""></div></div><div style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn primary" id="xxSave">Lưu &amp; in phiếu xuất xưởng</button></div></article><div style="height:14px"></div><div class="tablewrap"><table><thead><tr><th>Ngày cấp</th><th>Khách hàng</th><th>Sản phẩm</th><th>Mã SP</th><th>Số lượng</th><th>Mã đơn</th></tr></thead><tbody id="factoryBody"><tr><td colspan="6"><div class="empty"><b>Đang tải…</b></div></td></tr></tbody></table></div>
+    <article class="card"><h2>Tạo phiếu xuất xưởng</h2><div class="secsub">Đúng mẫu giấy chứng nhận cũ: dự án, khách hàng, sản phẩm, mã, số lượng và 7 thông số kỹ thuật. Lưu vào Sheet sao và in chứng nhận.</div><div class="formgrid"><div class="field"><label for="xxKh">Khách hàng *</label><input type="text" id="xxKh" placeholder="Tên khách / dự án" value=""></div><div class="field"><label for="xxSdt">Số điện thoại</label><input type="text" id="xxSdt" placeholder="09…" value=""></div><div class="field"><label for="xxSp">Sản phẩm *</label><input type="text" id="xxSp" placeholder="Tên đèn" value=""></div><div class="field"><label for="xxMa">Mã sản phẩm</label><input type="text" id="xxMa" placeholder="TDL-…" value=""></div><div class="field"><label for="xxSl">Số lượng</label><input type="text" id="xxSl" placeholder="20 bộ" value=""></div><div class="field"><label for="xxDon">Mã đơn hàng</label><input type="text" id="xxDon" placeholder="VD: DH1234567" value=""></div><div class="field"><label for="xxDuAn">Dự án</label><input type="text" id="xxDuAn" placeholder="DỰ ÁN CHIẾU SÁNG…" value=""></div><div class="field"><label for="xxSpec1">1. Công suất</label><input type="text" id="xxSpec1" placeholder="200W" value="200W"></div><div class="field"><label for="xxSpec2">2. Điện áp hoạt động</label><input type="text" id="xxSpec2" placeholder="220V/50-60Hz" value="220V/50-60Hz"></div><div class="field"><label for="xxSpec3">3. Quang thông (Lumen)</label><input type="text" id="xxSpec3" placeholder="24.000 lm" value="24.000 lm"></div><div class="field"><label for="xxSpec4">4. Nhiệt độ màu (CCT)</label><input type="text" id="xxSpec4" placeholder="4000K/6000K" value="4000K/6000K"></div><div class="field"><label for="xxSpec5">5. Chỉ số hoàn màu (CRI)</label><input type="text" id="xxSpec5" placeholder="> 85 Ra" value="> 85 Ra"></div><div class="field"><label for="xxSpec6">6. Cấp bảo vệ (IP/IK)</label><input type="text" id="xxSpec6" placeholder="IP66 / IK08" value="IP66 / IK08"></div><div class="field"><label for="xxSpec7">7. Nguồn / Chip LED</label><input type="text" id="xxSpec7" placeholder="Philips / Meanwell" value="Philips / Meanwell"></div></div><div style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn primary" id="xxSave">Lưu &amp; in phiếu xuất xưởng</button></div></article><div style="height:14px"></div><div class="tablewrap"><table><thead><tr><th>Ngày cấp</th><th>Khách hàng</th><th>Sản phẩm</th><th>Mã SP</th><th>Số lượng</th><th>Mã đơn</th></tr></thead><tbody id="factoryBody"><tr><td colspan="6"><div class="empty"><b>Đang tải…</b></div></td></tr></tbody></table></div>
   </div>
 
 
@@ -233,8 +233,8 @@ body.dark{--bg:#0a101d;--card:#111a2b;--text:#e8edf7;--muted:#93a2ba;--line:#223
   <div class="view" id="view-labels">
     <div class="head"><div><h1>Tem bạc</h1><div class="sub">Tạo tem sản phẩm đồng bộ thương hiệu Thành Đạt LED, in dán lên đèn/hộp.</div></div></div>
     <section class="grid2e">
-      <article class="card"><h2>Nội dung tem</h2><div class="secsub">Điền tên, mã, thông số chính và số tem cần in.</div><div class="formgrid"><div class="field"><label for="temTen">Tên sản phẩm *</label><input type="text" id="temTen" placeholder="Đèn pha LED module" value=""></div><div class="field"><label for="temMa">Mã sản phẩm</label><input type="text" id="temMa" placeholder="TDL-…" value=""></div><div class="field"><label for="temThongSo">Thông số</label><input type="text" id="temThongSo" placeholder="200W · 6500K · IP66" value=""></div><div class="field"><label for="temSl">Số tem</label><input type="number" id="temSl" placeholder="" value="12"></div></div><div style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn primary" id="temMake">Tạo &amp; in tem</button></div></article>
-      <article class="card"><h2>Xem trước tem</h2><div class="secsub">Tem hiện đúng nội dung sẽ in.</div><div id="temPreview" class="tools" style="grid-template-columns:repeat(3,1fr)"></div></article>
+      <article class="card"><h2>Nội dung tem</h2><div class="secsub">Đúng cấu trúc tem cũ: mã, công suất, chip/nguồn, điện áp, ánh sáng, website, hotline. Xem trước trực quan, xuất PNG hoặc in nhiều tem.</div><div class="formgrid"><div class="field"><label for="temTen">Tên sản phẩm *</label><input type="text" id="temTen" placeholder="ĐÈN PHA LED MODULE SMD 100W" value="ĐÈN PHA LED MODULE SMD 100W"></div><div class="field"><label for="temMa">Mã SP</label><input type="text" id="temMa" placeholder="TDLF-MDS100" value="TDLF-MDS100"></div><div class="field"><label for="temCongSuat">Công suất</label><input type="text" id="temCongSuat" placeholder="100W" value="100W"></div><div class="field"><label for="temChip">Chip / Nguồn</label><input type="text" id="temChip" placeholder="Bridgelux / DONE" value="Bridgelux / DONE"></div><div class="field"><label for="temDienAp">Điện áp</label><input type="text" id="temDienAp" placeholder="AC 220V - 50/60Hz" value="AC 220V - 50/60Hz"></div><div class="field"><label for="temAnhSang">Ánh sáng</label><input type="text" id="temAnhSang" placeholder="6000K" value="6000K"></div><div class="field"><label for="temWebsite">Website</label><input type="text" id="temWebsite" placeholder="thanhdatled.com" value="thanhdatled.com"></div><div class="field"><label for="temHotline">Hotline</label><input type="text" id="temHotline" placeholder="0986.474.671" value="0986.474.671"></div><div class="field"><label for="temSl">Số tem in</label><input type="number" id="temSl" placeholder="" value="12"></div></div><div style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn primary" id="temMake">Tạo &amp; in tem</button></div></article>
+      <article class="card"><h2>Xem trước tem</h2><div class="secsub">Tem hiện đúng nội dung sẽ in.</div><div id="temPreview"></div><div style="margin-top:12px"><button class="btn" id="temPng">⬇ Xuất ảnh PNG</button></div></article>
     </section>
   </div>
 
@@ -251,8 +251,8 @@ body.dark{--bg:#0a101d;--card:#111a2b;--text:#e8edf7;--muted:#93a2ba;--line:#223
   <div class="view" id="view-delivery">
     <div class="head"><div><h1>Phiếu giao hàng</h1><div class="sub">Tạo phiếu giao, lưu vào Sheet sao và in cho khách ký nhận.</div></div></div>
     <section class="grid2e">
-      <article class="card"><h2>Tạo phiếu giao hàng</h2><div class="secsub">Mỗi dòng hàng ghi dạng: Tên hàng | Số lượng | Đơn giá. Hệ tự tính tổng tiền.</div><div class="formgrid"><div class="field"><label for="ghKh">Khách hàng *</label><input type="text" id="ghKh" placeholder="Tên khách / công trình" value=""></div><div class="field"><label for="ghSdt">Số điện thoại</label><input type="text" id="ghSdt" placeholder="09…" value=""></div><div class="field"><label for="ghDiaChi">Địa chỉ giao</label><input type="text" id="ghDiaChi" placeholder="Địa chỉ nhận hàng" value=""></div><div class="field"><label for="ghNguoi">Người giao</label><input type="text" id="ghNguoi" placeholder="Tên nhân viên giao" value=""></div></div><div class="field"><label for="ghNoiDung">Danh sách hàng *</label><textarea id="ghNoiDung" rows="5" style="width:100%;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:11px;padding:10px" placeholder="Đèn pha LED 200W | 10 | 1800000"></textarea><div class="hint">Mỗi dòng một mặt hàng, ngăn cách bằng dấu |</div></div><div style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn primary" id="ghSave">Lưu &amp; in phiếu giao</button></div></article>
-      <article class="card"><h2>Phiếu giao đã lưu</h2><div class="secsub">Mới nhất lên đầu.</div><div class="rows" id="ghList"><div class="empty"><b>Đang tải…</b></div></div></article>
+      <article class="card"><h2>Tạo phiếu giao hàng</h2><div class="secsub">Đúng mẫu phiếu A5 cũ: người nhận, địa chỉ, điện thoại, ghi chú shipper, tên hàng và ghi chú phiếu. Danh sách hàng ghi dạng Tên | Số lượng | Đơn giá để hệ tính tổng.</div><div class="formgrid"><div class="field"><label for="ghKh">Khách hàng *</label><input type="text" id="ghKh" placeholder="Tên khách / công trình" value=""></div><div class="field"><label for="ghSdt">Số điện thoại</label><input type="text" id="ghSdt" placeholder="09…" value=""></div><div class="field"><label for="ghDiaChi">Địa chỉ giao</label><input type="text" id="ghDiaChi" placeholder="Địa chỉ nhận hàng" value=""></div><div class="field"><label for="ghNguoi">Người giao</label><input type="text" id="ghNguoi" placeholder="Tên nhân viên giao" value=""></div><div class="field"><label for="ghShipper">Ghi chú / hướng dẫn shipper</label><input type="text" id="ghShipper" placeholder="Xe tải cầu nhưng… Xe ở…" value=""></div><div class="field"><label for="ghNote">Ghi chú trên phiếu</label><input type="text" id="ghNote" placeholder="CẨN THẬN, HÀNG DỄ VỠ" value="CẨN THẬN, HÀNG DỄ VỠ"></div></div><div class="field"><label for="ghNoiDung">Danh sách hàng *</label><textarea id="ghNoiDung" rows="5" style="width:100%;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:11px;padding:10px" placeholder="Đèn pha LED 200W | 10 | 1800000"></textarea><div class="hint">Mỗi dòng một mặt hàng, ngăn cách bằng dấu |</div></div><div style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn primary" id="ghSave">Lưu &amp; in phiếu giao</button></div></article>
+      <article class="card"><h2>Phiếu giao đã lưu</h2><div class="secsub">Mới nhất lên đầu.</div><div id="ghPreview"></div><div style="height:14px"></div><div class="rows" id="ghList"><div class="empty"><b>Đang tải…</b></div></div></article>
     </section>
   </div>
 
@@ -992,6 +992,90 @@ function renderPrice(){
 $("#priceSearch").oninput=renderPrice;
 const _renderBase=render;
 render=function(){_renderBase();renderPrice()};
+
+
+/* ===== Mẫu trực quan theo cấu trúc cũ: tem bạc, phiếu giao A5, chứng nhận xuất xưởng ===== */
+function temData(){return{ten:$("#temTen").value.trim(),ma:$("#temMa").value.trim(),cs:$("#temCongSuat").value.trim(),chip:$("#temChip").value.trim(),da:$("#temDienAp").value.trim(),as:$("#temAnhSang").value.trim(),web:$("#temWebsite").value.trim(),hot:$("#temHotline").value.trim(),n:Math.min(60,Math.max(1,num($("#temSl").value)||12))}}
+function temHtml(t){
+  const row=(a,b)=>`<div style="display:flex;gap:14px;border-bottom:1.5px dashed #9ca3af;padding:5px 0"><b style="width:118px">${a}</b><span>${esc(b)}</span></div>`;
+  return `<div style="background:#fff;color:#111;border:1.5px solid #111;padding:16px 20px;font-family:Arial,sans-serif">
+    <div style="display:flex;justify-content:space-between"><b>THÀNH ĐẠT LED - TDL</b><i>Bừng sáng không gian</i></div>
+    <div style="text-align:center;font-weight:900;font-size:19px;border-top:3px solid #111;border-bottom:5px solid #111;padding:7px 0;margin:7px 0">${esc(t.ten||"TÊN SẢN PHẨM")}</div>
+    ${row("Mã SP:",t.ma)}${row("Công suất:",t.cs)}${row("Chip/Nguồn:",t.chip)}${row("Điện áp:",t.da)}${row("Ánh sáng:",t.as)}${row("Website:",t.web)}${row("Hotline:",t.hot)}
+    <div style="display:flex;justify-content:space-between;border-top:3px solid #111;margin-top:8px;padding-top:7px"><span>⚠ CE</span><b>Thành Đạt LED (TDL) - Việt Nam</b></div></div>`;
+}
+renderTem=function(){const t=temData();$("#temPreview").innerHTML=temHtml(t);return t};
+["temTen","temMa","temCongSuat","temChip","temDienAp","temAnhSang","temWebsite","temHotline","temSl"].forEach(id=>$("#"+id).oninput=renderTem);
+renderTem();
+$("#temMake").onclick=()=>{
+  const t=temData();if(!t.ten)return toast("Tuấn điền tên sản phẩm trước nhé.");
+  printSlip("TEM SẢN PHẨM",`<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">${temHtml(t).repeat(t.n)}</div>`);
+};
+$("#temPng").onclick=()=>{
+  const t=temData(),c=document.createElement("canvas");c.width=1240;c.height=820;const x=c.getContext("2d");
+  x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.strokeStyle="#111";x.lineWidth=4;x.strokeRect(20,20,1200,780);
+  x.fillStyle="#111";x.font="bold 34px Arial";x.fillText("THÀNH ĐẠT LED - TDL",55,80);
+  x.font="italic 30px Arial";x.textAlign="right";x.fillText("Bừng sáng không gian",1185,80);x.textAlign="left";
+  x.fillRect(55,105,1130,6);x.font="900 44px Arial";x.textAlign="center";x.fillText(t.ten,620,175);x.textAlign="left";x.fillRect(55,200,1130,10);
+  const rows=[["Mã SP:",t.ma],["Công suất:",t.cs],["Chip/Nguồn:",t.chip],["Điện áp:",t.da],["Ánh sáng:",t.as],["Website:",t.web],["Hotline:",t.hot]];
+  rows.forEach((r,i)=>{const y=275+i*62;x.font="bold 36px Arial";x.fillText(r[0],70,y);x.font="36px Arial";x.fillText(r[1],330,y);
+    x.strokeStyle="#9ca3af";x.setLineDash([8,7]);x.beginPath();x.moveTo(55,y+18);x.lineTo(1185,y+18);x.stroke();x.setLineDash([])});
+  x.fillStyle="#111";x.fillRect(55,720,1130,6);x.font="bold 30px Arial";x.fillText("⚠ CE",70,775);
+  x.textAlign="right";x.fillText("Thành Đạt LED (TDL) - Việt Nam",1185,775);
+  const a=document.createElement("a");a.download="tem-"+(t.ma||"tdl")+".png";a.href=c.toDataURL("image/png");a.click();
+};
+function ghData(){const items=parseItems($("#ghNoiDung").value);return{kh:$("#ghKh").value.trim(),sdt:$("#ghSdt").value.trim(),dc:$("#ghDiaChi").value.trim(),ship:$("#ghShipper").value.trim(),note:$("#ghNote").value.trim(),items,hang:items.map(i=>i.ten).join(", ")||"Đèn LED"}}
+function ghHtml(d){
+  return `<div style="background:#fff;color:#111;font-family:Arial,sans-serif;border:1px solid #ccc">
+  <div style="background:#d92323;color:#fff;text-align:center;font-weight:800;padding:9px">● THÀNH ĐẠT LED — PHIẾU GIAO HÀNG ●</div>
+  <div style="display:flex;gap:18px;padding:16px;border-bottom:2px solid #111"><div style="background:#d92323;color:#fff;font-weight:900;font-size:34px;padding:14px 18px;height:fit-content">TDL</div>
+  <div><div style="color:#666;font-size:12px">NGƯỜI GỬI</div><b style="color:#d92323;font-size:19px">CÔNG TY TNHH TM &amp; DV<br>THÀNH ĐẠT LED</b><div>☎ 0986.474.671</div><div style="color:#d92323">🌐 Thanhdatled.com</div></div></div>
+  <div style="text-align:center;padding:14px;border-bottom:2px solid #111"><div style="font-weight:900;font-size:27px;letter-spacing:5px">PHIẾU GIAO HÀNG</div><i style="color:#666">Vui lòng kiểm tra hàng trước khi ký nhận</i></div>
+  <div style="display:flex;border-bottom:2px solid #111"><div style="width:120px;border-right:2px solid #111;display:flex;align-items:center;justify-content:center"><u>Người nhận</u></div>
+  <div style="padding:18px"><b style="font-size:21px">${esc(d.kh||"Tên người nhận")}</b><div>${esc(d.dc)}</div><div style="margin-top:10px">☎ <b>${esc(d.sdt)}</b></div><i>${esc(d.ship)}</i></div></div>
+  <div style="display:flex;border-bottom:2px solid #111"><div style="width:120px;border-right:2px solid #111;padding:12px"><u>Tên hàng hóa</u></div><b style="padding:12px;font-size:19px">${esc(d.hang)}</b></div>
+  <div style="text-align:center;padding:18px"><b style="font-size:21px">ĐÈN LED – <span style="color:#d92323">${esc(d.note)}</span></b><div><b>XIN TRÂN TRỌNG CẢM ƠN !!!</b></div></div>
+  <div style="background:#d92323;color:#fff;text-align:center;font-weight:800;padding:8px">THANHDATLED.COM — 0986.474.671</div></div>`;
+}
+function renderGh(){$("#ghPreview").innerHTML=ghHtml(ghData())}
+["ghKh","ghSdt","ghDiaChi","ghShipper","ghNote","ghNoiDung"].forEach(id=>$("#"+id).oninput=renderGh);
+renderGh();
+const _ghSave=$("#ghSave").onclick;
+$("#ghSave").onclick=async()=>{
+  const d=ghData();if(!d.kh||!d.items.length)return toast("Tuấn điền khách hàng và danh sách hàng trước nhé.");
+  const t=itemsTable(d.items),ngay=new Date().toISOString().slice(0,10);
+  try{
+    await postCopy("saveGiaoHang",{khachHang:d.kh,sdt:d.sdt,diaChi:d.dc,nguoiGiao:$("#ghNguoi").value.trim(),noiDung:$("#ghNoiDung").value.trim()+"\n"+d.ship+"\n"+d.note,tongTien:t.total,ngayGiao:ngay});
+    refreshModuleList("delivery");
+    printSlip("PHIẾU GIAO HÀNG",ghHtml(d)+t.html);
+    toast("Đã lưu phiếu giao hàng vào Sheet sao.");
+  }catch(e){toast("Chưa lưu được phiếu giao: "+e.message)}
+};
+const _xxSave=$("#xxSave").onclick;
+$("#xxSave").onclick=async()=>{
+  const kh=$("#xxKh").value.trim(),sp=$("#xxSp").value.trim();
+  if(!kh||!sp)return toast("Tuấn điền khách hàng và sản phẩm trước nhé.");
+  const ngay=new Date().toISOString().slice(0,10);
+  const specs=[["Công suất tiêu thụ","xxSpec1"],["Điện áp hoạt động","xxSpec2"],["Quang thông (Lumen)","xxSpec3"],["Nhiệt độ màu (CCT)","xxSpec4"],["Chỉ số hoàn màu (CRI)","xxSpec5"],["Cấp bảo vệ (IP/IK)","xxSpec6"],["Nguồn / Chip LED","xxSpec7"]];
+  const data={khachHang:kh,sdt:$("#xxSdt").value.trim(),tenSP:sp,maSP:$("#xxMa").value.trim(),soLuong:$("#xxSl").value.trim(),maDonHang:$("#xxDon").value.trim(),ngayCap:ngay};
+  try{
+    const out=await postCopy("saveXuatXuong",data);moduleLoaded.factory=false;loadModule("factory");
+    const info=(a,b)=>`<tr><td style="border:none;width:150px"><b style="color:#17365d">${a}</b></td><td style="border:none;border-bottom:1px dotted #888">${esc(b)}</td></tr>`;
+    printSlip("GIẤY CHỨNG NHẬN CHẤT LƯỢNG XUẤT XƯỞNG",`
+    <div style="border:2px solid #17365d;outline:1px solid #b91c1c;outline-offset:4px;padding:28px">
+    <div style="display:flex;justify-content:space-between"><div style="font-family:Georgia,serif;font-size:44px;font-weight:900;color:#17365d">TDL</div>
+    <div style="text-align:right"><b style="color:#b91c1c;font-size:19px">CÔNG TY TNHH TM &amp; DV THÀNH ĐẠT LED</b><div>Website: www.thanhdatled.com | Hotline: 0986.474.671</div><div>Địa chỉ: Số 938 đường Quang Trung, P.Yên Nghĩa, TP Hà Nội</div></div></div>
+    <div style="text-align:center;margin:26px 0"><div style="font-family:Georgia,serif;font-size:34px;font-weight:900;color:#17365d;letter-spacing:3px">GIẤY CHỨNG NHẬN</div><b style="color:#b91c1c;font-size:20px">CHẤT LƯỢNG XUẤT XƯỞNG</b></div>
+    <table>${info("Dự án:",$("#xxDuAn").value.trim())}${info("Khách hàng:",kh)}${info("Sản phẩm:",sp)}${info("Mã sản phẩm:",data.maSP)}${info("Số lượng:",data.soLuong)}</table>
+    <table><thead><tr><th>STT</th><th>Chỉ Tiêu Kỹ Thuật</th><th>Thông Số Chi Tiết</th></tr></thead><tbody>
+    ${specs.map(([a,id],i)=>`<tr><td>${i+1}</td><td>${a}</td><td style="text-align:center"><b style="color:#17365d">${esc($("#"+id).value.trim())}</b></td></tr>`).join("")}
+    </tbody></table>
+    <p><i>* Chứng nhận sản phẩm đáp ứng các tiêu chuẩn kỹ thuật hiện hành của Thành Đạt LED.</i></p>
+    <div class="sign"><div>QUẢN LÝ CHẤT LƯỢNG<br><br><br>……………</div><div>Hà Nội, ngày ${ngay}<br><b>ĐẠI DIỆN THÀNH ĐẠT LED</b><br><br>……………</div></div>
+    <p style="text-align:right;color:#666">Mã phiếu: ${esc(out.id||"")}</p></div>`);
+    toast("Đã lưu phiếu xuất xưởng vào Sheet sao.");
+  }catch(e){toast("Chưa lưu được xuất xưởng: "+e.message)}
+};
 
 mergeLocalOrders();
 {
