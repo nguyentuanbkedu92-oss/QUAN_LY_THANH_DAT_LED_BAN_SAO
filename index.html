@@ -49,12 +49,28 @@ details{border:1px solid var(--line);background:var(--card);border-radius:13px;p
 .empty{padding:34px 18px;text-align:center;color:var(--muted)}.empty b{color:var(--text);display:block;font-size:17px;margin-bottom:5px}
 .std td:first-child{font-weight:750;white-space:nowrap}.kbd{font-family:ui-monospace,monospace;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
 @media(max-width:940px){.grid4{grid-template-columns:repeat(2,1fr)}.grid3,.grid2,.grid2e{grid-template-columns:1fr}.tools{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:580px){.wrap{padding:15px 12px 70px}.topin{padding:10px 12px}.brand small,.pill{display:none}.actions .btn{padding:8px 10px}.grid4{grid-template-columns:1fr 1fr;gap:9px}.card{padding:14px}.kpi .value{font-size:23px}h1{font-size:24px}.tools{grid-template-columns:repeat(2,1fr)}.pair i{width:12px}.bars{gap:7px}}
+@media(max-width:580px){.wrap{padding:15px 12px 70px}.topin{padding:10px 12px}.brand small,.pill{display:none}.actions .btn{padding:8px 10px}.grid4{grid-template-columns:1fr 1fr;gap:9px}.card{padding:14px}.kpi .value{font-size:23px}h1{font-size:24px}.tools{grid-template-columns:repeat(2,1fr)}.pair i{width:9px}.bars{gap:7px}}
+
+/* Bố cục OrderPro quen thuộc: thanh trái, nền tối, thẻ số liệu */
+body.dark{--bg:#090f1d;--card:#101827;--text:#eef2ff;--muted:#94a3b8;--line:#1f2b42;--soft:#16213a}
+.card{box-shadow:none}.kpi{border-top:0;border-top:3px solid var(--c)}
+.donut{width:190px;height:190px;border-radius:50%;margin:14px auto;position:relative}
+.donut:after{content:"";position:absolute;inset:34px;border-radius:50%;background:var(--card)}
+@media(min-width:941px){
+  .top{position:fixed;left:0;top:0;bottom:0;width:218px;border-bottom:0;border-right:1px solid var(--line);background:#0c1426}
+  .topin{height:100%;padding:18px 14px;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:18px}
+  .actions{flex-direction:column;align-items:stretch;justify-content:flex-start}
+  .actions .btn{text-align:left}.pill{justify-content:center}
+  .wrap{max-width:none;margin-left:218px;padding:22px 26px 80px}
+  .tabs{position:fixed;left:0;top:252px;width:218px;flex-direction:column;overflow:visible;padding:0 14px;z-index:31}
+  .tab{border:0;background:transparent;text-align:left;border-radius:10px;padding:11px 12px}
+  .tab.active{background:#1d2b4d;color:#fff}
+}
 </style>
 </head>
-<body>
+<body class="dark">
 <header class="top"><div class="topin">
-  <div class="brand"><div class="logo">TĐ</div><div><b>Thành Đạt LED · CRM</b><small id="sourceLabel">Bản sao chuẩn hoá · dữ liệu mẫu</small></div></div>
+  <div class="brand"><div class="logo">TĐ</div><div><b>OrderPro</b><small id="sourceLabel">Bản sao chuẩn hoá · dữ liệu mẫu</small></div></div>
   <div class="actions">
     <span class="pill" id="modePill">BẢN SAO · lưu thử trên máy này</span>
     <button class="btn ghost" id="fontBtn" title="Chữ to/nhỏ">A+</button>
@@ -67,19 +83,19 @@ details{border:1px solid var(--line);background:var(--card);border-radius:13px;p
 
 <main class="wrap">
   <nav class="tabs" aria-label="Mục chính">
-    <button class="tab active" data-view="overview">Tổng quan</button>
-    <button class="tab" data-view="sales">Đơn bán</button>
-    <button class="tab" data-view="imports">Nhập hàng</button>
-    <button class="tab" data-view="debt">Công nợ</button>
-    <button class="tab" data-view="quality">Dữ liệu cần bổ sung</button>
-    <button class="tab" data-view="standard">Chuẩn CRM</button>
-    <button class="tab" data-view="tools">Công cụ</button>
+    <button class="tab active" data-view="overview">📊 Dashboard</button>
+    <button class="tab" data-view="sales">🧾 Bán hàng</button>
+    <button class="tab" data-view="imports">📦 Nhập hàng</button>
+    <button class="tab" data-view="debt">💳 Công nợ</button>
+    <button class="tab" data-view="quality">⚠️ Dữ liệu cần bổ sung</button>
+    <button class="tab" data-view="standard">📘 Chuẩn CRM &amp; hướng dẫn</button>
+    <button class="tab" data-view="tools">🧰 Công cụ</button>
   </nav>
 
   <!-- TỔNG QUAN -->
   <div class="view active" id="view-overview">
     <div class="head">
-      <div><h1 id="periodTitle">Tổng quan</h1><div class="sub">Bốn số chính trước. Bấm dấu <b>?</b> khi cần xem công thức.</div></div>
+      <div><h1 id="periodTitle">Tổng quan</h1><div class="sub">Giao diện quen thuộc của hệ hiện tại, số liệu đã chuẩn hoá. Bấm dấu <b>?</b> khi cần xem công thức.</div></div>
       <div class="filters" id="periodFilters">
         <button class="chip" data-period="today">Hôm nay</button>
         <button class="chip active" data-period="month">Tháng này</button>
@@ -105,9 +121,9 @@ details{border:1px solid var(--line);background:var(--card);border-radius:13px;p
 
     <section class="grid2">
       <article class="card">
-        <h2>Doanh thu &amp; lợi nhuận theo tháng</h2><div class="secsub">So sánh bán được bao nhiêu và lãi bao nhiêu. Giá vốn không trộn vào chi phí vận hành.</div>
+        <h2>Doanh thu &amp; Lợi nhuận</h2><div class="secsub">12 tháng gần nhất. Giá vốn không trộn vào chi phí vận hành.</div>
         <div class="bars" id="monthlyBars"></div>
-        <div class="legend"><span><i class="dot" style="background:var(--blue)"></i>Doanh thu</span><span><i class="dot" style="background:#34d399"></i>Lợi nhuận</span></div>
+        <div class="legend"><span><i class="dot" style="background:var(--blue)"></i>Doanh thu</span><span><i class="dot" style="background:#34d399"></i>Lợi nhuận</span><span><i class="dot" style="background:#f472b6"></i>Giá vốn hàng đã bán</span></div>
       </article>
       <article class="card">
         <h2>Tiền &amp; công nợ</h2><div class="secsub">Tách lãi trên đơn với tiền thật đã thu/đã trả.</div>
@@ -124,7 +140,7 @@ details{border:1px solid var(--line);background:var(--card);border-radius:13px;p
     </section>
 
     <section class="grid2e">
-      <article class="card"><h2>Chi phí vận hành</h2><div class="secsub">Chỉ gồm dòng chi phí, không gồm giá vốn hàng bán.</div><div class="rows" id="expenseRows"></div></article>
+      <article class="card"><h2>Phân bổ chi phí</h2><div class="secsub">Chỉ gồm dòng chi phí, không gồm giá vốn hàng bán.</div><div class="rows" id="expenseRows"></div></article>
       <article class="card"><h2>Sản phẩm bán chạy trong kỳ</h2><div class="secsub">Xếp theo số lượng bán, cùng kỳ với bộ lọc phía trên.</div><div class="rows" id="topRows"></div></article>
     </section>
   </div>
@@ -382,10 +398,18 @@ function render(){
   $("#rangeLabel").textContent=period==="all"&&!customRange?"Toàn bộ dữ liệu đã tải":`${fmtDate(range.start)} – ${fmtDate(range.end)}`;
   $("#periodTitle").textContent=customRange?"Tổng quan khoảng đã chọn":({today:"Tổng quan hôm nay",month:"Tổng quan tháng này",lastmonth:"Tổng quan tháng trước",year:"Tổng quan năm nay",all:"Tổng quan toàn bộ"}[period]||"Tổng quan");
   $("#kpis").innerHTML=
-    kpiCard("Doanh thu",fmtTr(s.revenue),fmtVND(s.revenue),`${s.sales.length} đơn bán trong kỳ`,"var(--blue)","Doanh thu = tổng giá trị đơn bán không huỷ trong kỳ. Đây chưa phải tiền đã thu.")+
-    kpiCard("Lợi nhuận",fmtTr(s.profit),fmtVND(s.profit),"Sau giá vốn, chi phí và trả khách","var(--green)","Lợi nhuận = doanh thu − giá vốn hàng đã bán − chi phí vận hành − tiền trả khách.")+
-    kpiCard("Biên lợi nhuận",s.margin.toLocaleString("vi-VN",{maximumFractionDigits:1})+"%","Lợi nhuận / doanh thu","Bán 100 đồng thì lãi khoảng "+Math.round(s.margin)+" đồng","var(--violet)","Biên lợi nhuận cho biết hiệu quả bán hàng, không cho biết tiền mặt đang có.")+
-    kpiCard("Đã thu thực tế",fmtTr(s.collectedInRange),fmtVND(s.collectedInRange),"Tiền khách đã trả trong kỳ","var(--amber)","Đã thu lấy từ số đã thu thực tế. Đơn hoàn thành không tự coi là đã thu đủ.");
+    kpiCard("Doanh thu",fmtTr(s.revenue),fmtVND(s.revenue),"Khoảng thời gian đã chọn","var(--blue)","Doanh thu = tổng giá trị đơn bán không huỷ trong kỳ. Đây chưa phải tiền đã thu.")+
+    kpiCard("Lợi nhuận",fmtTr(s.profit),fmtVND(s.profit),"Doanh thu − Giá vốn hàng bán − Chi phí − Trả khách","#34d399","Lợi nhuận = doanh thu − giá vốn hàng đã bán − chi phí vận hành − tiền trả khách.")+
+    kpiCard("Tổng nhập hàng",fmtTr(s.importTotal),fmtVND(s.importTotal),"Tiền nhập phát sinh trong kỳ, không phải giá vốn","#f472b6","Tổng nhập là hàng nhập vào trong kỳ. Giá vốn chỉ tính phần hàng đã bán.")+
+    kpiCard("Biên lợi nhuận",s.margin.toLocaleString("vi-VN",{maximumFractionDigits:1})+"%","Lợi nhuận / doanh thu","Bán 100 đồng thì lãi khoảng "+Math.round(s.margin)+" đồng","#facc15","Biên lợi nhuận cho biết hiệu quả bán hàng, không cho biết tiền mặt đang có.")+
+    kpiCard("Giá vốn hàng đã bán",fmtTr(s.cogs),fmtVND(s.cogs),"Vốn của hàng bán ra trong kỳ","#fb7185","Giá vốn tính từ số lượng bán nhân giá vốn từng sản phẩm.")+
+    kpiCard("Tiền thu về",fmtTr(s.collectedInRange),fmtVND(s.collectedInRange),"Đã thu thực tế trong kỳ, không tự coi đơn hoàn thành là thu đủ","#38bdf8","Tiền thu về lấy từ số đã thu thực tế và ngày thu. Đơn hoàn thành không tự coi là đã thu đủ.")+
+    kpiCard("Dòng tiền ròng",fmtTr(s.cashflow),fmtVND(s.cashflow),"Thu − đã trả NCC theo ngày trả − chi phí − trả khách",s.cashflow>=0?"#34d399":"var(--red)","Dòng tiền là tiền thật vào trừ tiền thật ra trong kỳ, khác lợi nhuận trên đơn.")+
+    kpiCard("Chi phí vận hành",fmtVND(s.expenseTotal),fmtVND(s.expenseTotal),"Chỉ chi phí vận hành, không gồm giá vốn","#e2e8f0","Chi phí vận hành không trộn giá vốn hàng đã bán.")+
+    kpiCard("Còn nợ NCC (xác nhận)",fmtTr(s.supplierDebt),fmtVND(s.supplierDebt),"Đơn nhập ghi rõ chưa thanh toán, tính đến hiện tại","var(--red)","Chỉ cộng đơn ghi rõ chưa trả. Ô trống là chưa rõ, không tự tính thành nợ.")+
+    kpiCard("Đã bán, chưa trả NCC",fmtTr(s.soldUnpaid),fmtVND(s.soldUnpaid),"Hàng đã bán xong nhưng chưa trả tiền NCC","#facc15","Phần nợ NCC nguy hiểm nhất vì hàng đã bán mà tiền chưa trả nhà cung cấp.")+
+    kpiCard("Hàng tồn chưa bán",fmtTr(s.inventory),fmtVND(s.inventory),"Vốn trong hàng nhập chưa gắn đơn bán","#a78bfa","Hàng tồn tính từ đơn nhập chưa gắn đơn bán.")+
+    kpiCard("Khách còn nợ",fmtTr(s.customerDebtAll),fmtVND(s.customerDebtAll),"Toàn bộ đơn bán đã tải, doanh thu trừ đã thu","#fb923c","Khách còn nợ = doanh thu đơn bán trừ đã thu thực tế.");
   const missing=q.reduce((a,x)=>a+x.n,0);
   $("#alerts").innerHTML=`
     <article class="card alert"><div class="ic" style="background:#fef2f2">🧾</div><div><b>Khách còn nợ: ${fmtTr(s.customerDebtAll)}</b><p>Toàn bộ đơn bán đã tải. Trong kỳ đang xem còn nợ ${fmtTr(s.customerDebtPeriod)}.</p></div><a href="#" data-goto="debt">Xem →</a></article>
@@ -397,7 +421,9 @@ function render(){
     ["Giá vốn hàng đã bán",fmtVND(s.cogs)],["Tổng nhập trong kỳ",fmtVND(s.importTotal)],["Hàng tồn chưa bán",fmtVND(s.inventory)]
   ].map(([a,b])=>`<div class="row"><span>${a}</span><b>${b}</b></div>`).join("");
   const expMap={};s.expenses.forEach(o=>{const k=hangLabel[o.hang]||o.hang||o.ten||"Khác";expMap[k]=(expMap[k]||0)+num(o.tien)});
-  $("#expenseRows").innerHTML=Object.entries(expMap).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="row"><span>${esc(k)}</span><b>${fmtVND(v)}</b></div>`).join("")||'<div class="empty"><b>Chưa có chi phí trong kỳ</b>Đổi khoảng thời gian hoặc kiểm tra dữ liệu chi phí.</div>';
+  const expList=Object.entries(expMap).sort((a,b)=>b[1]-a[1]),expColors=["#38bdf8","#34d399","#facc15","#f472b6","#a78bfa","#fb923c"];
+  let expAcc=0;const expGrad=expList.map(([k,v],i)=>{const a=s.expenseTotal?expAcc/s.expenseTotal*360:0;expAcc+=v;const b=s.expenseTotal?expAcc/s.expenseTotal*360:0;return `${expColors[i%expColors.length]} ${a}deg ${b}deg`}).join(",");
+  $("#expenseRows").innerHTML=expList.length?`<div class="donut" style="background:conic-gradient(${expGrad})"></div>`+expList.map(([k,v],i)=>`<div class="row"><span><i class="dot" style="background:${expColors[i%expColors.length]}"></i>${esc(k)}</span><b>${fmtVND(v)}</b></div>`).join(""):'<div class="empty"><b>Chưa có chi phí trong kỳ</b>Đổi khoảng thời gian hoặc kiểm tra dữ liệu chi phí.</div>';
   const top={};s.sales.forEach(o=>{const items=productsOf(o)||[{ten:o.ten,sl:o.sl,gia:o.gia,von:o.von}];items.forEach(p=>{const k=(p.ten||o.ten||"Không tên").trim();top[k]=top[k]||{sl:0,dt:0};top[k].sl+=num(p.sl);top[k].dt+=num(p.sl)*num(p.gia)})});
   $("#topRows").innerHTML=Object.entries(top).sort((a,b)=>b[1].sl-a[1].sl).slice(0,6).map(([k,v],i)=>`<div class="row"><span>${i+1}. ${esc(k)}</span><b>${v.sl.toLocaleString("vi-VN")} · ${fmtTr(v.dt)}</b></div>`).join("")||'<div class="empty"><b>Chưa có đơn bán trong kỳ</b>Đổi khoảng thời gian để xem sản phẩm bán chạy.</div>';
   renderMonthly(s);renderMonthlyAudit();renderSales();renderImports();renderDebt(s);renderQuality(q);
@@ -432,9 +458,9 @@ function renderMonthlyAudit(){
 }
 function renderMonthly(){
   const now=new Date(),months=[];
-  for(let i=5;i>=0;i--){const start=new Date(now.getFullYear(),now.getMonth()-i,1),end=new Date(now.getFullYear(),now.getMonth()-i+1,0,23,59,59);const s=calcStats(orders,{start,end});months.push({label:"T"+(start.getMonth()+1),rev:s.revenue,profit:s.profit})}
-  const max=Math.max(1,...months.flatMap(x=>[x.rev,Math.abs(x.profit)]));
-  $("#monthlyBars").innerHTML=months.map(x=>`<div class="bar" title="Doanh thu ${fmtVND(x.rev)} · Lợi nhuận ${fmtVND(x.profit)}"><div class="pair"><i style="height:${Math.max(3,x.rev/max*148)}px"></i><i style="height:${Math.max(3,Math.abs(x.profit)/max*148)}px;${x.profit<0?"background:var(--red)":""}"></i></div><small>${x.label}</small></div>`).join("");
+  for(let i=11;i>=0;i--){const start=new Date(now.getFullYear(),now.getMonth()-i,1),end=new Date(now.getFullYear(),now.getMonth()-i+1,0,23,59,59);const s=calcStats(orders,{start,end});months.push({label:"T"+(start.getMonth()+1)+"/"+String(start.getFullYear()).slice(-2),rev:s.revenue,profit:s.profit,cogs:s.cogs})}
+  const max=Math.max(1,...months.flatMap(x=>[x.rev,Math.abs(x.profit),x.cogs]));
+  $("#monthlyBars").innerHTML=months.map(x=>`<div class="bar" title="Doanh thu ${fmtVND(x.rev)} · Lợi nhuận ${fmtVND(x.profit)} · Giá vốn ${fmtVND(x.cogs)}"><div class="pair"><i style="height:${Math.max(3,x.rev/max*148)}px"></i><i style="height:${Math.max(3,Math.abs(x.profit)/max*148)}px;${x.profit<0?"background:var(--red)":""}"></i><i style="height:${Math.max(3,x.cogs/max*148)}px;background:#f472b6"></i></div><small>${x.label}</small></div>`).join("");
 }
 function match(o,q){return !q||JSON.stringify(o).toLowerCase().includes(q.toLowerCase())}
 function renderSales(){
