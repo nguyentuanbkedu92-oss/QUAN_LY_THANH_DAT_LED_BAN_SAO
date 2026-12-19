@@ -368,7 +368,7 @@ details p{color:var(--muted);line-height:1.55}
     </article>
     <article class="card" id="quotePreviewCard" style="display:none"><div class="quote-actions"><button class="btn primary" id="bgPdf">⬇ Lưu dưới dạng PDF</button><button class="btn" id="bgPrint">🖨 In</button><button class="btn" id="bgWord">📄 Xuất Word</button><button class="btn" id="bgHtml">⬇ Tải HTML</button><button class="btn" id="bgBackForm">✏ Sửa</button><button class="btn" id="deposit1" style="display:none">Đợt 1 — Tạm ứng</button><button class="btn" id="deposit2" style="display:none">Đợt 2 — Thanh toán nốt</button></div><div id="bgPreview"></div></article>
     <div id="quoteHistoryCard" style="display:none">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px"><button class="btn primary" onclick="setQuoteTab('form')">⚙ Nhập liệu mới</button><button class="btn" style="background:#16a34a;color:#fff" onclick="moduleLoaded.quotes=false;loadModule('quotes')">🔄 Tải lịch sử</button></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px"><button class="btn primary" onclick="setQuoteTab('form')">⚙ Nhập liệu mới</button><button class="btn" id="quoteReload" style="background:#16a34a;color:#fff">🔄 Tải lịch sử</button></div>
       <input id="quoteSearch" type="text" placeholder="🔍 Tìm theo tên khách hoặc số điện thoại..." style="width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);margin-bottom:12px">
       <div id="quoteCards"></div>
     </div>
@@ -848,7 +848,7 @@ async function loadModule(name){
     }
     if(name==="quotes"){
       const d=await callCopy("listBaoGia",{}),rows=(d.rows||[]).slice().reverse();
-      window._quoteRows=rows.filter(r=>!r.deleted_at);renderQuoteHistory();
+      window._quoteRows=rows.filter(r=>!r.deleted_at&&(String(r.khachHang||"").trim()||String(r.soHopDong||"").trim()||String(r.sdt||"").trim()||num(r.tongTien)>0));renderQuoteHistory();
     }
     if(name==="factory"){
       const d=await callCopy("listXuatXuong",{}),rows=(d.rows||[]).filter(r=>!r.deleted_at);
@@ -1150,7 +1150,7 @@ function printExact(title,bodyHtml,pageSize){
   *{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
   html,body{height:auto}body{font-family:"Be Vietnam Pro",Arial,sans-serif;color:#111;margin:0;background:#fff}
   .printdoc{width:100%;page-break-after:avoid;break-after:avoid}.printdoc>div{width:100%!important;max-width:none!important;min-width:0!important;box-shadow:none!important}
-  button{display:none!important}table{page-break-inside:auto}tr{page-break-inside:avoid}
+  button{display:none!important}table{page-break-inside:auto;min-width:0!important;width:100%!important;table-layout:fixed}tr{page-break-inside:avoid}
   </style></head><body><div class="printdoc">${bodyHtml}</div><script>window.onload=()=>setTimeout(()=>window.print(),250)<\/script></body></html>`);
   w.document.close();
 }
@@ -1402,7 +1402,7 @@ function signBoxes(d,leftTitle,rightTitle){
 function docTable(t,contract){
   const th=(x,w)=>`<th style="background:#1d4ed8;color:#fff;padding:6px 5px;font-weight:700;text-align:center;font-size:11px;${w?`width:${w}`:""}">${x}</th>`;
   const td=(x,align)=>`<td style="padding:6px 5px;border:1px solid #d0d8e8;vertical-align:top;text-align:${align||"left"}">${x}</td>`;
-  return `<table style="width:100%;border-collapse:collapse;font-size:11.5px;margin:8px 0"><thead><tr>${th("STT","36px")}${th("Mô tả sản phẩm")}${th("Ghi chú","80px")}${th("Đơn giá","100px")}${th("SL","55px")}${th("Thành tiền","110px")}</tr></thead><tbody>${t.items.map((i,x)=>`<tr style="${x%2?"background:#f0f5ff":""}">${td(contract?(x+1)+".0":x+1,"center")}${td(esc(i.ten).replace(/\n/g,"<br>"))}${td(esc(i.ghiChu),"center")}${td(fmtVND(i.gia),"right")}${td(i.sl,"center")}${td(fmtVND(i.sl*i.gia),"right")}</tr>`).join("")}</tbody></table>`;
+  return `<table style="width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:11.5px;margin:8px 0"><thead><tr>${th("STT","36px")}${th("Mô tả sản phẩm")}${th("Ghi chú","80px")}${th("Đơn giá","100px")}${th("SL","55px")}${th("Thành tiền","110px")}</tr></thead><tbody>${t.items.map((i,x)=>`<tr style="${x%2?"background:#f0f5ff":""}">${td(contract?(x+1)+".0":x+1,"center")}${td(esc(i.ten).replace(/\n/g,"<br>"))}${td(esc(i.ghiChu),"center")}${td(fmtVND(i.gia),"right")}${td(i.sl,"center")}${td(fmtVND(i.sl*i.gia),"right")}</tr>`).join("")}</tbody></table>`;
 }
 function totalsHtml(t,boxed){
   const row=(a,b,main)=>`<div style="display:flex;justify-content:${boxed?"space-between":"flex-end"};gap:16px;padding:4px 0;font-size:${main?"13px":"12px"};border-bottom:1px solid ${boxed?"#d0d8e8":"#e5e7eb"};${main?"color:#1d4ed8;font-weight:800":""}"><span style="${boxed?"":"color:#555;min-width:150px;text-align:right"}">${a}</span><span style="font-weight:700;min-width:120px;text-align:right">${b}</span></div>`;
@@ -1430,7 +1430,7 @@ function xkHtml(d,t){
   <div style="text-align:center;font-size:18px;font-weight:800;color:#1d4ed8;letter-spacing:1px;margin:16px 0 4px">PHIẾU XUẤT KHO</div>
   <div style="text-align:center;font-size:12px;color:#555;margin-bottom:14px">Số: ${esc(d.soPhieuXuat)} &nbsp;|&nbsp; Ngày xuất: ${fmtDateVN(d.ngayXuat)} &nbsp;|&nbsp; Căn cứ HĐ: ${esc(d.so)}</div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px 22px;font-size:12px;line-height:1.6;margin-bottom:14px">${info("Đơn vị xuất hàng","CÔNG TY TNHH TM & DV THÀNH ĐẠT LED")}${info("Kho xuất",d.kho||"Kho Hà Nội")}${info("Người nhận",d.nguoiNhan||d.daiDien)}${info("Địa điểm giao",d.diaDiemGiao||d.diaChi)}${info("Người giao hàng",d.nguoiGiao)}${info("Phương tiện",d.phuongTien)}${info("Đơn vị nhận",d.kh)}${info("SĐT liên hệ",d.sdt)}</div>
-  <table style="width:100%;border-collapse:collapse;font-size:11px"><thead><tr>${th("STT","32px")}${th("Tên hàng hóa / Mô tả")}${th("Ghi chú","70px")}${th("ĐVT","42px")}${th("SL theo HĐ","58px")}${th("SL xuất","55px")}${th("SL còn","48px")}${th("Đơn giá","92px")}${th("Thành tiền","102px")}</tr></thead><tbody>${t.items.map((i,x)=>`<tr style="${x%2?"background:#f0f5ff":""}">${td(x+1,"center")}${td(esc(i.ten))}${td(esc(i.ghiChu),"center")}${td("Bộ","center")}${td(i.sl,"center")}${td(i.sl,"center")}${td(0,"center")}${td(fmtVND(i.gia),"right")}${td(fmtVND(i.sl*i.gia),"right")}</tr>`).join("")}</tbody></table>
+  <table style="width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:11px"><thead><tr>${th("STT","32px")}${th("Tên hàng hóa / Mô tả")}${th("Ghi chú","70px")}${th("ĐVT","42px")}${th("SL theo HĐ","58px")}${th("SL xuất","55px")}${th("SL còn","48px")}${th("Đơn giá","92px")}${th("Thành tiền","102px")}</tr></thead><tbody>${t.items.map((i,x)=>`<tr style="${x%2?"background:#f0f5ff":""}">${td(x+1,"center")}${td(esc(i.ten))}${td(esc(i.ghiChu),"center")}${td("Bộ","center")}${td(i.sl,"center")}${td(i.sl,"center")}${td(0,"center")}${td(fmtVND(i.gia),"right")}${td(fmtVND(i.sl*i.gia),"right")}</tr>`).join("")}</tbody></table>
   <div style="margin-top:10px;font-size:12px;line-height:1.9;text-align:right">TỔNG SỐ LƯỢNG XUẤT: <b>${totalSl} sản phẩm</b><br>TỔNG GIÁ TRỊ HÀNG XUẤT: <b>${fmtVND(t.sub)}</b>${t.vat?`<br>VAT (${t.vatPct}%): <b>${fmtVND(t.vat)}</b>`:""}<br><i style="color:#555">(Bằng chữ: ${moneyWords(t.sub)})</i></div>
   ${d.ghiChuXuat?`<div style="border:1px solid #d0d8e8;background:#f8faff;padding:10px 12px;margin-top:12px;font-size:12px"><b>📝 Ghi chú:</b><br>${esc(d.ghiChuXuat)}</div>`:""}
   <div style="border:1px solid #d0d8e8;background:#f8faff;padding:10px 12px;margin-top:10px;font-size:12px;line-height:1.8"><b>📋 Điều kiện xuất kho:</b><br>• Hàng hóa được kiểm tra trước khi xuất kho, đảm bảo đúng số lượng và chất lượng.<br>• Sau khi nhận hàng, bên nhận chịu trách nhiệm bảo quản và sử dụng.<br>• Bảo hành: ${esc(d.baoHanh)} tháng kể từ ngày bàn giao theo Hợp đồng ${esc(d.so)}.<br>• Phiếu này có giá trị làm chứng từ kế toán khi có đủ chữ ký.</div>
@@ -1483,8 +1483,8 @@ ${t.items.map((i,x)=>`${x+1}. ${i.ten}
   $("#bgPreview").innerHTML=html;requestAnimationFrame(()=>fitPaper($("#bgPreview")));
 }
 function renderQuoteHistory(){const q=($("#quoteSearch")?.value||"").toLowerCase(),rows=(window._quoteRows||[]).filter(r=>!q||String(r.khachHang||"").toLowerCase().includes(q)||String(r.sdt||"").includes(q));
-$("#quoteCards").innerHTML=rows.map(r=>{const i=window._quoteRows.indexOf(r);return `<article class="card" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;gap:12px"><b>📋 ${esc(r.khachHang||"—")}</b><span>${esc(String(r.ngayKy||r.timestamp||"").slice(0,10))}</span></div><div style="color:var(--muted);margin:6px 0">HĐ: ${esc(r.soHopDong||"—")} | SĐT: ${esc(r.sdt||"—")}</div><b style="color:#22c55e">💰 ${fmtVND(num(r.tongTien))}</b><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px"><button class="btn" onclick="openQuoteHistory(${i},'edit')">✏ Sửa</button><button class="btn" onclick="openQuoteHistory(${i},'copy')">📋 Nhân bản</button><button class="btn" style="color:#f87171" onclick="deleteQuoteHistory(${i})">🗑 Xoá</button></div></article>`}).join("")||'<div class="empty"><b>Chưa có báo giá</b></div>'}
-async function deleteQuoteHistory(i){const r=(window._quoteRows||[])[i];if(!r||!confirm("Xoá báo giá "+(r.soHopDong||"")+" của "+(r.khachHang||"")+"?"))return;try{await postCopy("deleteBaoGia",{timestamp:r.timestamp,soHopDong:r.soHopDong});moduleLoaded.quotes=false;loadModule("quotes");toast("Đã xoá báo giá khỏi lịch sử.")}catch(e){toast("Chưa xoá được: "+e.message)}}
+$("#quoteCards").innerHTML=rows.map(r=>{const i=window._quoteRows.indexOf(r);return `<article class="card" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;gap:12px"><b>📋 ${esc(r.khachHang||"—")}</b><span>${esc(fmtDateVN(r.ngayKy||r.timestamp))}</span></div><div style="color:var(--muted);margin:6px 0">HĐ: ${esc(r.soHopDong||"—")} | SĐT: ${esc(r.sdt||"—")}</div><b style="color:#22c55e">💰 ${fmtVND(num(r.tongTien))}</b><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px"><button class="btn" onclick="openQuoteHistory(${i},'edit')">✏ Sửa</button><button class="btn" onclick="openQuoteHistory(${i},'copy')">📋 Nhân bản</button><button class="btn" style="color:#f87171" onclick="deleteQuoteHistory(${i})">🗑 Xoá</button></div></article>`}).join("")||'<div class="empty"><b>Chưa có báo giá</b></div>'}
+async function deleteQuoteHistory(i){const r=(window._quoteRows||[])[i];if(!r||!confirm("Xoá báo giá "+(r.soHopDong||"")+" của "+(r.khachHang||"")+"?"))return;const backup=window._quoteRows.slice();window._quoteRows=window._quoteRows.filter((_,x)=>x!==i);renderQuoteHistory();try{await postCopy("deleteBaoGia",{timestamp:r.timestamp,soHopDong:r.soHopDong});moduleLoaded.quotes=false;await loadModule("quotes");toast("Đã xoá báo giá và tải lại lịch sử.")}catch(e){window._quoteRows=backup;renderQuoteHistory();toast("Chưa xoá được: "+e.message)}}
 function openQuoteHistory(i,mode){const r=(window._quoteRows||[])[i];if(!r)return;const set=(id,v)=>{const e=$("#"+id);if(e)e.value=v||""};
 set("bgKh",r.khachHang);set("bgMst",r.mst);set("bgSdt",r.sdt);set("bgDiaChi",r.diaChi);set("bgLienHe",r.nguoiLienHe);set("bgNhanVien",r.nhanVienTuVan);set("bgDaiDien",r.daiDien);set("bgChucVu",r.chucVu);set("bgStk",r.stk);set("bgNganHang",r.nganhang);set("bgSo",r.soHopDong);set("bgNgayKy",(()=>{const d=parseDate(r.ngayKy||r.timestamp);return d?d.toISOString().slice(0,10):String(r.ngayKy||"").slice(0,10)})());set("bgGiaoNgay",r.tgGiaoHang);set("bgBaoHanh",r.baoHanhThang||24);set("bgVat",r.vatRate||0);set("bgDiscount",r.discount||0);set("bgTamUngPct",r.tamUngPct||30);set("bgSoPhieuXuat",r.soPhieuXuat);set("bgNgayXuat",String(r.ngayXuatKho||"").slice(0,10));set("bgKho",r.khoXuat);set("bgDiaDiemGiao",r.diaDiemGiao);set("bgNguoiGiao",r.nguoiGiao);set("bgPhuongTien",r.phuongTien);set("bgNguoiNhan",r.nguoiNhan);set("bgThuKho",r.thuKho);set("bgGhiChuXuat",r.ghiChuXuat);
 let items=[];try{items=typeof r.products==="string"?JSON.parse(r.products):(r.products||[])}catch(e){}
@@ -1496,6 +1496,8 @@ window._quoteEditKey=mode==="edit"?{timestamp:r.timestamp,soHopDong:r.soHopDong}
 function setQuoteTab(tab){quoteTab=tab;$$("#quoteTabs .quote-tab").forEach(b=>b.classList.toggle("active",b.dataset.qtab===tab));$("#quoteFormCard").style.display=tab==="form"?"":"none";$("#quotePreviewCard").style.display=["quote","xk","contract","deposit"].includes(tab)?"":"none";$("#quoteHistoryCard").style.display=tab==="history"?"":"none";$("#deposit1").style.display=tab==="deposit"?"":"none";$("#deposit2").style.display=tab==="deposit"?"":"none";if(tab==="history"){moduleLoaded.quotes=false;loadModule("quotes")}renderBg()}
 $$("#quoteTabs .quote-tab").forEach(b=>b.onclick=()=>setQuoteTab(b.dataset.qtab));
 $("#quoteSearch").oninput=renderQuoteHistory;
+$("#quoteReload").onclick=async()=>{const b=$("#quoteReload");b.disabled=true;b.textContent="⏳ Đang tải lịch sử…";try{moduleLoaded.quotes=false;await loadModule("quotes");toast("Đã tải lại "+(window._quoteRows||[]).length+" báo giá.")}catch(e){toast("Chưa tải được lịch sử: "+e.message)}b.disabled=false;b.textContent="🔄 Tải lịch sử"};
+
 $("#bgBackForm").onclick=()=>setQuoteTab("form");
 $("#deposit1").onclick=()=>{depositDot=1;renderBg()};$("#deposit2").onclick=()=>{depositDot=2;renderBg()};
 $("#bgPrint").onclick=()=>printExact({quote:"BÁO GIÁ SẢN PHẨM",xk:"PHIẾU XUẤT KHO",contract:"HỢP ĐỒNG MUA BÁN",deposit:depositDot===1?"PHIẾU TẠM ỨNG ĐỢT 1":"PHIẾU THANH TOÁN ĐỢT 2"}[quoteTab]||"BÁO GIÁ",$("#bgPreview").innerHTML);
@@ -1527,7 +1529,7 @@ async function saveQuotePdf(){
   try{
     if(!window.html2canvas||!window.jspdf)throw new Error("Chưa tải được thư viện PDF, Tuấn kiểm tra mạng rồi bấm lại.");
     const clone=$("#bgPreview").firstElementChild.cloneNode(true);
-    clone.style.cssText+=";width:794px;min-width:794px;max-width:794px;transform:none;margin:0";
+    clone.style.cssText+=";width:794px;min-width:794px;max-width:794px;transform:none;margin:0";clone.querySelectorAll("table").forEach(t=>{t.style.minWidth="0";t.style.width="100%";t.style.tableLayout="fixed"});
     const holder=document.createElement("div");holder.style.cssText="position:fixed;left:-10000px;top:0;width:794px;background:#fff;z-index:-1";holder.appendChild(clone);document.body.appendChild(holder);
     await document.fonts.ready;await new Promise(r=>setTimeout(r,250));
     const canvas=await html2canvas(clone,{scale:2,useCORS:true,backgroundColor:"#ffffff",logging:false});
