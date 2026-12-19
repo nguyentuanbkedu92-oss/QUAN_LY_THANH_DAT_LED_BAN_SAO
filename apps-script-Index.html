@@ -226,7 +226,7 @@ details p{color:var(--muted);line-height:1.55}
     <div class="navgroup">Tài chính & hệ thống</div><button class="tab" data-view="debt">💳 Công nợ</button>
     <button class="tab" data-view="quality">⚠️ Dữ liệu cần bổ sung</button>
     <button class="tab" data-view="standard">📘 Chuẩn CRM &amp; hướng dẫn</button>
-    <button class="tab" data-view="tools">🧰 Công cụ</button>
+    <button class="tab" data-view="tools">🏠 Trang chủ</button>
   </nav>
 
   <!-- TỔNG QUAN -->
@@ -503,11 +503,33 @@ details p{color:var(--muted);line-height:1.55}
     </section>
   </div>
 
-  <!-- CÔNG CỤ -->
+  <!-- TRANG CHỦ HỆ CŨ -->
   <div class="view" id="view-tools">
-    <div class="head"><div><h1>Công cụ</h1><div class="sub">Toàn bộ công cụ nằm ngay trong hệ mới này, đồng bộ một giao diện, một dữ liệu CRM 2027 trên Drive.</div></div></div>
-    <div class="tools" id="toolGrid"></div>
-    <p class="small muted">Ghi chú bảo mật: không đưa số tài khoản thanh toán lên trang chủ. Khi dùng chính thức nên bật PIN phía máy chủ.</p>
+    <div style="max-width:600px;margin:0 auto">
+      <h1 style="text-align:center;font-size:24px;margin:8px 0 18px">THÀNH ĐẠT LED - TDL</h1>
+      <div class="tools" id="toolGrid" style="grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:15px"></div>
+      <section class="card" style="margin-bottom:15px"><h3 style="color:#e87722;font-size:13px">📝 QUY ĐỊNH THANH TOÁN</h3><pre id="q_dinh" style="white-space:pre-wrap;font:inherit;font-size:13px;line-height:1.6">HÌNH THỨC &amp; QUY ĐỊNH THANH TOÁN - THÀNH ĐẠT LED
+1. Thanh toán qua Bưu điện (COD):
+- Quý khách vui lòng đặt cọc trước 20% - 30% giá trị đơn hàng.
+- Số tiền còn lại thanh toán trực tiếp cho nhân viên giao hàng (Shipper) khi nhận hàng.
+2. Gửi hàng qua Xe khách/Xe tải:
+- Quý khách vui lòng thanh toán 100% giá trị đơn hàng trước khi hàng rời kho.
+- (Hỗ trợ giao hàng ra bến xe miễn phí hoặc theo thỏa thuận).
+3. Thanh toán qua Tài khoản Công ty (Xuất hóa đơn VAT):
+- Quý khách thanh toán 100% trước khi giao hàng.
+- Đơn vị thụ hưởng: CÔNG TY TNHH TM &amp; DV THÀNH ĐẠT LED.</pre><button class="btn" style="width:100%;background:#38bdf8;color:#0f172a;font-weight:800" data-copy="q_dinh">COPY QUY ĐỊNH</button></section>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px">
+        <section class="card"><h3 style="color:#e87722;font-size:13px">🏢 TÀI KHOẢN CÔNG TY</h3><pre id="tk_cty" style="white-space:pre-wrap;font:inherit;font-size:13px;line-height:1.6">CÔNG TY TNHH TM &amp; DV THÀNH ĐẠT LED
+STK: 1020594263
+Ngân hàng: Vietcombank
+CN: Tây Hà Nội</pre><button class="btn" style="width:100%;background:#38bdf8;color:#0f172a;font-weight:800" data-copy="tk_cty">COPY TK CÔNG TY</button></section>
+        <section class="card"><h3 style="color:#e87722;font-size:13px">👤 TÀI KHOẢN CÁ NHÂN</h3><pre id="tk_cn" style="white-space:pre-wrap;font:inherit;font-size:13px;line-height:1.6">STK: 19031281402017
+Chủ TK: Nguyễn Văn Tuấn
+Ngân hàng: Techcombank</pre><button class="btn" style="width:100%;background:#38bdf8;color:#0f172a;font-weight:800" data-copy="tk_cn">COPY TK CÁ NHÂN</button></section>
+        <section class="card"><h3 style="color:#e87722;font-size:13px">🏦 KHÁCH CK CÔNG TY → CÔNG TY</h3><input id="ten_cty_khach" placeholder="Tên công ty khách (không dấu), VD: Cong ty A" style="width:100%;margin-bottom:10px"><pre id="nd_khach" style="white-space:pre-wrap;font:inherit;font-size:13px">Cong ty A thanh toan THANH DAT LED</pre><p class="small muted">Gửi cho khách làm nội dung chuyển khoản khi khách chuyển từ TK công ty sang TK công ty mình. Gõ tên công ty khách vào ô trên để tự thay "Cong ty A".</p><button class="btn" style="width:100%;background:#38bdf8;color:#0f172a;font-weight:800" data-copy="nd_khach">COPY NỘI DUNG CK KHÁCH</button></section>
+        <section class="card"><h3 style="color:#e87722;font-size:13px">🏭 TDL CK TRẢ NCC</h3><pre id="nd_ncc" style="white-space:pre-wrap;font:inherit;font-size:13px">THANH DAT LED tt Cty</pre><p class="small muted">Nội dung chuyển khoản khi Thành Đạt LED thanh toán tiền hàng cho nhà cung cấp.</p><button class="btn" style="width:100%;background:#38bdf8;color:#0f172a;font-weight:800" data-copy="nd_ncc">COPY NỘI DUNG CK NCC</button></section>
+      </div>
+    </div>
   </div>
 </main>
 
@@ -1549,7 +1571,10 @@ async function saveQuotePdf(){
         rendered+=sliceH;page++;
       }
     }
-    pdf.save(quoteFileName("pdf"));toast("Đã lưu PDF, Tuấn kiểm tra thư mục Tải xuống nhé.");
+    const blob=pdf.output("blob"),fileName=quoteFileName("pdf"),file=new File([blob],fileName,{type:"application/pdf"});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:fileName});toast("Đã mở màn hình chọn nơi lưu/gửi PDF.");}
+    else if(window.showSaveFilePicker){const h=await showSaveFilePicker({suggestedName:fileName,types:[{description:"PDF",accept:{"application/pdf":[".pdf"]}}]});const w=await h.createWritable();await w.write(blob);await w.close();toast("Đã lưu PDF vào nơi Tuấn chọn.");}
+    else{downloadBlob(blob,fileName);toast("Đã lưu PDF, Tuấn kiểm tra thư mục Tải xuống nhé.");}
   }catch(e){toast("Chưa tạo được PDF: "+e.message)}
   btn.disabled=false;btn.textContent=old;
 }
@@ -1696,8 +1721,10 @@ mergeLocalOrders();
     render();if(!coDem)toast(`Đã tải ${orders.length} dòng từ Sheet CRM 2027.`);
   }).catch(e=>{if(!coDem){sourceName="chưa tải được Sheet CRM 2027";render()}toast("Chưa làm mới được dữ liệu CRM 2027: "+e.message)});
 }
-$("#toolGrid").innerHTML=tools.map(([ic,name,sub,view])=>`<a class="tool" href="#" data-tool="${view}"><span>${ic}</span>${name}<small>${sub}</small></a>`).join("");
+$("#toolGrid").innerHTML=tools.map(([ic,name,sub,view])=>`<a class="tool" href="#" data-tool="${view}" style="text-align:center;text-transform:uppercase;font-size:11px"><span>${ic}</span>${name}</a>`).join("");
 $$("[data-tool]").forEach(a=>a.onclick=e=>{e.preventDefault();showView(a.dataset.tool)});
+$$("[data-copy]").forEach(b=>b.onclick=async()=>{const t=$("#"+b.dataset.copy).innerText;try{await navigator.clipboard.writeText(t);toast("Đã copy! ✅")}catch(e){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();toast("Đã copy! ✅")}});
+$("#ten_cty_khach").oninput=e=>{$("#nd_khach").textContent=(e.target.value.trim()||"Cong ty A")+" thanh toan THANH DAT LED"};
 render();
 </script>
 <script>
