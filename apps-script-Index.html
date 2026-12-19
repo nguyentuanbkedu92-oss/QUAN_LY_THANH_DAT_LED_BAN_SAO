@@ -328,6 +328,7 @@ details p{color:var(--muted);line-height:1.55}
       <article class="card"><h2>Khách còn nợ nhiều nhất</h2><div class="secsub">Bấm Đã thu đủ, kiểm tra số tiền rồi xác nhận. Không cần tải lại trang.</div><div class="rows" id="customerDebtRows"></div></article>
       <article class="card"><h2>Nợ nhà cung cấp theo NCC</h2><div class="secsub">Bấm Đã thanh toán, kiểm tra số tiền rồi xác nhận. Không cần tải lại trang.</div><div class="rows" id="supplierDebtRows"></div></article>
     </section>
+    <article class="card" style="margin-top:14px"><h2>Lịch sử thu / trả gần đây</h2><div class="secsub">Bấm nhầm thì bấm Hoàn tác ở đúng khoản. Hệ trả công nợ về như trước và ghi nhật ký, không xoá lịch sử.</div><div class="rows" id="payHistoryRows"><div class="empty">Đang tải lịch sử…</div></div></article>
   </div>
 
   <!-- CHẤT LƯỢNG DỮ LIỆU -->
@@ -701,6 +702,15 @@ async function loadModule(name){
   }catch(e){moduleLoaded[name]=false;toast("Chưa tải được mục này: "+e.message)}
 }
 
+
+async function loadPayHistory(){
+  const el=$("#payHistoryRows");if(!el)return;
+  try{
+    const d=await callCopy("listPayments",{}),rows=(d.rows||[]).filter(r=>!String(r.loai||"").startsWith("hoan_tac")&&!String(r.ghiChu||"").includes("DA_HOAN_TAC")).slice(0,20);
+    el.innerHTML=rows.map(r=>{const o=orders.find(x=>String(x.id)===String(r.donHangId))||{};const name=r.loai==="thu_khach"?(o.kh||"Khách"):(o.ncc||"Nhà cung cấp");const label=r.loai==="thu_khach"?"Đã thu":"Đã trả NCC";
+      return `<div class="row"><span><b>${label}: ${esc(name)}</b><br>${fmtVND(num(r.soTien))} · ${esc(String(r.ngay||"").slice(0,10))}<br><span class="muted small">Đơn ${esc(r.donHangId||"")}</span></span><button class="btn" data-act="undoPay" data-id="${esc(r.id)}" data-name="${esc(name)}" data-amount="${num(r.soTien)}">Hoàn tác</button></div>`}).join("")||'<div class="empty"><b>Chưa có lịch sử thu/trả</b>Khoản mới ghi sẽ hiện tại đây để hoàn tác khi nhầm.</div>';
+  }catch(e){el.innerHTML='<div class="empty"><b>Chưa tải được lịch sử</b>'+esc(e.message)+'</div>'}
+}
 let payState=null;
 function openPayModal(act,name,total){
   payState={act,name,total};
@@ -732,7 +742,7 @@ $("#payConfirm").onclick=async()=>{
       for(const o of ds){await postCopy("traNCC",{id:o.id,soTien:num(o.total)});const raw=orders.find(x=>String(x.id)===String(o.id));if(raw){raw.tt_ncc="daThanh";raw.ngay_tt_ncc=new Date().toISOString().slice(0,10)}}
     }
     $("#payModal").classList.remove("open");render();window.scrollTo(0,y);
-    toast(act==="debtThu"?"Đã ghi thu tiền của "+name+". Công nợ đã giảm ngay.":"Đã ghi thanh toán cho "+name+". Công nợ đã giảm ngay.");
+    loadPayHistory();toast(act==="debtThu"?"Đã ghi thu tiền của "+name+". Công nợ đã giảm ngay.":"Đã ghi thanh toán cho "+name+". Công nợ đã giảm ngay.");
   }catch(ex){btn.disabled=false;btn.textContent=act==="debtThu"?"Xác nhận đã thu":"Xác nhận đã thanh toán";$("#payError").textContent="Chưa ghi được: "+ex.message}
 };
 document.addEventListener("click",async e=>{
@@ -752,6 +762,13 @@ document.addEventListener("click",async e=>{
       await postCopy("traNCC",{id,soTien:amt});if(o){o.tt_ncc="daThanh";o.ngay_tt_ncc=new Date().toISOString().slice(0,10)}render();toast("Đã ghi trả NCC vào Sheet CRM 2027.");
     }else if(act==="debtThu"||act==="debtTra"){
       openPayModal(act,b.dataset.name,num(b.dataset.amount));
+    }else if(act==="undoPay"){
+      if(!confirm("Hoàn tác khoản "+fmtVND(num(b.dataset.amount))+" của "+b.dataset.name+"? Công nợ sẽ trở lại như trước khi ghi."))return;
+      b.disabled=true;b.textContent="Đang hoàn tác…";
+      const r=await postCopy("undoPayment",{id:b.dataset.id});
+      const raw=orders.find(x=>String(x.id)===String(r.donHangId));
+      if(raw){if(r.loai==="thu_khach"){raw.daThu=Math.max(0,num(raw.daThu)-num(r.soTien));raw.conlai=Math.max(0,num(raw.dt)-raw.daThu);raw.ttThanhToan=raw.daThu<=0?"chua_thu":"mot_phan"}else{raw.tt_ncc="chuathanh";raw.ngay_tt_ncc=""}}
+      render();loadPayHistory();toast("Đã hoàn tác. Công nợ đã trở lại như trước.");
     }else if(act==="careDone"){
       await postCopy("markDone",{id});moduleLoaded.care=false;loadModule("care");toast("Đã đóng việc chăm sóc.");
     }
@@ -760,7 +777,7 @@ document.addEventListener("click",async e=>{
 function showView(name){
   $$(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));
   $$(".tab").forEach(t=>t.classList.toggle("active",t.dataset.view===name));
-  if(["care","quotes","factory"].includes(name))loadModule(name);
+  if(["care","quotes","factory"].includes(name))loadModule(name);if(name==="debt")loadPayHistory();
   if(["warranty","delivery"].includes(name))refreshModuleList(name);
   window.scrollTo({top:0,behavior:"smooth"});
 }

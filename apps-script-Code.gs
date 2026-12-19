@@ -265,6 +265,26 @@ function payment_(data, loai) {
   ghiNhatKy_(loai, data.id, 'ok', String(amount));
   return { status: 'ok', id: data.id, soTien: amount, ngay: ngay };
 }
+
+function listPayments_(){return{status:'ok',rows:readAll_('ThanhToan').slice(-100).reverse()}}
+function undoPayment_(data){
+  requireText_(data.id,'mã thanh toán');
+  var pay=findById_('ThanhToan',data.id);
+  if(!pay)throw new Error('Không tìm thấy khoản thanh toán.');
+  if(String(pay.ghiChu||'').indexOf('DA_HOAN_TAC')>=0)throw new Error('Khoản này đã hoàn tác rồi.');
+  var amount=num_(pay.soTien),order=findById_('DonHang',pay.donHangId);
+  if(!order)throw new Error('Không tìm thấy đơn của khoản thanh toán.');
+  if(pay.loai==='thu_khach'){
+    var dt=num_(order.dt),daThu=Math.max(0,num_(order.daThu)-amount);
+    updateById_('DonHang',pay.donHangId,{daThu:daThu,conlai:Math.max(0,dt-daThu),ttThanhToan:daThu<=0?'chua_thu':(daThu>=dt?'da_thu_du':'mot_phan')});
+  }else if(pay.loai==='tra_ncc'){
+    updateById_('DonHang',pay.donHangId,{tt_ncc:'chuathanh',ngay_tt_ncc:''});
+  }else throw new Error('Loại thanh toán không hoàn tác được.');
+  updateById_('ThanhToan',data.id,{ghiChu:((pay.ghiChu||'')+' DA_HOAN_TAC').trim()});
+  append_('ThanhToan',{id:'HT'+String(Date.now()).slice(-10),donHangId:pay.donHangId,loai:'hoan_tac_'+pay.loai,soTien:-amount,ngay:Utilities.formatDate(new Date(),'GMT+7','yyyy-MM-dd'),ghiChu:'Hoàn tác '+data.id,created_at:new Date().toISOString()});
+  ghiNhatKy_('hoan_tac',pay.donHangId,'ok',data.id+' '+amount);
+  return{status:'ok',id:data.id,donHangId:pay.donHangId,soTien:amount,loai:pay.loai};
+}
 function publicOrder_(o) {
   var copy = {};
   Object.keys(o).forEach(function (k) { if (k !== '_row') copy[k] = o[k]; });
@@ -289,6 +309,8 @@ function route_(action, data) {
     case 'delete': return softDeleteOrder_(data);
     case 'thuTien': return payment_(data, 'thu_khach');
     case 'traNCC': return payment_(data, 'tra_ncc');
+    case 'listPayments': return listPayments_();
+    case 'undoPayment': return undoPayment_(data);
     case 'getKhachHang': return { status: 'ok', khachHang: readAll_('KhachHang') };
     case 'getChamSoc': return { status: 'ok', chamSoc: readAll_('ChamSoc') };
     case 'markDone':
@@ -435,7 +457,7 @@ function api(action, data) {
     if (pinDaDat && action !== 'ping' && action !== 'login' && !kiemTraPhien_(data.session)) {
       throw new Error('Phiên đăng nhập đã hết hạn. Đăng nhập lại bằng PIN.');
     }
-    var writeActions = ['setup','add','update','delete','thuTien','traNCC','markDone','saveBaoGia','saveXuatXuong','deleteXuatXuong','saveChamSoc','saveBaoHanh','saveGiaoHang'];
+    var writeActions = ['setup','add','update','delete','thuTien','traNCC','undoPayment','markDone','saveBaoGia','saveXuatXuong','deleteXuatXuong','saveChamSoc','saveBaoHanh','saveGiaoHang'];
     if (writeActions.indexOf(action) >= 0) {
       lock = LockService.getScriptLock();
       if (!lock.tryLock(30000)) throw new Error('Hệ đang ghi dữ liệu khác. Thử lại sau ít giây.');
