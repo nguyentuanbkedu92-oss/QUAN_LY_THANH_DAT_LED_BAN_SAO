@@ -464,3 +464,34 @@ function testBanSao() {
   Logger.log(msg);
   return msg;
 }
+
+/** Sửa cột Ảnh C trong Sheet bảng giá CRM 2027: #REF! -> =IMAGE(link theo Mã SP). */
+function suaAnhBangGia2027() {
+  var ss = priceSs_(), total = 0, fixed = 0, blank = 0;
+  PRICE_TABS.forEach(function (tab) {
+    var sh = ss.getSheetByName(tab);
+    if (!sh || sh.getLastRow() < 5) return;
+    var n = sh.getLastRow() - 4;
+    var vals = sh.getRange(5, 2, n, 15).getValues(); // B..P
+    var linkTheoMa = {};
+    vals.forEach(function (r) {
+      var ma = String(r[2] || '').trim();
+      var link = String(r[0] || '').trim();
+      var photo = String(r[14] || '').trim();
+      if (ma && link.indexOf('http') === 0) linkTheoMa[ma] = link;
+      else if (ma && photo.indexOf('http') === 0 && !linkTheoMa[ma]) linkTheoMa[ma] = photo;
+    });
+    var formulas = vals.map(function (r) {
+      var ma = String(r[2] || '').trim();
+      if (!ma) { blank++; return ['']; }
+      total++;
+      var link = linkTheoMa[ma] || '';
+      if (!link) { blank++; return ['']; }
+      fixed++;
+      return ['=IMAGE("' + link.replace(/"/g, '') + '";4;100;100)'];
+    });
+    sh.getRange(5, 3, n, 1).setFormulas(formulas);
+  });
+  ghiNhatKy_('suaAnhBangGia2027', '', 'ok', 'fixed=' + fixed + '/' + total);
+  return 'Đã sửa ảnh bảng giá 2027: ' + fixed + '/' + total + ' dòng có ảnh, ' + blank + ' dòng trống/thiếu link.';
+}
