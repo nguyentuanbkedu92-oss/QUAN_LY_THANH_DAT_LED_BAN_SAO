@@ -193,7 +193,27 @@ details p{color:var(--muted);line-height:1.55}
   #quotePreviewCard{padding:10px;overflow:hidden}
 }
 </style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script></head>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><style id="oldQuoteCss">
+#view-quotes{background:#0b1220;margin:-18px;padding:0 14px 24px}
+#view-quotes .head{background:#12306e;margin:0 -14px;padding:18px 14px 14px;border-bottom:2px solid #e87722;text-align:center}
+#view-quotes .head h1{font-size:24px;margin:0;color:#fff}#view-quotes .head h1:before{content:"TDL  ";color:#e87722;font-weight:900}
+#view-quotes .sub{color:#e87722;font-size:12px}
+#view-quotes .quote-tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin:0 -14px 16px;background:#0f1a2e;border-bottom:1px solid #263650}
+#view-quotes .quote-tab{background:transparent;border:0;border-bottom:2px solid transparent;color:#94a3b8;padding:13px 4px;font-size:12px}
+#view-quotes .quote-tab.active{color:#e87722;border-bottom-color:#e87722}
+#quoteFormCard{background:transparent;border:0;box-shadow:none;padding:0}
+#quoteFormCard h2{color:#e87722!important;font-size:12px!important;text-transform:uppercase;letter-spacing:.04em;margin:18px 0 8px}
+#quoteFormCard .field{margin:0 0 10px}
+#quoteFormCard .field label{font-size:11px;font-weight:500;color:#94a3b8;margin-bottom:4px}
+#quoteFormCard input,#quoteFormCard select,#quoteFormCard textarea{width:100%;box-sizing:border-box;background:#16233d!important;border:1px solid #263650!important;color:#e2e8f0!important;border-radius:6px;padding:9px 11px;font-size:13px;min-height:38px}
+#quoteFormCard textarea{min-height:64px;resize:vertical}
+#quoteFormCard input::placeholder,#quoteFormCard textarea::placeholder{color:#64748b}
+#quoteFormCard .formgrid{gap:8px}
+#bgSummary{background:#111c30;border:1px solid #263650;color:#cbd5e1;border-radius:8px;padding:12px 14px;font-weight:500}
+#bgSummary .row{display:flex;justify-content:space-between;padding:3px 0}
+#bgSummary .total{color:#e87722;font-size:16px;font-weight:900}
+@media(max-width:700px){#view-quotes .quote-tabs{grid-template-columns:repeat(3,1fr)}#quoteFormCard .formgrid{grid-template-columns:1fr!important}#quoteFormCard .field{grid-column:auto!important}}
+</style></head>
 <body class="dark">
 <header class="top"><div class="topin">
   <div class="brand"><div class="logo">TĐ</div><div><b>OrderPro</b><small id="sourceLabel">CRM 2027 chuẩn hoá · dữ liệu mẫu</small></div></div>
@@ -327,18 +347,18 @@ details p{color:var(--muted);line-height:1.55}
     </div>
     <article class="card" id="quoteFormCard"><h2>🏢 Thông tin khách hàng (Bên Mua)</h2>
       <div class="formgrid">
-      <div class="field"><label for="bgKh">Tên công ty / khách hàng *</label><input type="text" id="bgKh" placeholder="VD: CÔNG TY CỔ PHẦN ABC" value=""></div>
+      <div class="field" style="grid-column:1/-1"><label for="bgKh">Tên công ty / khách hàng *</label><input type="text" id="bgKh" placeholder="VD: CÔNG TY CỔ PHẦN ABC" value=""></div>
       <div class="field"><label for="bgMst">Mã số thuế</label><input type="text" id="bgMst" placeholder="0109xxxxx" value=""></div>
-      <div class="field"><label for="bgSdt">Số điện thoại *</label><input type="text" id="bgSdt" placeholder="VD: 0986474671" value=""></div>
-      <div class="field"><label for="bgDiaChi">Địa chỉ khách hàng</label><input type="text" id="bgDiaChi" placeholder="Địa chỉ khách hàng" value=""></div>
-      <div class="field"><label for="bgLienHe">Người liên hệ</label><input type="text" id="bgLienHe" placeholder="VD: Chị Thu - 0934xxxxxx" value=""></div>
-      <div class="field"><label for="bgNhanVien">Nhân viên tư vấn</label><input type="text" id="bgNhanVien" placeholder="Tên nhân viên báo giá/chốt đơn" value=""></div>
+      <div class="field"><label for="bgSdt">Số điện thoại</label><input type="text" id="bgSdt" placeholder="VD: 0986474671 (bắt buộc)" value=""></div>
+      <div class="field" style="grid-column:1/-1"><label for="bgDiaChi">Địa chỉ khách hàng</label><input type="text" id="bgDiaChi" placeholder="Địa chỉ khách hàng" value=""></div>
+      <div class="field" style="grid-column:1/-1"><label for="bgLienHe">Người liên hệ (nếu khác người đại diện ký HĐ)</label><input type="text" id="bgLienHe" placeholder="VD: Chị Thu - 0934xxxxxx (người trực tiếp đặt hàng)" value=""></div>
+      <div class="field" style="grid-column:1/-1"><label for="bgNhanVien">Nhân viên tư vấn</label><input type="text" id="bgNhanVien" placeholder="Tên nhân viên báo giá/chốt đơn" value=""></div>
       <div class="field"><label for="bgDaiDien">Người đại diện (ký hợp đồng)</label><input type="text" id="bgDaiDien" placeholder="Nguyễn Văn A" value=""></div>
       <div class="field"><label for="bgChucVu">Chức vụ</label><input type="text" id="bgChucVu" placeholder="Giám đốc" value=""></div>
       <div class="field"><label for="bgStk">Số tài khoản khách</label><input type="text" id="bgStk" placeholder="123456789" value=""></div>
       <div class="field"><label for="bgNganHang">Ngân hàng khách</label><input type="text" id="bgNganHang" placeholder="Vietcombank" value=""></div>
       </div>
-      <h2 style="margin-top:20px;color:#e87722;font-size:13px;text-transform:uppercase">📋 Thông tin hợp đồng</h2><div class="formgrid">
+      <h2 style="margin-top:20px;color:#e87722;font-size:13px;text-transform:uppercase">📋 Thông tin hợp đồng</h2><div class="formgrid" style="grid-template-columns:repeat(4,1fr)">
       <div class="field"><label for="bgSo">Số hợp đồng</label><input type="text" id="bgSo" placeholder="HDTDL-191226" value=""></div>
       <div class="field"><label for="bgNgayKy">Ngày ký *</label><input type="date" id="bgNgayKy" placeholder="" value=""></div>
       <div class="field"><label for="bgGiaoNgay">Thời gian giao hàng (ngày)</label><input type="number" id="bgGiaoNgay" placeholder="15" value="15"></div>
@@ -346,7 +366,7 @@ details p{color:var(--muted);line-height:1.55}
       </div>
       <h2 style="margin-top:20px;color:#e87722;font-size:13px;text-transform:uppercase">📦 Sản phẩm</h2>
       <div id="bgProductCards"></div><button type="button" id="bgAddProduct" style="width:100%;padding:13px;border:1px dashed #e87722;border-radius:10px;background:rgba(232,119,34,.08);color:#e87722;font-weight:800;cursor:pointer">＋ Thêm sản phẩm</button><textarea id="bgItems" hidden></textarea>
-      <h2 style="margin-top:20px;color:#e87722;font-size:13px;text-transform:uppercase">🧾 Thuế &amp; Chiết khấu</h2><div class="formgrid">
+      <h2 style="margin-top:20px;color:#e87722;font-size:13px;text-transform:uppercase">🧾 Thuế &amp; Chiết khấu</h2><div class="formgrid" style="grid-template-columns:repeat(3,1fr)">
       <div class="field"><label for="bgVat">VAT (%)</label><select id="bgVat"><option value="0">0% — Không VAT</option><option value="8" selected>8%</option><option value="10">10%</option></select></div>
       <div class="field"><label for="bgDiscount">Chiết khấu (%)</label><input type="number" id="bgDiscount" placeholder="0" value="0"></div>
       <div class="field"><label for="bgTamUngPct">% Tạm ứng (đặt cọc)</label><input type="number" id="bgTamUngPct" placeholder="30" value="30"></div>
@@ -1493,7 +1513,7 @@ function depositHtml(d,t){
 }
 function renderBg(){
   const d=quoteData(),t=quoteTotals();
-  $("#bgSummary").innerHTML=`Tổng tiền hàng <b>${fmtVND(t.sub)}</b> · Chiết khấu <b>${fmtVND(t.disc)}</b> · VAT <b>${fmtVND(t.vat)}</b><br><span style="font-size:18px">TỔNG THANH TOÁN <b>${fmtVND(t.total)}</b></span><br>Tạm ứng ${t.depPct}% <b>${fmtVND(t.deposit)}</b> · Còn lại <b>${fmtVND(t.remain)}</b>`;
+  $("#bgSummary").innerHTML=`<div class="row"><span>Tổng tiền hàng</span><b>${fmtVND(t.sub)}</b></div>${t.disc?`<div class="row"><span>Chiết khấu (${t.discPct}%)</span><b>-${fmtVND(t.disc)}</b></div>`:""}<div class="row"><span>VAT (${t.vatPct}%)</span><b>${fmtVND(t.vat)}</b></div><div class="row total"><span>TỔNG THANH TOÁN</span><span>${fmtVND(t.total)}</span></div><div class="row"><span>Tạm ứng (${t.depPct}%)</span><b>${fmtVND(t.deposit)}</b></div><div class="row"><span>Còn lại</span><b>${fmtVND(t.remain)}</b></div>`;
   $("#bgZalo").textContent=`📦 ĐƠN HÀNG ĐÈN LED TDL
 ${t.items.map((i,x)=>`${x+1}. ${i.ten}
    SL: ${i.sl} × ${fmtVND(i.gia)} = ${fmtVND(i.sl*i.gia)}`).join("\n")}
