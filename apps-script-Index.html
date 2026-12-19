@@ -325,8 +325,8 @@ details p{color:var(--muted);line-height:1.55}
     <div class="head"><div><h1>Công nợ</h1><div class="sub">Ba nhóm tách riêng: khách nợ mình, mình nợ NCC, và khoản chưa rõ trạng thái.</div></div></div>
     <div class="grid3" id="debtCards"></div>
     <section class="grid2e">
-      <article class="card"><h2>Khách còn nợ nhiều nhất</h2><div class="secsub">Bấm Đã thu đủ khi khách thanh toán; hệ ghi vào Sheet CRM 2027 và tự giảm công nợ.</div><div class="rows" id="customerDebtRows"></div></article>
-      <article class="card"><h2>Nợ nhà cung cấp theo NCC</h2><div class="secsub">Bấm Đã thanh toán khi Tuấn đã trả đủ cho NCC; hệ ghi ngày trả và tự giảm công nợ.</div><div class="rows" id="supplierDebtRows"></div></article>
+      <article class="card"><h2>Khách còn nợ nhiều nhất</h2><div class="secsub">Bấm Đã thu đủ, kiểm tra số tiền rồi xác nhận. Không cần tải lại trang.</div><div class="rows" id="customerDebtRows"></div></article>
+      <article class="card"><h2>Nợ nhà cung cấp theo NCC</h2><div class="secsub">Bấm Đã thanh toán, kiểm tra số tiền rồi xác nhận. Không cần tải lại trang.</div><div class="rows" id="supplierDebtRows"></div></article>
     </section>
   </div>
 
@@ -456,6 +456,22 @@ details p{color:var(--muted);line-height:1.55}
         <button type="submit" class="btn primary" id="saveOrderBtn">Lưu đơn thử</button>
       </div>
     </form>
+  </div>
+</div>
+
+<div class="modal" id="payModal" role="dialog" aria-modal="true" aria-label="Xác nhận công nợ">
+  <div class="dialog" style="max-width:520px">
+    <button class="btn ghost close" data-close>✕</button>
+    <h2 id="payTitle">Đã thu đủ</h2>
+    <p class="muted" id="payName"></p>
+    <div class="preview" id="paySummary" style="margin:12px 0"></div>
+    <label>Số tiền (đồng)<input id="payAmount" inputmode="numeric" autocomplete="off" style="width:100%;margin-top:6px"></label>
+    <p class="small muted" id="payRemain" style="margin-top:8px"></p>
+    <p class="err" id="payError"></p>
+    <div style="display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px">
+      <button type="button" class="btn" data-close>Huỷ, chưa ghi</button>
+      <button type="button" class="btn primary" id="payConfirm">Xác nhận đã thu</button>
+    </div>
   </div>
 </div>
 
@@ -684,6 +700,41 @@ async function loadModule(name){
     }
   }catch(e){moduleLoaded[name]=false;toast("Chưa tải được mục này: "+e.message)}
 }
+
+let payState=null;
+function openPayModal(act,name,total){
+  payState={act,name,total};
+  $("#payTitle").textContent=act==="debtThu"?"Đã thu tiền khách":"Đã thanh toán nhà cung cấp";
+  $("#payName").textContent=name;
+  $("#paySummary").innerHTML=(act==="debtThu"?"Khách còn nợ: <b>":"Mình còn nợ: <b>")+fmtVND(total)+"</b><br><span class='muted'>Để nguyên số tiền nếu thanh toán đủ. Chỉ sửa khi trả một phần.</span>";
+  const inp=$("#payAmount");inp.value=total.toLocaleString("vi-VN");inp.readOnly=act==="debtTra";
+  $("#payConfirm").textContent=act==="debtThu"?"Xác nhận đã thu":"Xác nhận đã thanh toán";
+  $("#payConfirm").disabled=false;$("#payError").textContent="";updatePayRemain();
+  $("#payModal").classList.add("open");setTimeout(()=>inp.focus(),50);
+}
+function updatePayRemain(){
+  if(!payState)return;const amt=num($("#payAmount").value),remain=payState.total-amt;
+  $("#payRemain").textContent=amt>0&&remain>=0?("Sau khi ghi, còn nợ: "+fmtVND(remain)):"Số tiền phải lớn hơn 0 và không vượt quá công nợ.";
+}
+$("#payAmount").addEventListener("input",e=>{const v=num(e.target.value);e.target.value=v?v.toLocaleString("vi-VN"):"";updatePayRemain()});
+$("#payConfirm").onclick=async()=>{
+  if(!payState)return;const{act,name,total}=payState;let amt=num($("#payAmount").value);
+  if(amt<=0||amt>total){$("#payError").textContent="Số tiền chưa đúng. Tuấn kiểm tra lại giúp mình.";return}
+  const btn=$("#payConfirm");btn.disabled=true;btn.textContent="Đang ghi vào CRM 2027…";$("#payError").textContent="";
+  const y=window.scrollY;
+  try{
+    if(act==="debtThu"){
+      const ds=orders.map(normalize).filter(o=>o.type==="ban"&&(o.kh||"Chưa ghi khách")===name&&Math.max(0,num(o.dt)-collectedOf(o).amt)>0).sort((a,b2)=>(a._date||0)-(b2._date||0));
+      for(const o of ds){if(amt<=0)break;const debt=Math.max(0,num(o.dt)-collectedOf(o).amt),pay=Math.min(debt,amt);
+        await postCopy("thuTien",{id:o.id,soTien:pay});const raw=orders.find(x=>String(x.id)===String(o.id));if(raw){raw.daThu=num(raw.daThu)+pay;raw.conlai=Math.max(0,num(raw.dt)-raw.daThu);raw.ttThanhToan=raw.conlai<=0?"da_thu_du":"mot_phan";raw.ngayThuCuoi=new Date().toISOString().slice(0,10)}amt-=pay;}
+    }else{
+      const ds=orders.map(normalize).filter(o=>o.type==="nhap"&&o.tt_ncc==="chuathanh"&&canonNcc(o.ncc)===name);
+      for(const o of ds){await postCopy("traNCC",{id:o.id,soTien:num(o.total)});const raw=orders.find(x=>String(x.id)===String(o.id));if(raw){raw.tt_ncc="daThanh";raw.ngay_tt_ncc=new Date().toISOString().slice(0,10)}}
+    }
+    $("#payModal").classList.remove("open");render();window.scrollTo(0,y);
+    toast(act==="debtThu"?"Đã ghi thu tiền của "+name+". Công nợ đã giảm ngay.":"Đã ghi thanh toán cho "+name+". Công nợ đã giảm ngay.");
+  }catch(ex){btn.disabled=false;btn.textContent=act==="debtThu"?"Xác nhận đã thu":"Xác nhận đã thanh toán";$("#payError").textContent="Chưa ghi được: "+ex.message}
+};
 document.addEventListener("click",async e=>{
   const b=e.target.closest("[data-act]");if(!b)return;
   const act=b.dataset.act,id=b.dataset.id,o=orders.find(x=>String(x.id)===String(id));
@@ -699,21 +750,8 @@ document.addEventListener("click",async e=>{
       const v=prompt("Số tiền trả nhà cung cấp cho đơn "+id+" (đồng):",o?String(num(o.total)):"");if(!v)return;
       const amt=num(v);if(amt<=0)return toast("Số tiền chưa đúng.");
       await postCopy("traNCC",{id,soTien:amt});if(o){o.tt_ncc="daThanh";o.ngay_tt_ncc=new Date().toISOString().slice(0,10)}render();toast("Đã ghi trả NCC vào Sheet CRM 2027.");
-    }else if(act==="debtThu"){
-      const name=b.dataset.name,total=num(b.dataset.amount);
-      const v=prompt("Số tiền đã thu của "+name+" (đồng). Để nguyên nếu thu đủ:",String(total));if(!v)return;
-      let amt=num(v);if(amt<=0||amt>total)return toast("Số tiền chưa đúng hoặc lớn hơn công nợ.");
-      if(!confirm("Ghi thu "+fmtVND(amt)+" của "+name+" vào CRM 2027?"))return;
-      const ds=orders.map(normalize).filter(o=>o.type==="ban"&&(o.kh||"Chưa ghi khách")===name&&Math.max(0,num(o.dt)-collectedOf(o).amt)>0).sort((a,b2)=>(a._date||0)-(b2._date||0));
-      for(const o of ds){if(amt<=0)break;const debt=Math.max(0,num(o.dt)-collectedOf(o).amt),pay=Math.min(debt,amt);
-        await postCopy("thuTien",{id:o.id,soTien:pay});const raw=orders.find(x=>String(x.id)===String(o.id));if(raw){raw.daThu=num(raw.daThu)+pay;raw.conlai=Math.max(0,num(raw.dt)-raw.daThu);raw.ttThanhToan=raw.conlai<=0?"da_thu_du":"mot_phan"}amt-=pay;}
-      render();toast("Đã ghi thu tiền của "+name+" vào CRM 2027.");
-    }else if(act==="debtTra"){
-      const name=b.dataset.name,total=num(b.dataset.amount);
-      if(!confirm("Xác nhận Tuấn đã thanh toán đủ "+fmtVND(total)+" cho "+name+"? Hệ sẽ ghi ngày trả hôm nay vào CRM 2027."))return;
-      const ds=orders.map(normalize).filter(o=>o.type==="nhap"&&o.tt_ncc==="chuathanh"&&canonNcc(o.ncc)===name);
-      for(const o of ds){await postCopy("traNCC",{id:o.id,soTien:num(o.total)});const raw=orders.find(x=>String(x.id)===String(o.id));if(raw){raw.tt_ncc="daThanh";raw.ngay_tt_ncc=new Date().toISOString().slice(0,10)}}
-      render();toast("Đã ghi thanh toán đủ cho "+name+" vào CRM 2027.");
+    }else if(act==="debtThu"||act==="debtTra"){
+      openPayModal(act,b.dataset.name,num(b.dataset.amount));
     }else if(act==="careDone"){
       await postCopy("markDone",{id});moduleLoaded.care=false;loadModule("care");toast("Đã đóng việc chăm sóc.");
     }
