@@ -213,6 +213,67 @@ details p{color:var(--muted);line-height:1.55}
 #bgSummary .row{display:flex;justify-content:space-between;padding:3px 0}
 #bgSummary .total{color:#e87722;font-size:16px;font-weight:900}
 @media(max-width:700px){#view-quotes .quote-tabs{grid-template-columns:repeat(3,1fr)}#quoteFormCard .formgrid{grid-template-columns:1fr!important}#quoteFormCard .field{grid-column:auto!important}}
+</style>
+<style id="dashboardCompactCss">
+/* Dashboard gọn: 5 thẻ chính, số phụ gập, chốt chuyển + đối chiếu */
+.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+#kpis .kpi{min-width:0;padding:15px 14px;border-top:4px solid var(--c)}
+#kpis .kpi .label{font-size:13.5px;line-height:1.35}
+#kpis .kpi .value{font-size:25px;line-height:1.15;overflow-wrap:anywhere}
+#kpis .kpi .exact{font-size:13px;overflow-wrap:anywhere}
+#kpis .kpi .hint{font-size:12.5px;line-height:1.4}
+.dash-meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#0f1f3d,#12306e);border:1px solid #1d3a63;border-left:5px solid #f97316;border-radius:14px;padding:12px 15px;margin:0 0 13px;color:#e8edf7}
+.dash-meta .meta-items{display:flex;flex-wrap:wrap;gap:5px 18px;min-width:0}
+.dash-meta .meta-item{font-size:13px;color:#b9c7de;line-height:1.4}
+.dash-meta .meta-item b{color:#fff;font-weight:800}
+.dash-meta .sync-box{display:flex;flex-direction:column;gap:5px;align-items:flex-end;min-width:0}
+#syncLegacyBtn{background:#f97316;border-color:#f97316;color:#fff;font-weight:800;white-space:nowrap}
+#syncLegacyBtn:hover{border-color:#fdba74}
+#syncLegacyBtn:disabled{opacity:.6;cursor:wait}
+#syncLegacyStatus{font-size:12.5px;color:#b9c7de;text-align:right;max-width:420px;line-height:1.4}
+#syncLegacyStatus:empty{display:none}
+details.kpi-more{margin-top:16px;padding:0;overflow:hidden}
+details.kpi-more>summary{padding:13px 15px;list-style-position:inside}
+details.kpi-more>summary .muted{font-weight:500;font-size:13px}
+.kpi-more-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;padding:2px 14px 15px}
+.kpi-more-grid .kpi{min-width:0;padding:13px;border-top:3px solid var(--c)}
+.kpi-more-grid .kpi .label{font-size:13px}
+.kpi-more-grid .kpi .value{font-size:21px;overflow-wrap:anywhere}
+.kpi-more-grid .kpi .exact{font-size:12.5px;overflow-wrap:anywhere}
+.kpi-more-grid .kpi .hint{font-size:12px}
+.cutover-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:4px 0 12px}
+.cutover-stat{border:1px solid var(--line);border-top:3px solid var(--c,#3b82f6);border-radius:13px;padding:13px;min-width:0;background:var(--soft)}
+.cutover-stat .label{color:var(--muted);font-weight:700;font-size:13px;line-height:1.35}
+.cutover-stat .value{font-size:23px;font-weight:850;letter-spacing:-.02em;color:var(--c,#3b82f6);margin:5px 0 2px;overflow-wrap:anywhere}
+.cutover-stat .exact{font-size:12.5px;font-weight:700;overflow-wrap:anywhere}
+.cutover-stat a{color:var(--blue);font-weight:800;text-decoration:none;font-size:13px}
+#cutoverStatus{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+#reconcileTable table{min-width:560px}
+#reconcileTable td:first-child{font-weight:700}
+@media(max-width:940px){
+  .grid5{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .grid5>.kpi:last-child{grid-column:1/-1}
+  .kpi-more-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .cutover-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .dash-meta{align-items:stretch}
+  .dash-meta .sync-box{align-items:stretch;width:100%}
+  #syncLegacyBtn{width:100%;min-height:44px}
+  #syncLegacyStatus{text-align:left;max-width:none}
+}
+@media(max-width:700px){
+  #kpis .kpi{min-height:0;padding:12px}
+  #kpis .kpi .label{font-size:12.5px}
+  #kpis .kpi .value{font-size:20px}
+  #kpis .kpi .exact{font-size:12px}
+  #kpis .kpi .hint{font-size:11.5px}
+  .kpi-more-grid{padding:2px 10px 12px}
+  .kpi-more-grid .kpi{padding:11px}
+  .kpi-more-grid .kpi .value{font-size:18px}
+  .cutover-stat{padding:11px}
+  .cutover-stat .value{font-size:19px}
+  .dash-meta{padding:11px 12px}
+  .dash-meta .meta-item{font-size:12.5px}
+}
 </style></head>
 <body class="dark">
 <header class="top"><div class="topin">
@@ -269,12 +330,48 @@ details p{color:var(--muted);line-height:1.55}
       <span class="small muted" id="rangeLabel"></span>
     </div>
 
+    <div class="dash-meta" id="dashboardMeta">
+      <div class="meta-items">
+        <span class="meta-item">Nguồn: <b id="dashSource">Sheet CRM 2027</b></span>
+        <span class="meta-item">Cập nhật gần nhất: <b id="dashUpdatedAt">đang tải…</b></span>
+        <span class="meta-item">Kỳ đang xem: <b id="dashPeriod">—</b></span>
+      </div>
+      <div class="sync-box">
+        <button type="button" class="btn" id="syncLegacyBtn">Cập nhật dữ liệu cũ</button>
+        <div id="syncLegacyStatus" role="status" aria-live="polite"></div>
+      </div>
+    </div>
     <div class="quickstart" id="quickStart"><b>Người mới bắt đầu:</b><span>1. Xem Tổng quan</span><span>2. Bấm + Thêm đơn khi có đơn</span><span>3. Chọn module ở menu để in phiếu/tem</span><button class="btn" data-open-help>Xem hướng dẫn</button><button class="btn ghost" id="hideQuick">Ẩn</button></div>
-    <div class="grid4" id="kpis"></div>
+    <div class="grid5" id="kpis"></div>
 
     <section>
       <h2>Cần xử lý trước</h2><div class="secsub">Chỉ hiện việc ảnh hưởng tiền hoặc dữ liệu. Bấm “Xem” để mở đúng danh sách.</div>
       <div class="grid3" id="alerts"></div>
+    </section>
+
+    <details class="kpi-more" id="kpiMoreDetails">
+      <summary>Xem chi tiết <span class="muted">— tổng nhập, biên, giá vốn, dòng tiền, chi phí, đã bán chưa trả NCC, tồn kho</span></summary>
+      <div class="kpi-more-grid" id="kpiMore"></div>
+    </details>
+
+    <section id="cutover2027">
+      <article class="card">
+        <h2>Chốt chuyển 2027</h2>
+        <div class="secsub">Số còn treo khi chuyển sang CRM 2027. Khối này chỉ để theo dõi — <b>hệ cũ chưa bị khóa</b>, vẫn dùng bình thường cho tới khi Tuấn chốt.</div>
+        <div class="cutover-grid" id="cutoverStats"></div>
+        <div id="cutoverStatus"></div>
+      </article>
+    </section>
+
+    <section id="reconcileTable">
+      <article class="card">
+        <h2>Đối chiếu hệ cũ / CRM 2027 — 25/12/2026 (trước đồng bộ)</h2>
+        <div class="secsub">Đối chiếu 25/12/2026 trước đồng bộ — cùng công thức chuẩn hoá; lệch do 12 dòng 21–24/12 chỉ có ở hệ cũ và 10 khoản thu 19/12 chỉ có ở CRM 2027. Doanh thu/lợi nhuận/tiền thu là tháng 12/2026; khách còn nợ và nợ NCC xác nhận là toàn bộ. Đây là ảnh chụp trước đồng bộ, bấm “Cập nhật dữ liệu cũ” xong số trên dashboard sẽ đổi nhưng bảng này giữ nguyên mốc đối chiếu.</div>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Chỉ tiêu</th><th class="num">Hệ cũ</th><th class="num">CRM 2027</th><th class="num">Chênh lệch (2027 − cũ)</th></tr></thead>
+          <tbody id="reconcileBody"></tbody>
+        </table></div>
+      </article>
     </section>
 
     <section class="grid2">
@@ -709,7 +806,9 @@ function demoOrders(){
   ];
 }
 
-let orders=demoOrders(),sourceName="dữ liệu mẫu",period="month",customRange=null;
+let orders=demoOrders(),sourceName="dữ liệu mẫu",period="month",customRange=null,lastDataLoadedAt=null;
+function markDataLoaded(at){const d=at?new Date(at):new Date();lastDataLoadedAt=isNaN(d)?new Date():d;const el=document.querySelector("#dashUpdatedAt");if(el)el.textContent=fmtDateTime(lastDataLoadedAt)}
+function fmtDateTime(d){return d?`${fmtDate(d)} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}:${String(d.getSeconds()).padStart(2,"0")}`:"chưa tải xong"}
 const hangLabel={van_chuyen:"Vận chuyển",bao_bi:"Bao bì",nhan_cong:"Nhân công",mat_bang:"Mặt bằng",marketing:"Marketing",khac:"Khác"};
 const tools=[["📜","Xuất xưởng","Phiếu chứng nhận chất lượng","factory"],["🛡️","Bảo hành","Phiếu bảo hành cho khách","warranty"],["🏷️","Tem bạc","In tem sản phẩm","labels"],["🧮","Tính đèn","Tính số đèn theo lux","lighting"],["💼","Báo giá","Tạo & lưu báo giá","quotes"],["📦","Quản lý đơn hàng","Bán, nhập, trả, chi phí","all"],["🔔","Chăm sóc KH","Việc cần chăm sóc","care"],["🚚","Phiếu giao hàng","Tạo & in phiếu giao","delivery"],["🔍","Tra cứu","Kiến thức & quy trình","lookup"],["💲","Tra cứu giá","Giá bán/nhập gần nhất","price"]];
 
@@ -767,25 +866,139 @@ function renderTopProducts(){
   $("#topSummary").textContent=`${label}: ${filtered.length} đơn bán · ${totalSl.toLocaleString("vi-VN")} sản phẩm · doanh thu ${fmtVND(totalDt)}`;
   $("#topRows").innerHTML=list.map(([k,v],i)=>`<div class="row"><span>${i+1}. ${esc(k)}<br><small class="muted">${v.orders} lượt bán · lãi ${fmtTr(v.ln)}</small></span><b>${v.sl.toLocaleString("vi-VN")} · ${fmtTr(v.dt)}</b></div>`).join("")||'<div class="empty"><b>Chưa có đơn bán trong tháng/năm này</b>Chọn tháng hoặc năm khác để xem.</div>';
 }
+
+function periodLabel(range){
+  if(customRange)return `${fmtDate(range.start)} – ${fmtDate(range.end)}`;
+  const name={today:"Hôm nay",month:"Tháng này",lastmonth:"Tháng trước",year:"Năm nay",all:"Tất cả"}[period]||"Kỳ đã chọn";
+  return period==="all"?name:`${name} (${fmtDate(range.start)} – ${fmtDate(range.end)})`;
+}
+function renderDashboardMeta(range){
+  const srcEl=$("#dashSource"),upEl=$("#dashUpdatedAt"),perEl=$("#dashPeriod");
+  if(srcEl)srcEl.textContent=/chưa tải được/.test(sourceName)?sourceName:(/CRM 2027|Drive/.test(sourceName)?`Sheet CRM 2027 · ${orders.length} dòng`:`${sourceName} · ${orders.length} dòng`);
+  if(upEl)upEl.textContent=lastDataLoadedAt?fmtDateTime(lastDataLoadedAt):"đang tải…";
+  if(perEl)perEl.textContent=periodLabel(range);
+  const btn=$("#syncLegacyBtn");if(btn)btn.onclick=handleSyncLegacy;
+}
+/* Đồng bộ dữ liệu cũ: nút gọi Apps Script bản sao action 'syncLegacy' qua callCopy kèm session hiện có.
+   Backend tự đọc nguồn hệ cũ từ Script Properties; frontend không giữ địa chỉ/token hệ cũ.
+   Chỉ thêm dòng thiếu + vá ô trạng thái trống ở backend, không ghi đè tiền thu đã ghi ở CRM 2027. */
+async function reloadDashboardData(){
+  const data=await callCopy("getAll",{session:writeSession});
+  orders=Array.isArray(data.orders)?data.orders:[];
+  mergeLocalOrders();
+  sourceName="dữ liệu CRM 2027 trên Drive";
+  markDataLoaded();
+  try{localStorage.setItem("crm_copy_cache_v1",JSON.stringify({at:Date.now(),orders}))}catch(e){}
+  render();
+  return orders.length;
+}
+window.syncLegacyData=async function(){
+  return callCopy("syncLegacy",{session:writeSession});
+};
+async function handleSyncLegacy(){
+  const btn=$("#syncLegacyBtn"),st=$("#syncLegacyStatus");
+  if(!btn||!st||btn.disabled)return;
+  btn.disabled=true;const oldText=btn.textContent;btn.textContent="Đang cập nhật…";
+  st.textContent="Đang cập nhật dữ liệu cũ vào CRM 2027, Tuấn chờ một chút…";
+  try{
+    const r=await window.syncLegacyData();
+    const patched=(r&&(r.patched!=null?r.patched:r.updated));
+    const parts=[];
+    if(r&&r.added!=null)parts.push(`thêm mới ${r.added} dòng`);
+    if(patched!=null)parts.push(`vá trạng thái trống ${patched} dòng`);
+    if(r&&r.skipped!=null)parts.push(`bỏ qua trùng/không đổi ${r.skipped} dòng`);
+    if(r&&r.total!=null)parts.push(`tổng CRM 2027 ${r.total} dòng`);
+    const whenRaw=r&&(r.syncedAt||r.time||r.thoiGian);
+    const when=whenRaw?new Date(whenRaw):new Date();
+    parts.push("lúc "+fmtDateTime(isNaN(when)?new Date():when));
+    let msg="Đã cập nhật dữ liệu cũ: "+parts.join(" · ")+".";
+    try{
+      const n=await reloadDashboardData();
+      msg+=` Đã tải lại dashboard (${n} dòng).`;
+    }catch(e2){
+      msg+=" Đồng bộ đã ghi xong nhưng chưa tải lại được dashboard: "+(e2&&e2.message?e2.message:String(e2))+" Tuấn tải lại trang để xem số mới.";
+    }
+    st.textContent=msg;
+  }catch(e){
+    const raw=(e&&e.message?e.message:String(e));
+    let hint="";
+    if(/chưa cấu hình nguồn hệ cũ/i.test(raw))hint=" Tuấn đặt Script Property LEGACY_API_URL trong Apps Script bản sao rồi deploy lại, sau đó bấm nút này lại.";
+    else if(/phiên đăng nhập|PIN/i.test(raw))hint=" Tuấn đăng nhập PIN/bật ghi CRM 2027 rồi bấm lại.";
+    st.textContent="Chưa đồng bộ được dữ liệu cũ: "+raw+hint+" Số liệu trên màn hình vẫn là CRM 2027 trước khi bấm, chưa có dòng nào được báo là đã đồng bộ.";
+  }finally{
+    btn.disabled=false;btn.textContent=oldText;
+  }
+}
+/* Đối chiếu 25/12/2026 trước đồng bộ — cùng công thức chuẩn hoá; lệch do 12 dòng 21–24/12 chỉ có ở hệ cũ và 10 khoản thu 19/12 chỉ có ở CRM 2027.
+   Số thật mục 3a báo cáo đối chiếu 25/12/2026: doanh thu/lợi nhuận/tiền thu = tháng 12/2026; khách nợ/nợ NCC = toàn bộ.
+   Chênh lệch hiển thị = CRM 2027 − hệ cũ. Đây là ảnh chụp trước đồng bộ, không tự đổi sau khi bấm Cập nhật dữ liệu cũ. */
+window.RECONCILE_DATA=[
+  {label:"Doanh thu tháng 12/2026",legacy:183402000,current:130427000},
+  {label:"Lợi nhuận tháng 12/2026",legacy:81154132,current:60462132},
+  {label:"Tiền thu về tháng 12/2026",legacy:6740000,current:571670000},
+  {label:"Khách còn nợ (toàn bộ)",legacy:1375518575,current:891715575},
+  {label:"Nợ NCC xác nhận (toàn bộ)",legacy:125656275,current:95548275}
+];
+function reconcileRows(){
+  const d=window.RECONCILE_DATA;
+  if(Array.isArray(d))return d.filter(x=>x&&typeof x==="object");
+  if(d&&typeof d==="object")return Object.entries(d).map(([label,v])=>({label,...(v&&typeof v==="object"?v:{legacy:v})}));
+  return[];
+}
+function reconcileVal(v){
+  if(v==null||v==="")return"—";
+  const n=typeof v==="number"?v:(typeof v==="string"&&/^-?[\d.,\s]+$/.test(v.trim())?num(v):null);
+  return n==null?esc(v):fmtVND(n);
+}
+function renderReconcile(){
+  const body=$("#reconcileBody");if(!body)return;
+  const rows=reconcileRows();
+  if(!rows.length){
+    body.innerHTML='<tr><td colspan="4"><div class="empty"><b>Đang chờ số đối chiếu</b>Chưa có số hệ cũ để so với CRM 2027.</div></td></tr>';
+    return;
+  }
+  body.innerHTML=rows.map(x=>{
+    const legacy=x.legacy??x.old??x.heCu,current=x.current??x.new??x.crm2027??x.crm;
+    let diff=x.diff??x.chenhLech;
+    if(diff==null&&typeof legacy==="number"&&typeof current==="number")diff=current-legacy;
+    const diffHtml=diff==null?"—":(typeof diff==="number"?`<b style="color:${diff===0?"var(--green)":"#f97316"}">${diff>0?"+":""}${fmtVND(diff)}</b>`:esc(diff));
+    return`<tr><td>${esc(x.label??x.name??x.metric??"—")}</td><td class="num">${reconcileVal(legacy)}</td><td class="num">${reconcileVal(current)}</td><td class="num">${diffHtml}</td></tr>`;
+  }).join("");
+}
+window.renderReconcile=renderReconcile;
 function render(){
   const range=rangeFor(),s=calcStats(orders,range),q=qualityOf(orders);
   $("#sourceLabel").textContent=`CRM 2027 chuẩn hoá · ${sourceName} · ${orders.length} dòng`;
   $("#rangeLabel").textContent=period==="all"&&!customRange?"Toàn bộ dữ liệu đã tải":`${fmtDate(range.start)} – ${fmtDate(range.end)}`;
   $("#periodTitle").textContent=customRange?"Tổng quan khoảng đã chọn":({today:"Tổng quan hôm nay",month:"Tổng quan tháng này",lastmonth:"Tổng quan tháng trước",year:"Tổng quan năm nay",all:"Tổng quan toàn bộ"}[period]||"Tổng quan");
-  $("#kpis").innerHTML=
-    kpiCard("Doanh thu",fmtTr(s.revenue),fmtVND(s.revenue),"Khoảng thời gian đã chọn","var(--blue)","Doanh thu = tổng giá trị đơn bán không huỷ trong kỳ. Đây chưa phải tiền đã thu.")+
-    kpiCard("Lợi nhuận",fmtTr(s.profit),fmtVND(s.profit),"Doanh thu − Giá vốn hàng bán − Chi phí − Trả khách","#34d399","Lợi nhuận = doanh thu − giá vốn hàng đã bán − chi phí vận hành − tiền trả khách.")+
-    kpiCard("Tổng nhập hàng",fmtTr(s.importTotal),fmtVND(s.importTotal),"Tiền nhập phát sinh trong kỳ, không phải giá vốn","#f472b6","Tổng nhập là hàng nhập vào trong kỳ. Giá vốn chỉ tính phần hàng đã bán.")+
-    kpiCard("Biên lợi nhuận",s.margin.toLocaleString("vi-VN",{maximumFractionDigits:1})+"%","Lợi nhuận / doanh thu","Bán 100 đồng thì lãi khoảng "+Math.round(s.margin)+" đồng","#facc15","Biên lợi nhuận cho biết hiệu quả bán hàng, không cho biết tiền mặt đang có.")+
-    kpiCard("Giá vốn hàng đã bán",fmtTr(s.cogs),fmtVND(s.cogs),"Vốn của hàng bán ra trong kỳ","#fb7185","Giá vốn tính từ số lượng bán nhân giá vốn từng sản phẩm.")+
-    kpiCard("Tiền thu về",fmtTr(s.collectedInRange),fmtVND(s.collectedInRange),"Đã thu thực tế trong kỳ, không tự coi đơn hoàn thành là thu đủ","#38bdf8","Tiền thu về lấy từ số đã thu thực tế và ngày thu. Đơn hoàn thành không tự coi là đã thu đủ.")+
-    kpiCard("Dòng tiền ròng",fmtTr(s.cashflow),fmtVND(s.cashflow),"Thu − đã trả NCC theo ngày trả − chi phí − trả khách",s.cashflow>=0?"#34d399":"var(--red)","Dòng tiền là tiền thật vào trừ tiền thật ra trong kỳ, khác lợi nhuận trên đơn.")+
-    kpiCard("Chi phí vận hành",fmtVND(s.expenseTotal),fmtVND(s.expenseTotal),"Chỉ chi phí vận hành, không gồm giá vốn","#e2e8f0","Chi phí vận hành không trộn giá vốn hàng đã bán.")+
-    kpiCard("Còn nợ NCC (xác nhận)",fmtTr(s.supplierDebt),fmtVND(s.supplierDebt),"Đơn nhập ghi rõ chưa thanh toán, tính đến hiện tại","var(--red)","Chỉ cộng đơn ghi rõ chưa trả. Ô trống là chưa rõ, không tự tính thành nợ.")+
-    kpiCard("Đã bán, chưa trả NCC",fmtTr(s.soldUnpaid),fmtVND(s.soldUnpaid),"Hàng đã bán xong nhưng chưa trả tiền NCC","#facc15","Phần nợ NCC nguy hiểm nhất vì hàng đã bán mà tiền chưa trả nhà cung cấp.")+
-    kpiCard("Hàng tồn chưa bán",fmtTr(s.inventory),fmtVND(s.inventory),"Vốn trong hàng nhập chưa gắn đơn bán","#a78bfa","Hàng tồn tính từ đơn nhập chưa gắn đơn bán.")+
-    kpiCard("Khách còn nợ",fmtTr(s.customerDebtAll),fmtVND(s.customerDebtAll),"Toàn bộ đơn bán đã tải, doanh thu trừ đã thu","#fb923c","Khách còn nợ = doanh thu đơn bán trừ đã thu thực tế.");
+  renderDashboardMeta(range);
   const missing=q.reduce((a,x)=>a+x.n,0);
+  $("#kpis").innerHTML=
+    kpiCard("Doanh thu",fmtTr(s.revenue),fmtVND(s.revenue),"Trong kỳ đang xem, chưa phải tiền đã thu","#3b82f6","Doanh thu = tổng giá trị đơn bán không huỷ trong kỳ. Đây chưa phải tiền đã thu.")+
+    kpiCard("Lợi nhuận",fmtTr(s.profit),fmtVND(s.profit),"Doanh thu − giá vốn − chi phí − trả khách","#2fbf8f","Lợi nhuận = doanh thu − giá vốn hàng đã bán − chi phí vận hành − tiền trả khách.")+
+    kpiCard("Tiền thu về",fmtTr(s.collectedInRange),fmtVND(s.collectedInRange),"Đã thu thực tế trong kỳ","#38bdf8","Tiền thu về lấy từ số đã thu thực tế và ngày thu. Đơn hoàn thành không tự coi là đã thu đủ.")+
+    kpiCard("Khách còn nợ",fmtTr(s.customerDebtAll),fmtVND(s.customerDebtAll),"Toàn bộ đơn đã tải, doanh thu trừ đã thu","#f97316","Khách còn nợ = doanh thu đơn bán trừ đã thu thực tế.")+
+    kpiCard("Nợ nhà cung cấp",fmtTr(s.supplierDebt),fmtVND(s.supplierDebt),"Đơn nhập ghi rõ chưa trả, tính đến hiện tại","#f26d6d","Chỉ cộng đơn ghi rõ chưa trả. Ô trống là chưa rõ, không tự tính thành nợ.");
+  const kpiMoreEl=$("#kpiMore");
+  if(kpiMoreEl)kpiMoreEl.innerHTML=
+    kpiCard("Tổng nhập hàng",fmtTr(s.importTotal),fmtVND(s.importTotal),"Tiền nhập phát sinh trong kỳ, không phải giá vốn","#f472b6","Tổng nhập là hàng nhập vào trong kỳ. Giá vốn chỉ tính phần hàng đã bán.")+
+    kpiCard("Biên lợi nhuận",s.margin.toLocaleString("vi-VN",{maximumFractionDigits:1})+"%","Lợi nhuận / doanh thu","Bán 100 đồng thì lãi khoảng "+Math.round(s.margin)+" đồng","#e8b44a","Biên lợi nhuận cho biết hiệu quả bán hàng, không cho biết tiền mặt đang có.")+
+    kpiCard("Giá vốn hàng đã bán",fmtTr(s.cogs),fmtVND(s.cogs),"Vốn của hàng bán ra trong kỳ","#fb7185","Giá vốn tính từ số lượng bán nhân giá vốn từng sản phẩm.")+
+    kpiCard("Dòng tiền ròng",fmtTr(s.cashflow),fmtVND(s.cashflow),"Thu − đã trả NCC − chi phí − trả khách",s.cashflow>=0?"#2fbf8f":"var(--red)","Dòng tiền là tiền thật vào trừ tiền thật ra trong kỳ, khác lợi nhuận trên đơn.")+
+    kpiCard("Chi phí vận hành",fmtTr(s.expenseTotal),fmtVND(s.expenseTotal),"Chỉ chi phí vận hành, không gồm giá vốn","#94a3b8","Chi phí vận hành không trộn giá vốn hàng đã bán.")+
+    kpiCard("Đã bán, chưa trả NCC",fmtTr(s.soldUnpaid),fmtVND(s.soldUnpaid),"Hàng đã bán xong nhưng chưa trả tiền NCC","#e8b44a","Phần nợ NCC nguy hiểm nhất vì hàng đã bán mà tiền chưa trả nhà cung cấp.")+
+    kpiCard("Hàng tồn chưa bán",fmtTr(s.inventory),fmtVND(s.inventory),"Vốn trong hàng nhập chưa gắn đơn bán","#9a7bff","Hàng tồn tính từ đơn nhập chưa gắn đơn bán.");
+  const cutEl=$("#cutoverStats"),cutSt=$("#cutoverStatus");
+  if(cutEl)cutEl.innerHTML=`
+    <div class="cutover-stat" style="--c:#f97316"><div class="label">Khách còn nợ</div><div class="value">${fmtTr(s.customerDebtAll)}</div><div class="exact">${fmtVND(s.customerDebtAll)}</div><a href="#" data-goto="debt">Xem công nợ →</a></div>
+    <div class="cutover-stat" style="--c:#f26d6d"><div class="label">Nợ nhà cung cấp</div><div class="value">${fmtTr(s.supplierDebt)}</div><div class="exact">${fmtVND(s.supplierDebt)}</div><a href="#" data-goto="debt">Xem công nợ →</a></div>
+    <div class="cutover-stat" style="--c:#9a7bff"><div class="label">Tồn chưa bán</div><div class="value">${fmtTr(s.inventory)}</div><div class="exact">${fmtVND(s.inventory)}</div><a href="#" data-goto="imports">Xem nhập hàng →</a></div>
+    <div class="cutover-stat" style="--c:${missing?"#e8b44a":"#2fbf8f"}"><div class="label">Lượt thiếu dữ liệu</div><div class="value">${missing}</div><div class="exact">${missing?"Cần bổ sung trước khi chốt":"Không còn lượt thiếu"}</div><a href="#" data-goto="quality">Xem dữ liệu thiếu →</a></div>`;
+  if(cutSt)cutSt.innerHTML=missing
+    ?`<span class="badge b-amber">Chưa sẵn sàng chốt chuyển</span><span class="muted small">Còn ${missing} lượt thiếu dữ liệu (ngày, đã thu hoặc trạng thái tiền). Bổ sung xong mới chốt; hệ cũ chưa bị khóa.</span>`
+    :`<span class="badge b-green">Sẵn sàng về dữ liệu thiếu</span><span class="muted small">Không còn lượt thiếu dữ liệu. Vẫn đối chiếu số cũ/mới ở bảng dưới trước khi chốt; hệ cũ chưa bị khóa.</span>`;
+  renderReconcile();
+
   $("#alerts").innerHTML=`
     <article class="card alert"><div class="ic" style="background:#fef2f2">🧾</div><div><b>Khách còn nợ: ${fmtTr(s.customerDebtAll)}</b><p>Toàn bộ đơn bán đã tải. Trong kỳ đang xem còn nợ ${fmtTr(s.customerDebtPeriod)}.</p></div><a href="#" data-goto="debt">Xem →</a></article>
     <article class="card alert"><div class="ic" style="background:#fffbeb">⚠️</div><div><b>Nợ NCC xác nhận: ${fmtTr(s.supplierDebt)}</b><p>Đã bán nhưng chưa trả: ${fmtTr(s.soldUnpaid)}. Chưa rõ trạng thái: ${fmtTr(s.supplierUnknown)}.</p></div><a href="#" data-goto="debt">Xem →</a></article>
@@ -988,7 +1201,7 @@ $$("[data-open-help]").forEach(b=>b.onclick=()=>$("#helpModal").classList.add("o
 $("#settingsBtn").onclick=()=>{$("#apiUrl").value=localStorage.getItem("crm_copy_api_url")||"";$("#writeUrl").value=localStorage.getItem("crm_copy_write_url")||"";$("#settingsModal").classList.add("open")};
 $$("[data-close]").forEach(b=>b.onclick=()=>b.closest(".modal").classList.remove("open"));
 $$(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open")}));
-$("#demoBtn").onclick=()=>{orders=demoOrders();mergeLocalOrders();sourceName="dữ liệu mẫu + đơn lưu thử";$("#loadStatus").textContent="Đang dùng dữ liệu mẫu.";render();toast("Đã chuyển về dữ liệu mẫu.")};
+$("#demoBtn").onclick=()=>{orders=demoOrders();mergeLocalOrders();sourceName="dữ liệu mẫu + đơn lưu thử";markDataLoaded();$("#loadStatus").textContent="Đang dùng dữ liệu mẫu.";render();toast("Đã chuyển về dữ liệu mẫu.")};
 $("#loadApiBtn").onclick=async()=>{
   const url=$("#apiUrl").value.trim();
   $("#loadStatus").textContent="Đang tải dữ liệu chỉ đọc…";
@@ -998,14 +1211,14 @@ $("#loadApiBtn").onclick=async()=>{
     else{const resp=await fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"getAll",data:{}})});if(!resp.ok)throw new Error("HTTP "+resp.status);data=await resp.json()}
     const list=data.orders||data.data||[];
     if(!Array.isArray(list))throw new Error("Dữ liệu trả về không đúng định dạng danh sách đơn.");
-    orders=list;mergeLocalOrders();sourceName="dữ liệu CRM 2027 trên Drive";try{localStorage.setItem("crm_copy_cache_v1",JSON.stringify({at:Date.now(),orders:list}))}catch(e){}if(url)localStorage.setItem("crm_copy_api_url",url);
+    orders=list;mergeLocalOrders();sourceName="dữ liệu CRM 2027 trên Drive";markDataLoaded();try{localStorage.setItem("crm_copy_cache_v1",JSON.stringify({at:Date.now(),orders:list}))}catch(e){}if(url)localStorage.setItem("crm_copy_api_url",url);
     $("#loadStatus").textContent=`Đã tải ${orders.length} dòng. CRM 2027 không ghi ngược hệ gốc.`;
     render();toast(`Đã tải ${orders.length} dòng dữ liệu chỉ đọc.`);
   }catch(e){$("#loadStatus").textContent="Chưa tải được: "+e.message+" Kiểm tra lại địa chỉ kết nối hoặc quyền truy cập Apps Script."}
 };
 $("#jsonFile").onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
-  try{const data=JSON.parse(await f.text());const list=Array.isArray(data)?data:(data.orders||[]);if(!Array.isArray(list)||!list.length)throw new Error("File không có danh sách đơn.");orders=list;sourceName="file JSON";$("#loadStatus").textContent=`Đã nhập ${orders.length} dòng từ file JSON.`;render()}
+  try{const data=JSON.parse(await f.text());const list=Array.isArray(data)?data:(data.orders||[]);if(!Array.isArray(list)||!list.length)throw new Error("File không có danh sách đơn.");orders=list;sourceName="file JSON";markDataLoaded();$("#loadStatus").textContent=`Đã nhập ${orders.length} dòng từ file JSON.`;render()}
   catch(err){$("#loadStatus").textContent="Chưa nhập được file: "+err.message}
 };
 $("#exportBtn").onclick=()=>{
@@ -1735,14 +1948,14 @@ mergeLocalOrders();
   let coDem=false;
   try{
     const dem=JSON.parse(localStorage.getItem("crm_copy_cache_v1")||"null");
-    if(dem&&Array.isArray(dem.orders)&&dem.orders.length){orders=dem.orders;coDem=true;sourceName="dữ liệu CRM 2027 trên Drive · đang làm mới"}
+    if(dem&&Array.isArray(dem.orders)&&dem.orders.length){orders=dem.orders;coDem=true;sourceName="dữ liệu CRM 2027 trên Drive · đang làm mới";if(dem.at)markDataLoaded(dem.at)}
   }catch(e){}
   if(!coDem)sourceName="đang tải dữ liệu CRM 2027 trên Drive";
   const mp=$("#modePill");if(mp)mp.textContent=inAppsScript?"CRM 2027 · ghi vào Drive":"CRM 2027 · Drive";
   const on=$("#orderModeNote");if(on)on.textContent="Đơn mới sẽ ghi vào Sheet CRM 2027, không ghi hệ gốc.";
   const sb=$("#saveOrderBtn");if(sb)sb.textContent="Lưu vào CRM 2027";
   callCopy("getAll",{}).then(data=>{
-    orders=Array.isArray(data.orders)?data.orders:[];sourceName="dữ liệu CRM 2027 trên Drive";
+    orders=Array.isArray(data.orders)?data.orders:[];sourceName="dữ liệu CRM 2027 trên Drive";markDataLoaded();
     try{localStorage.setItem("crm_copy_cache_v1",JSON.stringify({at:Date.now(),orders}))}catch(e){}
     render();if(!coDem)toast(`Đã tải ${orders.length} dòng từ Sheet CRM 2027.`);
   }).catch(e=>{if(!coDem){sourceName="chưa tải được Sheet CRM 2027";render()}toast("Chưa làm mới được dữ liệu CRM 2027: "+e.message)});

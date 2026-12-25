@@ -13,6 +13,9 @@
  * 2. Project Settings > Script Properties, thêm:
  *    SHEET_ID_COPY = ID của Sheet sao
  *    SESSION_SECRET = chuỗi ngẫu nhiên dài do Tuấn tự tạo
+ *    LEGACY_API_URL = địa chỉ API hệ cũ (chỉ Tuấn tự đặt trong Script Properties,
+ *                     không ghi vào code/repo) — cần cho nút Cập nhật dữ liệu cũ
+ *    LEGACY_API_TOKEN = token hệ cũ nếu hệ cũ yêu cầu (không bắt buộc, không ghi vào code)
  * 3. Chạy datPinBanSao('PIN_CUA_TUAN') một lần trong Apps Script, rồi xóa PIN khỏi dòng lệnh.
  * 4. Chạy setupBanSao() để tạo/kiểm tra các tab.
  * 5. Deploy > Web app > Execute as: Me; Who has access: Anyone.
@@ -266,6 +269,186 @@ function payment_(data, loai) {
   return { status: 'ok', id: data.id, soTien: amount, ngay: ngay };
 }
 
+
+/* ===== Đồng bộ một chiều hệ cũ -> DonHang CRM 2027 (nút Cập nhật dữ liệu cũ) =====
+ * Nguồn hệ cũ đọc từ Script Properties LEGACY_API_URL (+ LEGACY_API_TOKEN nếu có);
+ * tuyệt đối không ghi địa chỉ/token vào code/repo và không trả chúng ra frontend/nhật ký.
+ * Luật hợp nhất theo id (khóa chống trùng):
+ * - Dòng chỉ có ở hệ cũ: thêm nguyên trạng đã chuẩn hoá ngày/sdt, giữ số tiền và
+ *   created_at/updated_at nguồn. Không qua validateOrder_ (nó từ chối dòng thiếu ngày
+ *   và tự tính lại dt/total/ln, sẽ làm lệch số hệ cũ).
+ * - Dòng đã có ở CRM 2027: CHỈ vá ô trạng thái đang trống (tt, tt_ncc, ttThanhToan,
+ *   daThu khi đang trống hẳn, ngay_tt_ncc khi đã trả mà thiếu ngày).
+ * - KHÔNG BAO GIỜ ghi đè daThu / ngayThuCuoi / ttThanhToan đã có ở CRM 2027
+ *   (bảo vệ 10 khoản thu 19/12/2026 chỉ ghi ở CRM 2027). ngayThuCuoi chỉ vá khi
+ *   cả ô ngày thu lẫn daThu ở CRM 2027 đều đang trống.
+ * - Dòng chỉ có ở CRM 2027: giữ nguyên, không xoá. Chỉ đụng tab DonHang + NhatKy.
+ * Chạy trong LockService và kiểm PIN/session ở api() như mọi action ghi khác. */
+function isEmptyCell_(v) {
+  return v === '' || v === null || v === undefined ||
+    (typeof v === 'string' && v.trim() === '');
+}
+function legacyDate_(v) {
+  if (isEmptyCell_(v)) return '';
+  var t = String(v).trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(t)) return t;
+  var m = t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (m) return m[3] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2);
+  var d = new Date(t);
+  if (!isNaN(d.getTime())) return Utilities.formatDate(d, 'GMT+7', 'yyyy-MM-dd');
+  return t;
+}
+function legacyPhone_(v) {
+  if (isEmptyCell_(v)) return '';
+  var t = String(v).trim().replace(/\.0+$/, '');
+  if (/^\d{9}$/.test(t)) t = '0' + t; // mất số 0 đầu khi lưu dạng số
+  return t;
+}
+function normalizeLegacyRow_(raw) {
+  var o = {};
+  SCHEMA.DonHang.forEach(function (k) { o[k] = raw[k] === undefined ? '' : raw[k]; });
+  // Tên trường thay thế phía hệ cũ (nếu có) -> tên chuẩn DonHang 2027.
+  if (isEmptyCell_(o.ttThanhToan)) o.ttThanhToan = raw.tt_khach || raw.ttKhach || '';
+  if (isEmptyCell_(o.daThu) && raw.da_thu !== undefined) o.daThu = raw.da_thu;
+  if (isEmptyCell_(o.ngayThuCuoi)) o.ngayThuCuoi = raw.ngay_thu_cuoi || '';
+  o.id = String(raw.id == null ? '' : raw.id).trim();
+  o.sdt = legacyPhone_(o.sdt);
+  o.ngay = legacyDate_(o.ngay);
+  o.ngayThuCuoi = legacyDate_(o.ngayThuCuoi);
+  o.ngay_tt_ncc = legacyDate_(o.ngay_tt_ncc);
+  if (isEmptyCell_(o.products_json) && raw.products !== undefined && raw.products !== '') {
+    o.products_json = typeof raw.products === 'string' ? raw.products : JSON.stringify(raw.products);
+  }
+  ['sl', 'gia', 'von', 'total', 'dt', 'ln', 'coc', 'conlai', 'tien', 'daThu'].forEach(function (k) {
+    if (!isEmptyCell_(o[k])) o[k] = num_(o[k]);
+  });
+  if (!isEmptyCell_(o.used)) {
+    o.used = o.used === true || o.used === 'true' || o.used === 1 || o.used === '1' || o.used === '✔';
+  }
+  return o;
+}
+function fetchLegacyOrders_() {
+  var url = props_().getProperty('LEGACY_API_URL');
+  if (!url) {
+    throw new Error('chưa cấu hình nguồn hệ cũ trong Apps Script: thiếu Script Property LEGACY_API_URL. ' +
+      'Tuấn đặt LEGACY_API_URL (và LEGACY_API_TOKEN nếu hệ cũ yêu cầu) trong Project Settings > Script Properties của Apps Script bản sao, deploy lại rồi bấm Cập nhật dữ liệu cũ. Chưa đồng bộ dòng nào.');
+  }
+  var token = props_().getProperty('LEGACY_API_TOKEN');
+  var payload = { action: 'getAll', data: {} };
+  var headers = {};
+  if (token) { payload.data.token = token; payload.token = token; headers.Authorization = 'Bearer ' + token; }
+  var resp;
+  try {
+    resp = UrlFetchApp.fetch(url, {
+      method: 'post', contentType: 'text/plain;charset=utf-8',
+      payload: JSON.stringify(payload), headers: headers,
+      muteHttpExceptions: true, followRedirects: true
+    });
+  } catch (e) {
+    throw new Error('Không gọi được API hệ cũ để đọc getAll (' + String(e && e.message || e) + '). Kiểm tra LEGACY_API_URL trong Script Properties. Chưa đồng bộ dòng nào.');
+  }
+  var code = resp.getResponseCode();
+  if (code < 200 || code >= 300) {
+    throw new Error('API hệ cũ trả HTTP ' + code + ' khi đọc getAll. Kiểm tra LEGACY_API_URL/LEGACY_API_TOKEN trong Script Properties. Chưa đồng bộ dòng nào.');
+  }
+  var out;
+  try { out = JSON.parse(resp.getContentText() || '{}'); } catch (e2) {
+    throw new Error('API hệ cũ không trả JSON đọc được khi getAll. Kiểm tra LEGACY_API_URL có đúng địa chỉ API hệ cũ không. Chưa đồng bộ dòng nào.');
+  }
+  if (out && out.status && out.status !== 'ok') {
+    throw new Error('Hệ cũ trả lỗi khi đọc getAll: ' + String(out.msg || out.message || out.status) + '. Chưa đồng bộ dòng nào.');
+  }
+  var rows = Array.isArray(out) ? out : (out.orders || out.data || null);
+  if (!Array.isArray(rows)) {
+    throw new Error('API hệ cũ không trả danh sách đơn (orders) khi getAll. Chưa đồng bộ dòng nào.');
+  }
+  return rows;
+}
+function syncLegacy_(data) {
+  try {
+    var legacyRaw = fetchLegacyOrders_();
+    var current = readAll_('DonHang');
+    var byId = {};
+    current.forEach(function (r) {
+      var id = String(r.id == null ? '' : r.id).trim();
+      if (id && !byId[id]) byId[id] = r;
+    });
+    var sh = sheet_('DonHang'), head = headers_(sh);
+    var colIdx = {};
+    head.forEach(function (h, i) { colIdx[h] = i + 1; });
+    var nowIso = new Date().toISOString();
+    var toAdd = [], patches = [], seenLegacy = {};
+    var added = 0, patched = 0, skipped = 0;
+    legacyRaw.forEach(function (raw) {
+      if (!raw || typeof raw !== 'object') { skipped++; return; }
+      var src = normalizeLegacyRow_(raw);
+      if (!src.id || seenLegacy[src.id]) { skipped++; return; }
+      seenLegacy[src.id] = true;
+      var cur = byId[src.id];
+      if (!cur) {
+        if (isEmptyCell_(src.created_at)) src.created_at = nowIso;
+        if (isEmptyCell_(src.updated_at)) src.updated_at = src.created_at;
+        toAdd.push(src); added++;
+        return;
+      }
+      // Dòng đã có ở CRM 2027: chỉ vá ô trạng thái đang trống.
+      var patch = {};
+      if (isEmptyCell_(cur.tt) && !isEmptyCell_(src.tt)) patch.tt = src.tt;
+      if (isEmptyCell_(cur.tt_ncc) && !isEmptyCell_(src.tt_ncc)) patch.tt_ncc = src.tt_ncc;
+      if (isEmptyCell_(cur.ttThanhToan) && !isEmptyCell_(src.ttThanhToan)) patch.ttThanhToan = src.ttThanhToan;
+      if (isEmptyCell_(cur.daThu) && !isEmptyCell_(src.daThu)) {
+        patch.daThu = src.daThu;
+        if (isEmptyCell_(cur.conlai)) patch.conlai = Math.max(0, num_(cur.dt) - num_(src.daThu));
+        if (isEmptyCell_(cur.ngayThuCuoi) && !isEmptyCell_(src.ngayThuCuoi)) patch.ngayThuCuoi = src.ngayThuCuoi;
+      }
+      var ttNccAfter = patch.tt_ncc !== undefined ? patch.tt_ncc : cur.tt_ncc;
+      if (isEmptyCell_(cur.ngay_tt_ncc) && !isEmptyCell_(src.ngay_tt_ncc) &&
+          (ttNccAfter === 'daThanh' || ttNccAfter === 'daT')) {
+        patch.ngay_tt_ncc = src.ngay_tt_ncc;
+      }
+      // Không ghi đè daThu/ngayThuCuoi/ttThanhToan đã có ở CRM 2027 trong mọi trường hợp.
+      if (Object.keys(patch).length) { patches.push({ row: cur._row, patch: patch }); patched++; }
+      else skipped++;
+    });
+    if (toAdd.length) {
+      var startRow = sh.getLastRow() + 1;
+      var needRows = startRow + toAdd.length - 1;
+      if (needRows > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), needRows - sh.getMaxRows());
+      (TEXT_COLS.DonHang || []).forEach(function (c) {
+        if (colIdx[c]) sh.getRange(startRow, colIdx[c], toAdd.length, 1).setNumberFormat('@');
+      });
+      var matrix = toAdd.map(function (o) {
+        return head.map(function (h) {
+          var v = o[h];
+          return v === undefined || v === null ? '' : v;
+        });
+      });
+      sh.getRange(startRow, 1, matrix.length, head.length).setValues(matrix);
+    }
+    patches.forEach(function (p) {
+      Object.keys(p.patch).forEach(function (k) {
+        if (!colIdx[k]) return;
+        var cell = sh.getRange(p.row, colIdx[k]);
+        if ((TEXT_COLS.DonHang || []).indexOf(k) >= 0) cell.setNumberFormat('@');
+        cell.setValue(p.patch[k]);
+      });
+      if (colIdx.updated_at) sh.getRange(p.row, colIdx.updated_at).setValue(nowIso);
+    });
+    var total = current.length + added;
+    ghiNhatKy_('syncLegacy', '', 'ok',
+      'added=' + added + ' patched=' + patched + ' skipped=' + skipped +
+      ' legacyTotal=' + legacyRaw.length + ' total2027=' + total);
+    return {
+      status: 'ok', success: true,
+      added: added, patched: patched, updated: patched, skipped: skipped,
+      total: total, legacyTotal: legacyRaw.length, syncedAt: nowIso
+    };
+  } catch (err) {
+    ghiNhatKy_('syncLegacy', '', 'error', String(err && err.message || err).slice(0, 300));
+    throw err;
+  }
+}
+
 function listPayments_(){return{status:'ok',rows:readAll_('ThanhToan').slice(-100).reverse()}}
 function undoPayment_(data){
   requireText_(data.id,'mã thanh toán');
@@ -310,6 +493,7 @@ function route_(action, data) {
     case 'thuTien': return payment_(data, 'thu_khach');
     case 'traNCC': return payment_(data, 'tra_ncc');
     case 'listPayments': return listPayments_();
+    case 'syncLegacy': return syncLegacy_(data);
     case 'undoPayment': return undoPayment_(data);
     case 'getKhachHang': return { status: 'ok', khachHang: readAll_('KhachHang') };
     case 'getChamSoc': return { status: 'ok', chamSoc: readAll_('ChamSoc') };
@@ -467,7 +651,7 @@ function api(action, data) {
     if (pinDaDat && action !== 'ping' && action !== 'login' && !kiemTraPhien_(data.session)) {
       throw new Error('Phiên đăng nhập đã hết hạn. Đăng nhập lại bằng PIN.');
     }
-    var writeActions = ['setup','add','update','delete','thuTien','traNCC','undoPayment','markDone','saveBaoGia','deleteBaoGia','saveXuatXuong','deleteXuatXuong','saveChamSoc','saveBaoHanh','saveGiaoHang'];
+    var writeActions = ['setup','add','update','delete','thuTien','traNCC','undoPayment','markDone','saveBaoGia','deleteBaoGia','saveXuatXuong','deleteXuatXuong','saveChamSoc','saveBaoHanh','saveGiaoHang','syncLegacy'];
     if (writeActions.indexOf(action) >= 0) {
       lock = LockService.getScriptLock();
       if (!lock.tryLock(30000)) throw new Error('Hệ đang ghi dữ liệu khác. Thử lại sau ít giây.');
