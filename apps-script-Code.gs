@@ -565,7 +565,7 @@ function route_(action, data) {
 /* ===== Bảng giá nhân bản trong Drive Hệ thống CRM 2027 =====
  * Script Property PRICE_SHEET_ID trỏ tới Sheet bảng giá nhân bản.
  * Chỉ đọc; không ghi vào Sheet bảng giá gốc. */
-var PRICE_TABS = ['ĐÈN PHA LED','ĐÈN ĐƯỜNG','ĐÈN XƯỞNG','ĐÈN CHỐNG NỔ','NGUỒN','CHIP','Đèn sân vườn'];
+var PRICE_TABS = ['ĐÈN PHA LED','ĐÈN ĐƯỜNG','ĐÈN XƯỞNG','ĐÈN CHỐNG NỔ','ĐÈN ÂM TRẦN','NGUỒN','CHIP','Đèn sân vườn'];
 function priceSs_() {
   var id = props_().getProperty('PRICE_SHEET_ID');
   if (!id) throw new Error('Chưa nối bảng giá CRM 2027.');
